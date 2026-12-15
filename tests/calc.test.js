@@ -122,5 +122,17 @@ check('Monthong harvest early', m.harvest[0] - d, 13 + 55 + 115); check('Monthon
 var H = ctx.dayOf('2027-06-15'), w = ctx.sprayFor(H, mt);
 check('reverse late end', ctx.planCalc(w[1], mt).harvest[0], H);
 check('reverse early end', ctx.planCalc(w[0], mt).harvest[1], H);
+/* spray gun timing: litres caught in seconds -> seconds per tree */
+check('flow 15 L in 60 s', ctx.flowRate('15','60'), 0.25);
+check('flow blank seconds', ctx.flowRate('15',''), 0);
+var fr = ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'ml', amt:'800', tank:'200', lpt:'10', flowL:'15', flowS:'60'});
+check('10 L per tree at 0.25 L/s = 40 s', fr.secPerTree, 40);
+check('200 L tank lasts 800 s', fr.tankSec, 800);
+check('typed L/tree wins over tree seconds', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'800', tank:'200', lpt:'10', flowL:'15', flowS:'60', treeSec:'100'}).lpt, 10);
+var ft = ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'800', tank:'200', flowL:'15', flowS:'60', treeSec:'36'});
+check('tree test 36 s -> 9 L per tree', ft.lpt, 9); check('tree test flagged', ft.lptFromTest ? 1 : 0, 1);
+check('tree test: trees per tank', ft.treesPerTank, 200/9, 1e-9); check('tree test: product per tree 36 mL', ft.prodPerTree, 36, 1e-9);
+check('no flow: no seconds', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'800', tank:'200', lpt:'10'}).secPerTree === undefined ? 1 : 0, 1);
+check('tree seconds without flow ignored', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'800', tank:'200', treeSec:'36'}).lpt === undefined ? 1 : 0, 1);
 console.log((n - fails) + '/' + n + ' checks passed');
 process.exit(fails ? 1 : 0);

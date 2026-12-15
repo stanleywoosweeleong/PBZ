@@ -82,6 +82,7 @@ details>summary svg{width:48px;height:48px;flex:none}
 details .in{padding:0 .8rem .8rem}details .in>p:first-child{margin-top:0}
 details>summary>span{flex:1 1 auto}
 ul.clean{padding-left:1.2rem;margin:.3rem 0}ul.clean li{margin:.25rem 0}
+ol.steps .gstep{display:flex;gap:.6rem;align-items:flex-start}ol.steps .gstep svg{width:76px;height:76px;flex:none}
 ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:.4rem 0}
 ol.steps>li{counter-increment:s;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.6rem;align-items:start;margin:.55rem 0}
 ol.steps>li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -227,6 +228,18 @@ function spikes(cx, cy, rx, ry, n, col){
 var BRANCH = '<path d="M4 18 Q30 10 60 16" stroke="#6B4A22" stroke-width="4" fill="none" stroke-linecap="round"/>';
 function flower(x,y){ return '<path d="M'+x+' '+(y-12)+'v8" stroke="#6B4A22" stroke-width="1.6"/><path d="M'+(x-6)+' '+(y-4)+'q6-4 12 0l-2 11h-8z" fill="#FFF7E0" stroke="#C9B26A" stroke-width="1.3"/><path d="M'+(x-2)+' '+(y+7)+'l-1 7M'+x+' '+(y+7)+'v8M'+(x+2)+' '+(y+7)+'l1 7" stroke="#D6A014" stroke-width="1.4"/>'; }
 function tree(extra){ return '<rect x="29" y="34" width="6" height="26" fill="#6B4A22"/><path d="M32 4C14 4 6 18 10 30c4 10 18 12 22 12s18-2 22-12C58 18 50 4 32 4z" fill="#2E7330"/>'+(extra||''); }
+var KK='stroke="#3B3B3B" stroke-width="2.5"';
+function bucket(x,y,w,lvl){ var hh=w*1.1, t=w*0.1; return '<path d="M'+x+' '+y+'h'+w+'l-'+t+' '+hh+'h-'+(w-2*t)+'z" fill="#EAF3FA" '+KK+'/>'+'<path d="M'+(x+t*(1-lvl)+1.2)+' '+(y+hh*(1-lvl))+'h'+(w-2*t*(1-lvl)-2.4)+'l-'+(t*lvl-1.2)+' '+(hh*lvl-1.2)+'h-'+(w-2*t-2.4)+'z" fill="#5BA4D6"/>'; }
+function stopw(x,y,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" '+KK+'/><path d="M'+x+' '+(y-r)+'v-3M'+(x-3)+' '+(y-r-3)+'h6M'+x+' '+y+'v-'+(r*0.65)+'M'+x+' '+y+'l'+(r*0.45)+' '+(r*0.3)+'" '+KK+' stroke-linecap="round" fill="none"/>'; }
+var GUN='<path d="M4 10h20l5 5" stroke="#3B3B3B" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M14 10v7" stroke="#3B3B3B" stroke-width="3.5" stroke-linecap="round"/>';
+var GSTEP = [
+  svgw('0 0 64 64','<rect x="4" y="18" width="26" height="32" rx="3" fill="#5BA4D6" '+KK+'/><path d="M30 40h6" '+KK+'/><rect x="36" y="32" width="22" height="16" rx="2" fill="#3B3B3B"/><circle cx="41" cy="52" r="4" fill="#3B3B3B"/><circle cx="53" cy="52" r="4" fill="#3B3B3B"/>'+'<circle cx="47" cy="20" r="8" fill="#fff" '+KK+'/><path d="M47 20l5-4" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/><path d="M47 28v4" '+KK+'/>'),
+  svgw('0 0 64 64',GUN+'<path d="M30 17l-2 8M33 17v9M36 17l2 8" stroke="#5BA4D6" stroke-width="2.5" stroke-linecap="round"/>'+bucket(18,28,30,0.45)+stopw(52,14,9)),
+  svgw('0 0 64 64',bucket(10,10,40,0.55)+'<path d="M44 16h4M45 26h4M46 36h4M47 46h4" '+KK+'/><path d="M58 33h-8" stroke="#C0392B" stroke-width="3" stroke-linecap="round"/><path d="M52 29l-3 4 3 4" stroke="#C0392B" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+  svgw('0 0 64 64',bucket(2,22,18,0.5)+bucket(23,22,18,0.5)+bucket(44,22,18,0.5)+stopw(32,10,7)),
+  svgw('0 0 64 64','<g transform="translate(-6 2) scale(.9)">'+tree()+'</g>'+'<path d="M60 40h-12l-4-4" stroke="#3B3B3B" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M42 33l-4-3M42 37h-5M42 41l-4 3" stroke="#5BA4D6" stroke-width="2.5" stroke-linecap="round"/>'+stopw(52,14,9)),
+  svgw('0 0 64 64','<circle cx="32" cy="32" r="14" fill="#fff" '+KK+'/><path d="M32 32l7-6" stroke="#C0392B" stroke-width="3" stroke-linecap="round"/><path d="M32 4a28 28 0 1 1-24 14" stroke="#2E7330" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M4 12l4 7 7-4" stroke="#2E7330" stroke-width="3.5" fill="none" stroke-linecap="round"/>')
+];
 var IC = {
   flushYoung: svgw('0 0 64 64', BRANCH+leaf(18,30,35,'#C9A96E',13)+leaf(34,30,50,'#D8B985',12)+leaf(48,30,40,'#C9A96E',13)+leaf(26,8,-30,'#DCC08F',10)+leaf(46,8,-25,'#D8B985',10)),
   flushHalf: svgw('0 0 64 64', BRANCH+leaf(18,30,35,'#8CC63F',15)+leaf(34,31,50,'#9BD36A',14)+leaf(48,30,40,'#8CC63F',15)+leaf(25,7,-30,'#A6D46F',12)+leaf(46,7,-25,'#9BD36A',12)),
@@ -326,7 +339,10 @@ var REFS = [null,
   ['Lê Minh Quốc (2024). Kỹ thuật xử lý ra hoa sầu riêng nghịch vụ (off-season durian flower induction). Báo Nông nghiệp.','https://nongnghiepmoitruong.vn/ky-thuat-xu-ly-ra-hoa-sau-rieng-nghich-vu-d397211.html'],
   ['The Star (2 Nov 2026). Uncertain season for farms (Department of Agriculture Malaysia on the 2026–27 durian season).','https://www.thestar.com.my/news/nation/2026/11/02/uncertain-season-for-farms'],
   ['Nguyễn Ngọc Thành et al. (2022). Microbial compost to break down paclobutrazol in mango orchard soil. Journal of Agriculture and Rural Development (Vietnam).','https://iasvn.org/upload/files/IUSPT6R26T1.pdf'],
-  ['Thai Department of Agriculture (2018). Fruit age and maturity of Monthong durian (research report).','https://info.doa.go.th/research/pdf/2561/711_2561.pdf']
+  ['Thai Department of Agriculture (2018). Fruit age and maturity of Monthong durian (research report).','https://info.doa.go.th/research/pdf/2561/711_2561.pdf'],
+  ['Wolf R.E. (2010, reviewed 2014). Hand sprayer calibration steps worksheet, MF2915. Kansas State University Research and Extension.','https://bookstore.ksre.ksu.edu/download/hand-sprayer-calibration-steps-worksheet_MF2915'],
+  ['Pesticide Environmental Stewardship (Center for Integrated Pest Management). Calibrating a spray gun.','https://pesticidestewardship.org/calibration/spray-gun/'],
+  ['Uyeda J. et al. (2013). Sprayer calibration using the 1/128th method for handheld spray gun systems, PRRE-7. University of Hawaii CTAHR.','https://www.ctahr.hawaii.edu/oc/freepubs/pdf/PRRE-7.pdf']
 ];
 
 var U = {
@@ -554,6 +570,8 @@ function byAmount(amt, u, tank, p){
   else r.why = p ? 'unit' : 'noprod';
   return r;
 }
+/* spray gun output from a bucket test: litres caught in a number of seconds -> litres per second */
+function flowRate(l, s){ l=num(l); s=num(s); return (l>0&&s>0) ? l/s : 0; }
 function prodOf(c){
   if (PRODS[c.prod]) return { pct:PRODS[c.prod][0], form:PRODS[c.prod][1], dens:0 };
   if (c.prod==='other'){ var st=strength(c.form, c.lu, c.pct, c.dens); return st ? { pct:st.pct, form:st.form, dens:st.dens||0 } : null; }
@@ -579,8 +597,12 @@ function pbzCalc(c){
   }
   if (r.ppm>0){ r.high = r.ppm>1500; r.veryHigh = r.ppm>2000; r.low = r.ppm<500; }
   var lpt=num(c.lpt), trees=num(c.trees), can=num(c.canopy);
+  var flow=flowRate(c.flowL, c.flowS), tsec=num(c.treeSec);
+  if (flow>0){ r.flow=flow; r.tankSec=tank/flow; }
+  if (!(lpt>0) && flow>0 && tsec>0){ lpt=flow*tsec; r.lptFromTest=true; }
   if (lpt>0){
     r.lpt=lpt; r.prodPerTree=r.perL*lpt; if (r.aiPerL) r.aiPerTree=r.aiPerL*lpt; r.treesPerTank=tank/lpt;
+    if (flow>0) r.secPerTree=lpt/flow;
     if (trees>0){ r.trees=trees; r.totalL=lpt*trees; r.totalProd=r.prodPerTree*trees; r.tanks=r.totalL/tank; r.tanksUp=Math.ceil(r.tanks-1e-9); }
     if (can>0 && r.aiPerTree) r.aiPerM = r.aiPerTree/can;
   }
@@ -872,6 +894,7 @@ function renderCalc(){
   s+='<label class="lbl" for="lptIn">'+T('每棵树喷多少升药水','Litres of spray per tree','Liter semburan sepokok')+'</label><div class="chips">';
   LPTS.forEach(function(v){ s+=chip('lpt',v,v+' L',num(C.lpt)===v,' small'); });
   s+='</div>'+numIn('lptIn',C.lpt,T('升 / 棵','L / tree','L / pokok'))+'<p class="small">'+T('越南调查：农户平均每棵 7–9.5 升；越南猫山王试验 10 升；泰国试验约 18–20 升（9 年树）。喷到叶两面湿、刚要滴下为止。','Vietnam survey: farmers averaged 7–9.5 L per tree; a Vietnamese Musang King trial used 10 L; Thai trials about 18–20 L (9-year-old trees). Spray until both leaf sides are wet, just before it drips.','Tinjauan Vietnam: purata petani 7–9.5 L sepokok; ujian Musang King di Vietnam 10 L; ujian Thailand kira-kira 18–20 L (pokok 9 tahun). Sembur sehingga kedua-dua belah daun basah, sebelum menitis.')+'</p>'+srcBox([9,13,3,6]);
+  s+=flowInputs();
   s+='<label class="lbl" for="treesIn">'+T('几棵树','How many trees','Berapa pokok')+'</label>'+numIn('treesIn',C.trees,T('棵','trees','pokok'));
   s+='<label class="lbl" for="canIn">'+T('树冠直径（可不填）','Canopy width (optional)','Lebar kanopi (pilihan)')+'</label>'+numIn('canIn',C.canopy,T('米','m','m'));
   s+='</div><div id="calcOut"></div>';
@@ -899,7 +922,7 @@ function renderCalc(){
     '<p>'+T('马来西亚旧研究在 D8 上用过每棵 5–10 克有效成分灌根。芒果 MA125 用到 15 克在第二季就有害。这些只作参考。','Older Malaysian work drenched clone D8 at 5–10 g active ingredient per tree. On mango MA125, 15 g was harmful by the second season. These are for reference only.','Kajian lama Malaysia menyiram klon D8 pada 5–10 g bahan aktif sepokok. Pada mangga MA125, 15 g memudaratkan menjelang musim kedua. Ini untuk rujukan sahaja.')+'</p>'+srcBox([2,7,11,8,20])+'</div></details>';
   s+='<details><summary>'+IC.globe+'<span>'+T('无人机喷 PBZ？','Spraying PBZ by drone?','Sembur PBZ dengan dron?')+'</span></summary><div class="in"><p class="nosrc">'+L(U.nosrc)+'</p></div></details>';
   $('#tab-calc').innerHTML=s;
-  bindIns({pctIn:[C,'pct'],densIn:[C,'dens'],amtIn:[C,'amt'],ppmIn:[C,'ppm'],tankIn:[C,'tank'],lptIn:[C,'lpt'],treesIn:[C,'trees'],canIn:[C,'canopy'],gpctIn:[G,'pct'],gdensIn:[G,'dens'],gamtIn:[G,'amt'],gppmIn:[G,'ppm'],gtankIn:[G,'tank']});
+  bindIns({pctIn:[C,'pct'],densIn:[C,'dens'],amtIn:[C,'amt'],ppmIn:[C,'ppm'],tankIn:[C,'tank'],lptIn:[C,'lpt'],flowLIn:[C,'flowL'],flowSIn:[C,'flowS'],tsecIn:[C,'treeSec'],treesIn:[C,'trees'],canIn:[C,'canopy'],gpctIn:[G,'pct'],gdensIn:[G,'dens'],gamtIn:[G,'amt'],gppmIn:[G,'ppm'],gtankIn:[G,'tank']});
   calcOut(); gaOut();
 }
 var CHIPKEY = { ppm:[C,'ppm'], tank:[C,'tank'], lpt:[C,'lpt'], gpct:[G,'pct'], gppm:[G,'ppm'], gtank:[G,'tank'] };
@@ -913,10 +936,30 @@ function syncAll(){
     var els=document.querySelectorAll('#tab-calc .chip[data-g="'+g+'"]');
     for (var i=0;i<els.length;i++) els[i].setAttribute('aria-pressed', num(els[i].getAttribute('data-v'))===num(o[k])?'true':'false'); });
 }
+function secTxt(sec){ sec=Math.round(sec); if (sec<90) return sec+T(' 秒',' seconds',' saat'); var m=Math.floor(sec/60), r=sec%60; return m+T(' 分',' min',' minit')+(r?' '+r+T(' 秒',' s',' saat'):''); }
+function flowInputs(){
+  var s='<span class="lbl">'+T('喷枪出水量（用水桶计时测）','Spray gun output (bucket and stopwatch test)','Keluaran pistol semburan (ujian baldi dan jam randik)')+'</span>';
+  s+='<label class="lbl" for="flowLIn" style="font-weight:600">'+T('桶里接到多少升水','Litres caught in the bucket','Liter air ditadah dalam baldi')+'</label>'+numIn('flowLIn',C.flowL,T('升','L','L'));
+  s+='<label class="lbl" for="flowSIn" style="font-weight:600">'+T('用了多少秒','In how many seconds','Dalam berapa saat')+'</label>'+numIn('flowSIn',C.flowS,T('秒','seconds','saat'));
+  s+='<label class="lbl" for="tsecIn">'+T('喷一棵树用了多少秒（可不填）','Seconds to spray one tree (optional)','Saat untuk sembur sepokok (pilihan)')+'</label>'+numIn('tsecIn',C.treeSec,T('秒','seconds','saat'));
+  s+='<p class="small">'+T('只在不知道每棵树喷多少升时才填。上面已填每棵树的升数，这格就不用。','Fill this only if you don’t know your litres per tree. If litres per tree is filled in above, this box is not used.','Isi ini hanya jika anda tidak tahu liter sepokok. Jika liter sepokok sudah diisi di atas, kotak ini tidak digunakan.')+'</p>';
+  var st=[
+    T('只装清水。开动过山泵，压力和喷头调到平时喷 PBZ 的样子。','Fill the tank with clean water only. Start the power pump and set the pressure and nozzle the way you spray PBZ.','Isi tangki dengan air bersih sahaja. Hidupkan pam enjin dan tetapkan tekanan dan muncung seperti semasa anda sembur PBZ.'),
+    T('拿一个有升数刻度的水桶。喷枪一打开就按手机计时器开始，对准桶里喷。喷 30 秒就关枪；或者喷到某一条刻度就关枪，同时按停。','Take a bucket with litre marks. Start your phone’s stopwatch the moment you open the gun, and spray into the bucket. Close the gun after 30 seconds, or close it when the water reaches a litre mark and stop the stopwatch at the same time.','Ambil baldi yang ada tanda liter. Mulakan jam randik telefon sebaik membuka pistol, dan sembur ke dalam baldi. Tutup pistol selepas 30 saat, atau tutup apabila air sampai ke satu tanda liter dan hentikan jam randik pada masa yang sama.'),
+    T('看桶里有几升水，把升数和秒数填进上面两格。','Read how many litres are in the bucket, and type the litres and the seconds into the two boxes above.','Baca berapa liter dalam baldi, dan taip liter dan saat ke dalam dua kotak di atas.'),
+    T('做 3 次，用平均数。','Do it 3 times and use the average.','Buat 3 kali dan guna purata.'),
+    T('不知道每棵树要喷多少升？还是用清水，照平常的方法喷一棵中等大小的树，喷到叶两面湿、刚要滴下为止，记下用了几秒。填进“喷一棵树用了多少秒”，软件就会算出每棵树的升数。','Don’t know your litres per tree? Still with water only, spray one average-sized tree the way you normally do, until both leaf sides are wet just before it drips, and note the seconds. Type them into “Seconds to spray one tree”, and the app works out the litres per tree.','Tidak tahu liter sepokok? Masih dengan air sahaja, sembur satu pokok bersaiz sederhana seperti biasa, sehingga kedua-dua belah daun basah sebelum menitis, dan catat saatnya. Taip ke dalam "Saat untuk sembur sepokok", dan aplikasi akan kira liter sepokok.'),
+    T('换了压力或喷头，就要重新测。','Test again whenever you change the pressure or the nozzle.','Uji semula setiap kali anda tukar tekanan atau muncung.')
+  ];
+  s+='<details><summary>'+GSTEP[1]+'<span>'+T('怎么给喷枪计时（点开）','How to time your spray gun (tap to open)','Cara mengukur masa pistol semburan (tekan untuk buka)')+'</span></summary><div class="in"><ol class="steps">';
+  for (var i=0;i<st.length;i++) s+='<li><div class="gstep">'+GSTEP[i]+'<p style="margin:0">'+st[i]+'</p></div></li>';
+  s+='</ol><p>'+T('之后每棵树都照结果里的秒数喷，整个果园每棵树分到的药水就差不多一样。','After that, spray every tree for the seconds shown in the result, so every tree in the orchard gets about the same amount.','Selepas itu, sembur setiap pokok mengikut saat dalam keputusan, supaya setiap pokok di kebun dapat jumlah yang lebih kurang sama.')+'</p>'+srcBox([30,31,32])+'</div></details>';
+  return s;
+}
 function line(lbl, val){ return '<p><b>'+lbl+colon()+'</b>'+val+'</p>'; }
 function calcOut(){
   var out=$('#calcOut'); if(!out) return;
-  var bad=['pct','dens','amt','ppm','tank','lpt','trees','canopy'].some(function(k){ return unreadable(C[k]); });
+  var bad=['pct','dens','amt','ppm','tank','lpt','flowL','flowS','treeSec','trees','canopy'].some(function(k){ return unreadable(C[k]); });
   if (bad){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
   var r=pbzCalc(C);
   if (!r){ out.innerHTML='<div class="card result empty"><p>'+(C.prod==='other'&&C.form==='liquid'&&C.lu==='ww'&&unreadable(C.dens)===false&&String(C.dens||'').trim()!==''&&!strength(C.form,C.lu,C.pct,C.dens)&&num(C.pct)>0 ? T('密度要在 0.5 到 2 g/mL 之间，请再看一下标签。','The density should be between 0.5 and 2 g/mL; please check the label again.','Ketumpatan mesti antara 0.5 dan 2 g/mL; sila semak label sekali lagi.') : (C.mode==='ml' ? T('选 毫升、升 或 克，填一桶放多少产品，再填你的药桶装多少升水，这里就会算出来。','Pick mL, L or g, fill in how much product goes into one tank, then how many litres of water your tank holds, and the result shows here.','Pilih mL, L atau g, isi berapa produk dalam satu tangki, kemudian berapa liter air dalam tangki anda, dan hasilnya dipaparkan di sini.') : T('选好产品（液剂要选标签怎么写浓度）、浓度、药桶装多少水，这里会算出每桶加多少。','Pick the product (for a liquid, also how the label gives the strength), the ppm and how much water your tank holds, and the amount per tank shows here.','Pilih produk (bagi cecair, juga cara label menulis kepekatan), ppm dan berapa air dalam tangki anda, dan jumlah setangki dipaparkan di sini.')))+'</p></div>'; return; }
@@ -930,8 +973,11 @@ function calcOut(){
   s+=line(T('每升水','Per litre of water','Seliter air'),amtTxt(r.perL,u))+line(T('每 10 升水','Per 10 litres of water','Setiap 10 liter air'),amtTxt(r.perL*10,u));
   if (r.aiPerTank) s+=line(T('桶里的 PBZ 有效成分','PBZ active ingredient in the tank','Bahan aktif PBZ dalam tangki'),qfmt(r.aiPerTank)+' '+T('克','g','g'));
   if (r.lpt){
+    if (r.lptFromTest) s+=line(T('每棵树的药水（按你的计时）','Spray per tree (from your timing)','Semburan sepokok (dari ujian masa anda)'),qfmt(r.lpt)+' '+T('升','L','L'));
+    if (r.secPerTree) s+=line(T('每棵树喷','Spray each tree for','Sembur setiap pokok selama'),'<b>'+secTxt(r.secPerTree)+'</b>');
     s+=line(T('每棵树','Per tree','Sepokok'),amtTxt(r.prodPerTree,u)+(r.aiPerTree?T('（有效成分 ',' (',' (')+qfmt(r.aiPerTree)+T(' 克）',' g active ingredient)',' g bahan aktif)'):''));
     s+=line(T('一桶喷几棵','Trees per tank','Pokok setangki'),qfmt(r.treesPerTank));
+    if (r.tankSec) s+=line(T('一桶喷完要','One tank lasts','Satu tangki habis dalam'),secTxt(r.tankSec));
     if (r.trees){
       s+=line(T(qfmt(r.trees)+' 棵树共要',qfmt(r.trees)+' trees need',qfmt(r.trees)+' pokok perlu'),'<b>'+amtTxt(r.totalProd,u)+'</b>'+T('，药水 ',' of product in ',' produk dalam ')+qfmt(r.totalL)+T(' 升',' L of spray',' L semburan'));
       s+=line(T('要配几桶','Tanks to mix','Tangki untuk dicampur'),qfmt(r.tanks)+(r.tanks!==r.tanksUp?T('（即 '+r.tanksUp+' 桶，最后一桶不用满）',' (so '+r.tanksUp+' tanks, the last one not full)',' (jadi '+r.tanksUp+' tangki, yang terakhir tidak penuh)'):''));
