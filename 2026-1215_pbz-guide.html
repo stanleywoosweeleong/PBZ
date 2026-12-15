@@ -29,6 +29,14 @@ body.picking{overflow:hidden}
 header{position:sticky;top:0;z-index:20;background:var(--sea);color:#fff;display:flex;align-items:center;gap:.5rem;padding:.5rem max(.7rem,env(safe-area-inset-right)) .5rem max(.7rem,env(safe-area-inset-left));padding-top:calc(.5rem + env(safe-area-inset-top))}
 header img{width:32px;height:32px;border-radius:8px;flex:none}
 header h1{font-size:1.1rem;min-width:0;margin:0;flex:1;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn.inst{background:#fff;color:var(--sea2)}.hbtn[hidden]{display:none}
+@media (max-width:400px){header img{display:none}}
+#instsheet{border:0;border-radius:16px 16px 0 0;padding:1.1rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom));width:100%;max-width:100%;margin:auto 0 0;background:var(--card);color:var(--ink);box-shadow:0 -8px 32px rgba(0,0,0,.25)}
+#instsheet::backdrop{background:rgba(0,0,0,.45)}
+#instsheet h2{margin:0 0 .6rem}
+#instsheet ol{margin:0 0 .8rem;padding-left:1.3rem;display:flex;flex-direction:column;gap:.55rem;line-height:1.45}
+#instsheet .btn{width:100%}
+@media (min-width:760px){#instsheet{margin:auto;width:min(440px,calc(100% - 32px));border-radius:16px}}
 .hbtn{flex:none;min-width:46px;height:40px;max-height:none;border:2px solid #fff;background:transparent;color:#fff;font-family:inherit;font-weight:700;font-size:1rem;line-height:1;border-radius:8px;padding:0 .6rem;cursor:pointer}
 main{max-width:760px;margin:0 auto;padding:.6rem max(.55rem,env(safe-area-inset-right)) 1.2rem max(.55rem,env(safe-area-inset-left));overflow-wrap:anywhere}
 main *{min-width:0}
@@ -193,6 +201,7 @@ input[type=date]{font-family:inherit;font-weight:600;font-size:1.1rem;color:var(
 <header>
   <img src="./icons/pbz-icon-192.png" alt="">
   <h1 id="apptitle">榴莲PBZ催花</h1>
+  <button type="button" class="hbtn inst" id="instbtn" hidden>安装</button>
   <button type="button" class="hbtn" id="fsbtn" aria-label="Aa">Aa</button>
   <button type="button" class="hbtn" id="langbtn">中文</button>
 </header>
@@ -361,7 +370,7 @@ var REFS = [null,
   ['Jantee C., Vorakuldumrongchai S., Srithongkhum A., Saradhuldhat P. (2017). Development of technologies to extend the durian production period. Acta Horticulturae 1186: 115–120 (Chanthaburi Horticultural Research Center, 2010–13).','https://ishs.org/ishs-article/1186_17/'],
   ['Wiangsamut B. & Wiangsamut M.E.L. (2022). Effects of paclobutrazol on flowering of juvenile durian trees cv. Monthong and its costs and returns of production. International Journal of Agricultural Technology 18(5): 2315–2328.','https://li04.tci-thaijo.org/index.php/IJAT/article/view/8731'],
   ['Hau T.V. & Hieu T.S. (2017). Off-season production of durian in the Mekong delta, Viet Nam. Acta Horticulturae 1186: 85–98.','https://www.ishs.org/ishs-article/1186_13'],
-  ['Sakhidin & Suparto S.R. (2011). Gibberellin, kinetin and abscisic acid in durian given paclobutrazol and ethephon (Monthong, Banyumas, Central Java). Jurnal Hortikultura Indonesia 2(1): 21–26 (IPB).','https://journal.ipb.ac.id/index.php/jhi/article/view/4262'],
+  ['Sakhidin & Suparto S.R. Kandungan giberelin, kinetin, dan asam absisat pada tanaman durian yang diberi paklobutrazol dan etepon (gibberellin, kinetin and abscisic acid in Monthong durian given paclobutrazol and ethephon; Banyumas, Central Java). Jurnal Hortikultura Indonesia 2(1): 21–26, 2011 issue, published online February 2012 (IPB). DOI 10.29244/jhi.2.1.21-26.','https://journal.ipb.ac.id/index.php/jhi/article/view/4262'],
   ['Jutamanee K., Panichattra W., Labboriboon P. Effect of uniconazole on flowering, yield and fruit quality on durian. Acta Horticulturae 1024: 155–161.','https://ishs.org/ishs-article/1024_17/'],
   ['Winston E.C. (1992). Evaluation of paclobutrazol on growth, flowering and yield of mango cv. Kensington Pride. Australian Journal of Experimental Agriculture 32(1): 97–104.','https://connectsci.au/an/article/32/1/97/155842/Evaluation-of-paclobutrazol-on-growth-flowering'],
   ['Singh V.K., Shukla P.K., Bhattacherjee A.K., Rajan S. (2024). Paclobutrazol persistence dynamics in mango orchard soil using HPLC and LC-MS/MS analysis. Indian Journal of Agricultural Sciences 94(7): 732–737 (ICAR-CISH).','https://krishi.icar.gov.in/ohs-2.3.1/index.php/record/view/936271'],
@@ -385,7 +394,10 @@ var REFS = [null,
   ['APVMA product label: Genfarm Repay 250 Plant Growth Regulator (paclobutrazol), registered crops (no durian).','https://elabels.apvma.gov.au/68623ELBL.pdf'],
   ['Love K., Gasik L., Paull R.E. (2019). Durian for Hawai‘i. University of Hawai‘i CTAHR, F_N-53.','https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/F_N-53.pdf'],
   ['Win Naing (2014). Flower induction, growth, yield and quality of mango cv. Sein Ta Lone as affected by different application times of selected chemicals. PhD thesis, Myanmar.','https://meral.edu.mm/records/141'],
-  ['Kartha B.D. et al. (2024). Impact of paclobutrazol in flowering, fruiting and quality parameters of mangosteen. Journal of Tropical Agriculture 62(2): 285–290 (Kerala, India).','https://jtropag.kau.in/index.php/ojs2/article/download/1384/819/8037'],
+  ['Kartha B.D. et al. (2024). Impact of paclobutrazol in flowering, fruiting and quality parameters of mangosteen. Journal of Tropical Agriculture 62(2): 285–290 (Kerala, India).','https://jtropag.kau.in/index.php/ojs2/article/download/1384/819/8037'],,
+  ['Pesticide Properties DataBase (PPDB), University of Hertfordshire: gibberellic acid (soil half-life 0.31 days, lab; EU 2024 dossier 0.216–0.393 days).','https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/371.htm'],
+  ['US Code of Federal Regulations, 40 CFR 180.1098: gibberellins (gibberellic acids GA3 and GA4 + GA7, sodium or potassium gibberellate), exemption from the requirement of a tolerance (64 FR 31505, 11 June 1999).','https://www.law.cornell.edu/cfr/text/40/180.1098'],
+  ['Commission Regulation (EU) 2019/89 (paclobutrazol added to Annex II of Regulation (EC) No 396/2005) and Commission Regulation (EU) 2023/1719 (paclobutrazol column replaced): miscellaneous fruits, including mango and durian, 0.01* mg/kg, the limit of analytical determination.','https://eur-lex.europa.eu/eli/reg/2023/1719/oj']
 ];
 
 var U = {
@@ -546,7 +558,8 @@ var OTHERC = [
     rows:[
       X('<b>有人用，但农业部不推荐：</b>印尼农业部 2023 年的榴莲开花书说，大家知道、也在用的催花药有生长素、萘乙酸钠和多效唑；但书里写明不推荐用这些药，用错会让树受压，下一季不结果。书里的条件：树龄 15 年以上，而且不要每年用，至少隔 2 年。','<b>Used by some, but the Ministry of Agriculture doesn’t recommend it:</b> its 2023 durian flowering book says the flowering chemicals people know and use are auxin, sodium NAA and paclobutrazol, but it states plainly that it doesn’t recommend them, because misuse stresses the tree so it bears no fruit the next season. The book’s conditions: trees over 15 years old, and not every year, at least 2 years apart.','<b>Ada yang guna, tetapi Kementerian Pertanian tidak mengesyorkannya:</b> buku pembungaan durian 2023 kementerian itu berkata bahan pembungaan yang dikenali dan diguna ialah auksin, natrium NAA dan paklobutrazol, tetapi ia jelas tidak mengesyorkannya kerana salah guna menekan pokok sehingga tidak berbuah musim berikutnya. Syarat dalam buku itu: pokok lebih 15 tahun, dan bukan setiap tahun, sekurang-kurangnya selang 2 tahun.'),
       X('<b>中爪哇试验（2015，10 年树，灌根）：</b>6 月施的树 51.3 天开花，7 月 42.9 天，8 月 34.4 天；越近旱季施，开花越快。Kani 品种 40.0 天，金枕 45.7 天。本软件不放灌根用量。','<b>Central Java trial (2015, 10-year-old trees, poured on the soil):</b> trees treated in June flowered after 51.3 days, July 42.9 days, August 34.4 days; the closer to the dry season, the sooner flowers came. Kani flowered after 40.0 days, Monthong after 45.7. This app leaves out soil-drench amounts.','<b>Ujian Jawa Tengah (2015, pokok 10 tahun, dituang ke tanah):</b> pokok yang dirawat pada Jun berbunga selepas 51.3 hari, Julai 42.9 hari, Ogos 34.4 hari; makin dekat musim kering, makin cepat berbunga. Kani berbunga selepas 40.0 hari, Monthong 45.7 hari. Perisian ini tidak memasukkan sukatan siraman tanah.'),
-      X('<b>另一个中爪哇金枕试验：</b>花多了 10 倍，坐果率却从 14.7% 降到 2.1%（详见“风险”页）。<b>Sunan 品种（2003）：</b>1,000 和 2,000 ppm 反而让开花变慢，花梢更少更短；加硝酸钾没有帮助。','<b>Another Central Java Monthong trial:</b> ten times the flowers, but fruit set fell from 14.7% to 2.1% (see the Risks page). <b>Sunan variety (2003):</b> 1,000 and 2,000 ppm made flowering slower, with fewer and shorter flowering shoots; adding potassium nitrate didn’t help.','<b>Satu lagi ujian Monthong Jawa Tengah:</b> bunga sepuluh kali ganda, tetapi kadar jadi buah turun dari 14.7% ke 2.1% (lihat halaman Risiko). <b>Varieti Sunan (2003):</b> 1,000 dan 2,000 ppm melambatkan pembungaan, dengan pucuk bunga lebih sedikit dan pendek; kalium nitrat tidak membantu.')
+      X('<b>另一个中爪哇金枕试验：</b>花多了 10 倍，坐果率却从 14.7% 降到 2.1%（详见“风险”页）。<b>Sunan 品种（2003）：</b>1,000 和 2,000 ppm 反而让开花变慢，花梢更少更短；加硝酸钾没有帮助。','<b>Another Central Java Monthong trial:</b> ten times the flowers, but fruit set fell from 14.7% to 2.1% (see the Risks page). <b>Sunan variety (2003):</b> 1,000 and 2,000 ppm made flowering slower, with fewer and shorter flowering shoots; adding potassium nitrate didn’t help.','<b>Satu lagi ujian Monthong Jawa Tengah:</b> bunga sepuluh kali ganda, tetapi kadar jadi buah turun dari 14.7% ke 2.1% (lihat halaman Risiko). <b>Varieti Sunan (2003):</b> 1,000 dan 2,000 ppm melambatkan pembungaan, dengan pucuk bunga lebih sedikit dan pendek; kalium nitrat tidak membantu.'),
+      X('<b>花为什么多了（同一个中爪哇金枕试验，量了树里的激素）：</b>每棵 4 克有效成分的 PBZ 让树里的赤霉素最低、细胞分裂素（激动素）最高；PBZ 再加乙烯利的树，赤霉素和脱落酸最低，花最多。也就是说，PBZ 是靠压低赤霉素来促花的。论文没写 PBZ 是灌根还是喷叶；本软件不放乙烯利的用法。','<b>Why the flowers came (the same Central Java Monthong trial, with hormones measured in the tree):</b> 4 g active ingredient of PBZ per tree gave the lowest gibberellin and the highest cytokinin (kinetin); trees given PBZ plus ethephon had the lowest gibberellin and abscisic acid, and the most flowers. So PBZ brings flowers by holding gibberellin down. The paper doesn’t say whether PBZ went on the soil or the leaves; this app leaves out ethephon.','<b>Kenapa bunga bertambah (ujian Monthong Jawa Tengah yang sama, hormon diukur dalam pokok):</b> 4 g bahan aktif PBZ sepokok memberi giberelin paling rendah dan sitokinin (kinetin) paling tinggi; pokok yang diberi PBZ bersama etefon mempunyai giberelin dan asid absisik paling rendah, dan bunga paling banyak. Jadi PBZ membawa bunga dengan menekan giberelin. Kertas ini tidak menyatakan sama ada PBZ dibubuh ke tanah atau disembur ke daun; aplikasi ini tidak memuatkan etefon.')
     ], src:[60,58,41,59] },
   { f:'flagPH', n:X('菲律宾','Philippines','Filipina'),
     rows:[
@@ -581,7 +594,7 @@ var SIGNS = [
   { ic:'bloom', t:X('花很多，坐果却很少','Lots of flowers, but few set fruit','Bunga banyak, tetapi sedikit jadi buah'),
     d:X('印尼金枕试验（10 年树）：每棵 4 克有效成分，花从 334 朵增到 3,720 朵，坐果率却从 14.7% 降到 2.1%，果只从 49 个增到 76 个。花多不等于果多，加量不划算。','An Indonesian Monthong trial (10-year-old trees): 4 g active ingredient per tree raised flowers from 334 to 3,720, but fruit set fell from 14.7% to 2.1%, and fruit rose only from 49 to 76. More flowers does not mean as much more fruit, so a bigger dose doesn’t pay.','Ujian Monthong di Indonesia (pokok 10 tahun): 4 g bahan aktif sepokok menaikkan bunga dari 334 ke 3,720, tetapi buah jadi turun dari 14.7% ke 2.1%, dan buah hanya naik dari 49 ke 76. Bunga lebih banyak tidak bermakna buah bertambah sebanyak itu, jadi dos lebih besar tidak berbaloi.'), src:[41] },
   { ic:'stalk', t:X('果梗变短，果挤在一起，畸形、果皮有疤','Short fruit stalks, crowded fruit, misshapen fruit and scarred skin','Tangkai buah pendek, buah bersesak, buah cacat dan kulit berparut'),
-    d:X('泰国 Chanee 试验：500–1,000 ppm 使果梗从 6.2 厘米短到 4.9 厘米。泰国金枕试验用同类但药力更强的烯效唑（uniconazole）2,500 毫克/升：果梗明显变短、果变小变轻、正常种子变少。','A Thai Chanee trial: 500–1,000 ppm shortened fruit stalks from 6.2 cm to 4.9 cm. A Thai Monthong trial with uniconazole, a stronger chemical of the same family, at 2,500 mg/L: much shorter fruit stalks, smaller and lighter fruit, and fewer normal seeds.','Ujian Chanee di Thailand: 500–1,000 ppm memendekkan tangkai buah dari 6.2 cm ke 4.9 cm. Ujian Monthong di Thailand dengan uniconazole, bahan sekeluarga yang lebih kuat, pada 2,500 mg/L: tangkai buah jauh lebih pendek, buah lebih kecil dan ringan, dan kurang biji normal.'), src:[2,42] },
+    d:X('泰国 Chanee 试验：500–1,000 ppm 使果梗从 6.2 厘米短到 4.9 厘米。泰国金枕试验用同类但药力更强的烯效唑（uniconazole）2,500 毫克/升：果梗明显变短、果变小变轻、正常种子变少。','A Thai Chanee trial: 500–1,000 ppm shortened fruit stalks from 6.2 cm to 4.9 cm. A Thai Monthong trial with uniconazole, a stronger chemical of the same family, at 2,500 mg/L: much shorter fruit stalks, smaller and lighter fruit, and fewer normal seeds.','Ujian Chanee di Thailand: 500–1,000 ppm memendekkan tangkai buah dari 6.2 cm ke 4.9 cm. Ujian Monthong di Thailand dengan unikonazol, bahan sekeluarga yang lebih kuat, pada 2,500 mg/L: tangkai buah jauh lebih pendek, buah lebih kecil dan ringan, dan kurang biji normal.'), src:[2,42] },
   { ic:'small', t:X('幼树果变小','Smaller fruit on young trees','Buah lebih kecil pada pokok muda'),
     d:X('同一试验：5 年树的果重从 2.65 公斤降到 2.05 公斤。','The same trial: fruit on 5-year-old trees fell from 2.65 kg to 2.05 kg.','Ujian yang sama: buah pada pokok 5 tahun turun dari 2.65 kg ke 2.05 kg.'), src:[2] },
   { ic:'drop', t:X('落果增加','More fruit drop','Lebih banyak buah gugur'),
@@ -840,7 +853,7 @@ function todayDay(){ var n=new Date(); return Math.round(Date.UTC(n.getFullYear(
 function renderHome(){
   var s='<div class="hero">'+heroFig();
   s+='<h2 style="margin:.3rem 0 .3rem">'+T('PBZ：让榴莲树少长叶、多开花','PBZ: less leaf growth, more flowers on durian','PBZ: kurang pucuk, lebih bunga pada durian')+'</h2>';
-  s+='<p>'+T('PBZ 是多效唑（paclobutrazol），农友也叫它 Cultar（“Cutlar”）等商品名。它减少树里的赤霉素，新梢长得慢，树遇到干旱时就更容易转去开花。','PBZ is paclobutrazol, also sold under trade names such as Cultar (“Cutlar”). It lowers gibberellin inside the tree, so new shoots grow less and the tree turns to flowering more easily when the weather is dry.','PBZ ialah paclobutrazol, juga dijual dengan nama dagang seperti Cultar (“Cutlar”). Ia mengurangkan giberelin dalam pokok, jadi pucuk baharu kurang tumbuh dan pokok lebih mudah berbunga bila cuaca kering.')+'</p>'+srcBox([16,1]);
+  s+='<p>'+T('PBZ 是多效唑（paclobutrazol），农友也叫它 Cultar（“Cutlar”）等商品名。它减少树里的赤霉素，新梢长得慢，树遇到干旱时就更容易转去开花。','PBZ is paclobutrazol, also sold under trade names such as Cultar (“Cutlar”). It lowers gibberellin inside the tree, so new shoots grow less and the tree turns to flowering more easily when the weather is dry.','PBZ ialah paklobutrazol, juga dijual dengan nama dagang seperti Cultar (“Cutlar”). Ia mengurangkan giberelin dalam pokok, jadi pucuk baharu kurang tumbuh dan pokok lebih mudah berbunga bila cuaca kering.')+'</p>'+srcBox([16,1]);
   s+='</div>';
   s+='<h2>'+T('几个关键数字','Key numbers','Nombor penting')+'</h2><div class="keys">';
   [[ '1,000–1,500 ppm', X('泰国和越南叶面喷的浓度','Leaf-spray strength in Thailand and Vietnam','Kepekatan sembur daun di Thailand dan Vietnam')],
@@ -1238,12 +1251,16 @@ function renderSafe(){
   s+=icard('',IC.soil,T('土里','In the soil','Dalam tanah'),'<ul class="clean">'+
     '<li>'+T('越南：灌根的残留超过两年（约 28 个月），叶面喷的不到一年。','Vietnam: soil-applied PBZ lingers over two years (about 28 months), leaf spray under a year.','Vietnam: PBZ dalam tanah kekal lebih dua tahun (kira-kira 28 bulan), semburan daun kurang setahun.')+'</li>'+
     '<li>'+T('即使只喷叶，药也会滴进土里：树冠边缘 0–20 厘米表土残留最高（每公斤 0.48–1.04 毫克），40–60 厘米深几乎没有。盖塑料布可以接住滴下的药。','Even leaf spray drips into the soil: the top 0–20 cm at the canopy edge held the most (0.48–1.04 mg/kg), with almost none at 40–60 cm deep. Plastic sheeting catches the drip.','Malah semburan daun menitis ke tanah: 0–20 cm atas di tepi kanopi paling banyak (0.48–1.04 mg/kg), hampir tiada pada 40–60 cm dalam. Plastik menadah titisan.')+'</li>'+
-    '<li>'+T('文献综述：长期用的果园，生长受抑制可能持续多年，最多报告到 7 年。','A review: in orchards with long use, stunting may last for years, reported up to 7.','Ulasan: di kebun yang lama menggunakannya, bantutan boleh berlarutan bertahun-tahun, dilaporkan sehingga 7.')+'</li></ul>',[7,9,17]);
+    '<li>'+T('一篇印度综述（2015）说，长期用的果园，生长受抑制可能持续到 7 年，但没写是哪项研究。有具体研究的：美国苹果园灌根后，残留留了 3 年（综述引用）；印度 Alphonso 芒果连用三年，停用后药效还维持了三年。','An Indian review (2015) says stunting can last up to 7 years in orchards with long use, but names no study for that figure. With a named study: residue stayed 3 years in a US apple orchard after a soil drench (cited in the review); Indian Alphonso mango treated 3 years in a row kept the effect for 3 years after stopping.','Satu ulasan India (2015) menyatakan bantutan boleh berlarutan sehingga 7 tahun di kebun yang lama menggunakannya, tetapi tidak menamakan kajian untuk angka itu. Dengan kajian bernama: sisa kekal 3 tahun di kebun epal AS selepas siraman tanah (dipetik dalam ulasan); mangga Alphonso India yang dirawat 3 tahun berturut-turut kekal terkesan 3 tahun selepas berhenti.')+'</li></ul>',[7,9,17,48]);
+  s+=icard('m-amber',IC.drop,T('别让 PBZ 流进水里','Keep PBZ out of ponds and streams','Jauhkan PBZ dari kolam dan sungai'),
+    '<p>'+T('PBZ 对鱼和水蚤有中等毒性：每升 23.6 毫克，4 天内鱼死一半。对浮萍这类水生植物毒性很高：每升 0.0082 毫克就让它长慢一半。对蜜蜂和蚯蚓也是中等毒性。1,000 ppm 的药水，比让鱼死一半的浓度浓约 40 倍。</p><p>它在土里留得久；坡地下雨把土冲进水沟、鱼塘，药也跟着去。所以配药、洗喷雾桶要远离鱼塘、水沟和河边，剩下的药水不要倒进水里。','PBZ is moderately toxic to fish and water fleas: at 23.6 mg per litre, half the fish die within 4 days. It is very toxic to water plants such as duckweed: 0.0082 mg per litre halves their growth. It is also moderately toxic to bees and earthworms. A 1,000 ppm spray mix is about 40 times stronger than the level that kills half the fish.</p><p>It stays long in the soil; on slopes, rain that washes treated soil into drains and ponds carries the PBZ with it. So mix and rinse the sprayer well away from fish ponds, drains and streams, and never pour leftover spray into water.','PBZ sederhana toksik kepada ikan dan kutu air: pada 23.6 mg seliter, separuh ikan mati dalam 4 hari. Ia sangat toksik kepada tumbuhan air seperti kiambang: 0.0082 mg seliter melambatkan pertumbuhannya separuh. Ia juga sederhana toksik kepada lebah dan cacing tanah. Bancuhan semburan 1,000 ppm kira-kira 40 kali lebih pekat daripada paras yang membunuh separuh ikan.</p><p>Ia kekal lama dalam tanah; di cerun, hujan yang menghanyutkan tanah ke longkang dan kolam membawa PBZ bersamanya. Jadi bancuh dan bilas penyembur jauh dari kolam ikan, longkang dan sungai, dan jangan tuang baki semburan ke dalam air.')+'</p>',[18,17]);
+  s+=icard('m-green',IC.ga,T('赤霉素（GA3）的残留不用太担心','Gibberellin (GA3) residue is a small worry','Sisa giberelin (GA3) kurang membimbangkan'),
+    '<p>'+T('GA3 在土里分解很快：实验室半衰期约 0.3 天（7 小时左右）；PBZ 却要几个月到两年多（见首页）。美国把用作植物调节剂的赤霉素（GA3 等）列为食物上免设残留限量。对鱼毒性低。用 GA3 要小心的是浓度和时机（见上面的补救步骤），不是残留。','GA3 breaks down fast in soil: lab half-life about 0.3 days (around 7 hours), against months to over two years for PBZ (see Home). The US exempts gibberellins (GA3 and others) used as plant regulators from residue limits on food. It is of low toxicity to fish. With GA3, what needs care is the strength and the timing (see the recovery steps above), not residue.','GA3 terurai cepat dalam tanah: separuh hayat makmal kira-kira 0.3 hari (sekitar 7 jam), berbanding beberapa bulan hingga lebih dua tahun untuk PBZ (lihat Utama). AS mengecualikan giberelin (GA3 dan lain-lain) yang digunakan sebagai pengawal atur tumbuhan daripada had sisa pada makanan. Ketoksikannya kepada ikan rendah. Dengan GA3, yang perlu dijaga ialah kepekatan dan masa, bukan sisa (lihat langkah pemulihan di atas).')+'</p>',[66,67]);
   s+=icard('',IC.basket,T('果实残留限量','Residue limits in fruit','Had sisa dalam buah'),'<ul class="clean">'+
     '<li>'+T('马来西亚食品法规：没有单独列出的农药，照 Codex；没有 Codex 就是每公斤 0.01 毫克。','Malaysia’s Food Regulations: where a pesticide isn’t listed, the Codex limit applies; without one, 0.01 mg/kg.','Peraturan Makanan Malaysia: jika racun tidak disenaraikan, had Codex terpakai; jika tiada, 0.01 mg/kg.')+'</li>'+
-    '<li>'+T('中国 GB 2763-2026（2026 年 3 月 1 日起实施，取代 2021 版）：多效唑在芒果 0.05 毫克/公斤，和旧版一样；仍然没有榴莲的条目。','China GB 2763-2026 (in force since 1 March 2026, replacing the 2021 edition): paclobutrazol in mango 0.05 mg/kg, the same as before; there is still no durian entry.','China GB 2763-2026 (berkuat kuasa sejak 1 Mac 2026, menggantikan edisi 2021): paclobutrazol dalam mangga 0.05 mg/kg, sama seperti dahulu; masih tiada entri untuk durian.')+'</li>'+
-    '<li>'+T('欧盟：默认 0.01 毫克/公斤。','European Union: default 0.01 mg/kg.','Kesatuan Eropah: lalai 0.01 mg/kg.')+'</li>'+
-    '<li>'+T('出口前问清楚买家的要求。','Before exporting, check what the buyer requires.','Sebelum eksport, semak keperluan pembeli.')+'</li></ul>',[21,22,23,14]);
+    '<li>'+T('中国 GB 2763-2026（2026 年 3 月 1 日起实施，取代 2021 版）：多效唑在芒果 0.05 毫克/公斤，和旧版一样；仍然没有榴莲的条目。','China GB 2763-2026 (in force since 1 March 2026, replacing the 2021 edition): paclobutrazol in mango 0.05 mg/kg, the same as before; there is still no durian entry.','China GB 2763-2026 (berkuat kuasa sejak 1 Mac 2026, menggantikan edisi 2021): paklobutrazol dalam mangga 0.05 mg/kg, sama seperti dahulu; masih tiada entri untuk durian.')+'</li>'+
+    '<li>'+T('欧盟：每公斤 0.01 毫克，也就是实验室能测到的最低量；芒果、榴莲都按这个（欧盟法规 2019/89、2023/1719）。','European Union: 0.01 mg/kg, the lowest level labs can measure; this covers mango and durian (Regulations (EU) 2019/89 and 2023/1719).','Kesatuan Eropah: 0.01 mg/kg, paras paling rendah yang boleh diukur makmal; ini meliputi mangga dan durian (Peraturan (EU) 2019/89 dan 2023/1719).')+'</li>'+
+    '<li>'+T('出口前问清楚买家的要求。','Before exporting, check what the buyer requires.','Sebelum eksport, semak keperluan pembeli.')+'</li></ul>',[21,22,68,23,14]);
   s+=icard('m-amber',IC.shield,T('保护自己','Protect yourself','Lindungi diri'),'<p>'+T('照产品标签穿戴手套、口罩、长袖，标签写的安全间隔期和储存方法都要照做。只买标签上有马来西亚农药局注册号、并列出作物的产品。','Wear the gloves, mask and long sleeves the product label asks for, and follow its safety interval and storage instructions. Buy only products with a Malaysian Pesticides Board registration number that list the crop.','Pakai sarung tangan, pelitup dan lengan panjang seperti diminta label produk, dan ikut selang keselamatan serta arahan simpanan. Beli hanya produk dengan nombor pendaftaran Lembaga Racun Makhluk Perosak yang menyenaraikan tanaman.')+'</p>',[]);
   s+='<details><summary>'+IC.book+'<span>'+T('全部参考资料','All references','Semua rujukan')+'</span></summary><div class="in"><ol class="refs rl">';
   for (var i=1;i<REFS.length;i++) s+=refLi(i);
@@ -1292,6 +1309,7 @@ function applyLang(){
   document.title=L(U.title);
   $('#apptitle').textContent=L(U.stitle);
   $('#langbtn').textContent=LSHORT[LANG];
+  $('#instbtn').textContent=T('安装','Install','Pasang');
   $('#toastmsg').textContent=L(U.toast);
   $('#toastgo').textContent=L(U.refresh);
   renderHome(); renderSteps(); renderCalc(); renderCountries(); renderSafe();
@@ -1334,8 +1352,61 @@ function onChip(e){
   if (CHIPKEY[g]){ CHIPKEY[g][0][CHIPKEY[g][1]]=v; save(); var inp=document.getElementById(INOF[g]); if (inp) inp.value=v; syncAll(); calcOut(); gaOut(); }
 }
 
+/* Install button: opens the browser's own install prompt where there is one (Chrome, Edge, Samsung Internet);
+   elsewhere (iPhone, iPad, Firefox, Safari on Mac) it shows the steps for that browser. Same flow as Crop Hormones. */
+var instEvt=null;
+function isStandalone(){ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true; }
+function instSteps(){
+  var ua=navigator.userAgent;
+  var iOS=/iPhone|iPad|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  var android=/Android/.test(ua), firefox=/Firefox|FxiOS/.test(ua), samsung=/SamsungBrowser/.test(ua), edge=/Edg\//.test(ua);
+  var chrome=/Chrome|CriOS/.test(ua) && !edge && !samsung;
+  var macSafari=!iOS && /Macintosh/.test(ua) && /Safari/.test(ua) && !chrome && !edge && !firefox;
+  if (iOS) return { t:T('在 iPhone 或 iPad 上安装','Install on iPhone or iPad','Pasang pada iPhone atau iPad'),
+    l:[[T('点按“分享”','Tap Share','Ketik Kongsi'),T('（带箭头的方框），在浏览器工具栏。',' (the square with an arrow) in the browser toolbar.',' (petak dengan anak panah) di bar alat pelayar.')],
+       [T('往下滑，点按“添加到主屏幕”。','Scroll and tap Add to Home Screen.','Tatal dan ketik Tambah ke Skrin Utama.'),''],
+       [T('点按“添加”。','Tap Add.','Ketik Tambah.'),T('之后从主屏幕打开本软件，没有网络也能用。',' The app opens from your Home Screen and works offline.',' Aplikasi dibuka dari Skrin Utama dan boleh digunakan tanpa internet.')]],
+    n: firefox ? T('在 Firefox 里，“分享”在菜单 (☰) 里。','In Firefox, Share is in the menu (☰).','Dalam Firefox, Kongsi ada dalam menu (☰).') : T('Safari 可以装；iOS 16.4 或更新版本的 Chrome 和 Edge 也可以。','Works in Safari, and in Chrome and Edge on iOS 16.4 or later.','Boleh dalam Safari, dan dalam Chrome serta Edge pada iOS 16.4 atau lebih baharu.') };
+  if (android && firefox) return { t:T('在 Android 上安装','Install on Android','Pasang pada Android'),
+    l:[[T('点按菜单','Tap the menu','Ketik menu'),' (⋮).'],[T('点按“安装”','Tap Install','Ketik Pasang'),T('或“添加到主屏幕”。',' or Add to Home screen.',' atau Tambah ke Skrin utama.')]] };
+  if (android) return { t:T('在 Android 上安装','Install on Android','Pasang pada Android'),
+    l:[[T('点按菜单','Tap the menu','Ketik menu'), samsung ? T(' (☰)，在底部。',' (☰) at the bottom.',' (☰) di bahagian bawah.') : T(' (⋮)，在右上角。',' (⋮) at the top right.',' (⋮) di penjuru kanan atas.')],
+       samsung ? [T('点按“添加页面到”，再选“主屏幕”。','Tap Add page to, then Home screen.','Ketik Tambah halaman ke, kemudian Skrin utama.'),''] : [T('点按“安装应用”','Tap Install app','Ketik Pasang apl'),T('或“添加到主屏幕”。',' or Add to Home screen.',' atau Tambah ke Skrin utama.')],
+       [T('点按“安装”确认。','Confirm with Install.','Sahkan dengan Pasang.'),T('之后从主屏幕打开本软件，没有网络也能用。',' The app opens from your home screen and works offline.',' Aplikasi dibuka dari skrin utama dan boleh digunakan tanpa internet.')]] };
+  if (macSafari) return { t:T('在 Mac 上安装','Install on a Mac','Pasang pada Mac'),
+    l:[[T('在菜单栏选“文件”','In the menu bar, choose File','Di bar menu, pilih Fail'),T(' › “添加到程序坞”（Safari 17 或更新版本）。',' › Add to Dock (Safari 17 or later).',' › Tambah ke Dock (Safari 17 atau lebih baharu).')],[T('点按“添加”。','Click Add.','Klik Tambah.'),'']] };
+  if (firefox) return { t:T('安装本软件','Install this app','Pasang aplikasi ini'),
+    l:[[T('电脑上的 Firefox 不能安装网页软件。','Firefox on a computer can’t install web apps.','Firefox pada komputer tidak boleh memasang aplikasi web.'),T('请用 Chrome 或 Edge 打开本页来安装。',' Open this page in Chrome or Edge to install it.',' Buka halaman ini dalam Chrome atau Edge untuk memasangnya.')]] };
+  return { t:T('在这台电脑上安装','Install on this computer','Pasang pada komputer ini'),
+    l:[[T('点地址栏右边的安装图标','Click the install icon','Klik ikon pasang'),T('（带向下箭头的屏幕）。',' at the right end of the address bar (a screen with a down arrow).',' di hujung kanan bar alamat (skrin dengan anak panah ke bawah).')],
+       [T('或打开菜单','Or open the menu','Atau buka menu'), edge ? T(' (…) › “应用” › “将此站点作为应用安装”。',' (…) › Apps › Install this site as an app.',' (…) › Apl › Pasang tapak ini sebagai apl.') : T(' (⋮) › “投放、保存和分享” › “将网页作为应用安装”。',' (⋮) › Cast, save and share › Install page as app.',' (⋮) › Hantar, simpan dan kongsi › Pasang halaman sebagai apl.')],
+       [T('点“安装”。','Click Install.','Klik Pasang.'),T('本软件会有自己的窗口，没有网络也能用。',' The app gets its own window and works offline.',' Aplikasi mendapat tetingkap sendiri dan boleh digunakan tanpa internet.')]] };
+}
+function instSheet(){
+  var d=$('#instsheet');
+  if (!d){ d=document.createElement('dialog'); d.id='instsheet'; d.setAttribute('aria-labelledby','insth');
+    d.addEventListener('click',function(e){ if (e.target===d) d.close(); }); document.body.appendChild(d); }
+  var st=instSteps();
+  d.innerHTML='<h2 id="insth">'+esc(st.t)+'</h2><ol>'+st.l.map(function(x){ return '<li><b>'+esc(x[0])+'</b>'+esc(x[1])+'</li>'; }).join('')+'</ol>'+
+    (st.n?'<p class="small">'+esc(st.n)+'</p>':'')+'<button type="button" class="btn" id="instok">'+T('知道了','Got it','Faham')+'</button>';
+  $('#instok').onclick=function(){ d.close(); };
+  if (d.showModal) d.showModal(); else d.setAttribute('open','');
+  $('#instok').focus();
+}
+function instInit(){
+  var b=$('#instbtn'); if (!b || isStandalone()) return;
+  var hasPrompt=('BeforeInstallPromptEvent' in window);
+  b.hidden=hasPrompt;
+  window.addEventListener('beforeinstallprompt',function(e){ instEvt=e; b.hidden=false; });
+  window.addEventListener('appinstalled',function(){ b.hidden=true; var d=$('#instsheet'); if (d && d.open) d.close(); });
+  b.onclick=function(){
+    if (instEvt){ var ev=instEvt; instEvt=null; ev.prompt(); ev.userChoice.then(function(c){ b.hidden=(c.outcome==='accepted')||hasPrompt; }); return; }
+    instSheet();
+  };
+}
 function init(){
   applyFs();
+  instInit();
   document.addEventListener('click', onChip);
   $('#nav').onclick=function(e){ var b=e.target.closest('button[data-tab]'); if(b){ showTab(b.getAttribute('data-tab')); window.scrollTo(0,0); } };
   $('#langbtn').onclick=function(){ var order=['zh','en','ms']; setLang(order[(order.indexOf(LANG)+1)%3]); };
