@@ -1,0 +1,72 @@
+/* Calculator checks. Not part of the app. Run: node tests/calc.test.js
+   Pulls the pure functions (between the TESTABLE markers) out of index.html and checks known answers. */
+var fs = require('fs'), path = require('path'), vm = require('vm');
+var html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+var a = html.indexOf('/* ---------- TESTABLE START'), b = html.indexOf('/* ---------- TESTABLE END');
+if (a < 0 || b < 0) { console.error('TESTABLE markers not found'); process.exit(1); }
+var ctx = {}; vm.createContext(ctx); vm.runInContext(html.slice(a, b), ctx);
+var fails = 0, n = 0;
+function check(name, got, want, tol){
+  n++; var ok = (typeof want === 'number') ? Math.abs(got - want) <= (tol || 1e-9) : got === want;
+  if (!ok){ fails++; console.log('FAIL ' + name + ': got ' + got + ', want ' + want); }
+}
+/* number reading: dot decimal, comma only for thousands */
+check('num 2.5', ctx.num('2.5'), 2.5);
+check('num 1,250', ctx.num('1,250'), 1250);
+check('num 2,5 rejected', isNaN(ctx.num('2,5')), true);
+check('num blank', isNaN(ctx.num('')), true);
+check('num -3 rejected', isNaN(ctx.num('-3')), true);
+check('qfmt 5000', ctx.qfmt(5000), '5,000');
+check('qfmt 0.1111', ctx.qfmt(1/9), '0.1111');
+/* Thai protocol: 1,000–1,500 ppm per 20 L = 10% 200–300 g, 15% 130–200 g, 25% 80–120 */
+var r = ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'20'});
+check('10% 1000ppm 20L', r.perTank, 200); check('10% per L', r.perL, 10); check('a.i. per tank g', r.aiPerTank, 20);
+check('10% 1500ppm 20L', ctx.pbzCalc({prod:'p10', ppm:'1500', tank:'20'}).perTank, 300);
+check('15% 1000ppm 20L', ctx.pbzCalc({prod:'p15', ppm:'1000', tank:'20'}).perTank, 133.333333, 1e-4);
+check('15% 1500ppm 20L', ctx.pbzCalc({prod:'p15', ppm:'1500', tank:'20'}).perTank, 200);
+check('25% SC 1000ppm 20L mL', ctx.pbzCalc({prod:'sc25', ppm:'1000', tank:'20'}).perTank, 80);
+check('25% SC 1250ppm per L', ctx.pbzCalc({prod:'sc25', ppm:'1250', tank:'20'}).perL, 5);
+check('25% SC is liquid', ctx.pbzCalc({prod:'sc25', ppm:'1000', tank:'20'}).form, 'liquid');
+/* follow-up 500–700 ppm: 10% 100–150 g, 25% 40–60 */
+check('10% 500ppm', ctx.pbzCalc({prod:'p10', ppm:'500', tank:'20'}).perTank, 100);
+check('25% 700ppm', ctx.pbzCalc({prod:'sc25', ppm:'700', tank:'20'}).perTank, 56);
+/* power pump */
+check('15% 1200ppm 200L', ctx.pbzCalc({prod:'p15', ppm:'1200', tank:'200'}).perTank, 1600);
+/* per tree: Musang King trial 1,250 ppm x 10 L = 12.5 g a.i.; 20 L at 1,000 ppm = 20 g a.i. (Thai trial) */
+var t = ctx.pbzCalc({prod:'p10', ppm:'1250', tank:'200', lpt:'10', trees:'45', canopy:'8'});
+check('a.i. per tree', t.aiPerTree, 12.5); check('product per tree', t.prodPerTree, 125);
+check('trees per tank', t.treesPerTank, 20); check('total L', t.totalL, 450); check('tanks', t.tanks, 2.25); check('tanks up', t.tanksUp, 3);
+check('total product', t.totalProd, 5625); check('a.i. per m', t.aiPerM, 1.5625); check('fert kg (8 m canopy -> 4 kg)', t.fertKg, 4); check('fert total', t.fertTotal, 180);
+check('20L 1000ppm a.i.', ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'20', lpt:'20'}).aiPerTree, 20);
+check('exact tanks not rounded up', ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'20', lpt:'10', trees:'4'}).tanksUp, 2);
+/* other product */
+check('other 5% powder', ctx.pbzCalc({prod:'other', pct:'5', form:'powder', ppm:'1000', tank:'20'}).perTank, 400);
+check('other no form', ctx.pbzCalc({prod:'other', pct:'5', ppm:'1000', tank:'20'}), null);
+check('impossible liquid', ctx.pbzCalc({prod:'other', pct:'0.05', form:'liquid', ppm:'1000', tank:'20'}).impossible, true);
+check('high flag', ctx.pbzCalc({prod:'p10', ppm:'1600', tank:'20'}).high, true);
+check('very high flag', ctx.pbzCalc({prod:'p10', ppm:'2100', tank:'20'}).veryHigh, true);
+check('1500 not high', ctx.pbzCalc({prod:'p10', ppm:'1500', tank:'20'}).high, false);
+check('missing tank', ctx.pbzCalc({prod:'p10', ppm:'1000'}), null);
+/* GA3: 5 ppm = 100 mg per 20 L; 10% product -> 1 g */
+var g = ctx.gaCalc({pct:'10', ppm:'5', tank:'20'});
+check('GA3 10% 5ppm 20L g', g.perTank, 1); check('GA3 mg a.i.', g.aiMg, 100);
+check('GA3 90% 15ppm 200L', ctx.gaCalc({pct:'90', ppm:'15', tank:'200'}).perTank, 3.333333, 1e-4);
+/* dates */
+var d = ctx.dayOf('2027-01-10');
+check('iso round trip', ctx.isoOf(d), '2027-01-10');
+check('bad date', isNaN(ctx.dayOf('2027-02-30')), true);
+var mk = {b2b:[49,49], h:[97,97]}, mt = {b2b:[55,60], h:[115,120]};
+var e = ctx.planCalc(d, mk);
+check('MKP 7 days before', e.mkp[0] - d, -7); check('plastic day before', e.plastic[0] - d, -1);
+check('stop water 10..7 before', e.stopWater[0] - d, -10); check('stop water end', e.stopWater[1] - d, -7);
+check('buds 13..33 after spray', e.buds[0] - d, 13); check('buds end', e.buds[1] - d, 33);
+check('MK bloom', e.bloom[0] - d, 62); check('MK harvest', e.harvest[0] - d, 159); check('MK harvest late', e.harvest[1] - d, 179);
+check('NPK 14 days after bloom', e.feed2[0] - e.bloom[0], 14);
+var m = ctx.planCalc(d, mt);
+check('Monthong harvest early', m.harvest[0] - d, 13 + 55 + 115); check('Monthong harvest late', m.harvest[1] - d, 33 + 60 + 120);
+/* reverse: the spray window must give back the target harvest at its two ends */
+var H = ctx.dayOf('2027-06-15'), w = ctx.sprayFor(H, mt);
+check('reverse late end', ctx.planCalc(w[1], mt).harvest[0], H);
+check('reverse early end', ctx.planCalc(w[0], mt).harvest[1], H);
+console.log((n - fails) + '/' + n + ' checks passed');
+process.exit(fails ? 1 : 0);

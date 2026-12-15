@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>榴莲PBZ催花 · PBZ Durian Flowering · Pembungaan Durian PBZ</title>
+<meta name="description" content="榴莲用 PBZ（多效唑 / Cultar）催花：泰国、越南、柬埔寨、老挝的做法，浓度计算、排日期、用多了怎么办。Durian flower induction with PBZ (paclobutrazol): Thai, Vietnamese, Cambodian and Lao practice, mixing calculator, season planner, overuse risks. By Woo Brothers.">
+<meta name="theme-color" content="#3D6B1F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="榴莲PBZ催花 · PBZ Durian Flowering">
+<meta property="og:description" content="PBZ 怎么配、什么时候喷、用多了怎么办。How to mix PBZ, when to spray, what overuse looks like. Pembungaan durian dengan PBZ.">
+<meta property="og:url" content="https://stanleywoosweeleong.github.io/PBZ/">
+<meta property="og:image" content="https://stanleywoosweeleong.github.io/PBZ/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/pbz-icon-192.png">
+<link rel="apple-touch-icon" href="./icons/pbz-apple-touch-icon.png">
+<style>
+:root{--paper:#FBF8F1;--card:#FFFDF8;--ink:#161616;--ink2:#2E2E2E;--line:#CFC6B4;--sea:#3D6B1F;--sea2:#2C5115;--kelp:#7A5320;--go:#1B6E2A;--gobg:#E3F2E1;--warn:#8A5A00;--warnbg:#FFF1CC;--stop:#A3201B;--stopbg:#FBE1DE;--skip:#3B3B3B;--skipbg:#ECE8E0;--fs:18px}
+html.fs1{--fs:20px}html.fs2{--fs:22px}
+html{font-size:var(--fs)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:500 1rem/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+body.picking{overflow:hidden}
+header{position:sticky;top:0;z-index:20;background:var(--sea);color:#fff;display:flex;align-items:center;gap:.5rem;padding:.5rem max(.7rem,env(safe-area-inset-right)) .5rem max(.7rem,env(safe-area-inset-left));padding-top:calc(.5rem + env(safe-area-inset-top))}
+header img{width:36px;height:36px;border-radius:8px;flex:none}
+header h1{font-size:1.1rem;min-width:0;margin:0;flex:1;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{flex:none;min-width:48px;height:42px;max-height:none;border:2px solid #fff;background:transparent;color:#fff;font-family:inherit;font-weight:700;font-size:1rem;line-height:1;border-radius:8px;padding:0 .6rem;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:.9rem max(.95rem,env(safe-area-inset-right)) 1.5rem max(.95rem,env(safe-area-inset-left));overflow-wrap:anywhere}
+main *{min-width:0}
+img,svg,video,canvas{max-width:100%}
+section.tab[hidden]{display:none}
+h2,h3,.tile span,.act,summary span{text-wrap:balance}
+p,li{text-wrap:pretty}
+h2{font-size:1.3rem;font-weight:700;margin:1.2rem 0 .5rem;line-height:1.3;color:var(--sea2)}
+h3{font-size:1.12rem;font-weight:700;margin:1rem 0 .4rem;line-height:1.35}
+p{margin:.45rem 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:.8rem;margin:.6rem 0}
+/* one card pattern everywhere: icon and title in a row on top, text full width below, sources inside the card */
+.icard{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:.8rem;margin:.6rem 0}
+.icard .ich{display:flex;align-items:center;gap:.7rem;margin:0 0 .4rem}
+.icard .ich>svg,.icard .ich .ico,.icard .ich .ico svg{width:48px;height:48px;flex:none}
+.icard .ich>b,.icard .ich>div{flex:1 1 auto;font-size:1.05rem;font-weight:700;line-height:1.35;text-wrap:balance}
+.icard .icb>p{margin:.4rem 0}.icard .icb>p:first-child{margin-top:0}.icard .icb>p:last-child{margin-bottom:0}
+.icard details.srcd{margin-top:.5rem}
+.lead{font-size:1.05rem}
+.src{font-size:.92em;color:var(--ink2);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .7rem}
+.chip{border:2px solid var(--sea);background:#fff;color:var(--sea2);font-family:inherit;font-weight:600;font-size:.95rem;line-height:1.25;padding:.55rem .75rem;border-radius:6px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;max-width:100%;text-align:left}
+.chip[aria-pressed="true"]{background:var(--sea);color:#fff}
+.chip svg{width:28px;height:28px;flex:none}
+.chip.small{min-height:44px;padding:.45rem .6rem;font-size:.9rem}
+.settings{border-color:var(--sea);background:#F1F6EA}
+.settings h3{margin-top:.2rem}
+.lbl{display:block;font-weight:700;margin:.6rem 0 .25rem}
+input[type=number],input[type=text],textarea{font-family:inherit;font-weight:600;font-size:1.1rem;line-height:1.3;color:var(--ink);background:#fff;border:2px solid #8C8472;border-radius:6px;padding:.55rem .65rem;width:100%;max-width:12rem}
+textarea{max-width:100%;width:100%;min-height:6rem;font-size:1rem;overflow-wrap:anywhere;resize:none;overflow:hidden;field-sizing:content}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{font-weight:700;margin-left:.4rem}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem}
+.row input{flex:1 1 7rem;width:auto}
+.big{font-size:1.8rem;font-weight:800;line-height:1.2;color:var(--sea2)}
+.result{border-color:var(--go);background:var(--gobg)}
+.result.empty{border-color:var(--line);background:var(--card)}
+.result.stop{border-color:var(--stop);background:var(--stopbg)}
+.note.strong{border-color:var(--stop);background:var(--stopbg)}.note.strong>p+p{margin-top:.4rem}
+.verdict .ich h3{margin:.1rem 0 0}.verdict .vtag{margin:0}
+.v-go{border-color:var(--go);background:var(--gobg)}.v-reduce{border-color:var(--warn);background:var(--warnbg)}.v-pause{border-color:var(--stop);background:var(--stopbg)}.v-skip{border-color:var(--skip);background:var(--skipbg)}
+.vtag{display:inline-block;font-weight:700;max-width:100%;padding:.1rem .5rem;border-radius:4px;color:#fff;margin-bottom:.25rem}
+.t-go{background:var(--go)}.t-reduce{background:var(--warn)}.t-pause{background:var(--stop)}.t-skip{background:var(--skip)}
+details{background:var(--card);border:2px solid var(--line);border-radius:10px;margin:.6rem 0}
+details>summary{cursor:pointer;list-style:none;padding:.8rem;font-weight:700;font-size:1.05rem;line-height:1.35;display:flex;align-items:center;gap:.7rem;min-height:52px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";margin-left:auto;font-size:1.4rem;font-weight:800;color:var(--sea)}
+details[open]>summary::after{content:"−"}
+details>summary svg{width:48px;height:48px;flex:none}
+details .in{padding:0 .8rem .8rem}details .in>p:first-child{margin-top:0}
+details>summary>span{flex:1 1 auto}
+ul.clean{padding-left:1.2rem;margin:.3rem 0}ul.clean li{margin:.25rem 0}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:.4rem 0}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.6rem;align-items:start;margin:.55rem 0}
+ol.steps>li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.m-red{border-color:var(--stop);background:var(--stopbg)}.m-amber{border-color:var(--warn);background:var(--warnbg)}.m-green{border-color:var(--go);background:var(--gobg)}
+.fig{display:block;width:100%;height:auto;margin:.4rem 0}
+.wheel{max-width:26rem;margin:.4rem auto}.wsl{cursor:pointer;outline:none}.wsl:focus-visible path{stroke:#3D6B1F;stroke-width:5}
+.stnav{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.5rem -.2rem 1rem;padding:.5rem .2rem;background:var(--paper);border-top:2px solid #CFC6B4}.stpos{font-weight:800;white-space:nowrap}
+.labrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:center;border-bottom:2px solid var(--line);padding:.45rem 0}
+.labrow .labin{display:flex;align-items:center;gap:.3rem;white-space:nowrap}
+.labrow input{width:5.2rem;max-width:5.2rem;padding:.4rem .45rem}
+.refs li{margin:.45rem 0;word-break:break-word}
+.refs a{color:var(--sea2);font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:3px solid var(--sea);display:flex;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+nav button{flex:1 1 0;min-width:0;border:0;background:none;padding:.4rem .1rem .45rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;font-family:inherit;font-weight:600;font-size:.78rem;line-height:1.15;color:var(--ink2);cursor:pointer;min-height:64px}
+nav button svg{width:30px;height:30px}
+nav button[aria-current="page"]{color:var(--sea2);background:#E6F0DC}
+.toast{position:fixed;left:max(.6rem,env(safe-area-inset-left));right:max(.6rem,env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;background:var(--ink);color:#fff;border-radius:10px;padding:.7rem .8rem;display:flex;gap:.5rem;align-items:center;font-weight:700}
+.toast[hidden]{display:none}
+.toast span{flex:1;min-width:0}
+.toast button{font-family:inherit;font-weight:800;font-size:1rem;border:2px solid #fff;background:#fff;color:var(--ink);border-radius:6px;padding:.45rem .7rem;min-height:44px}
+.toast #toastx{background:transparent;color:#fff}
+#langpick{position:fixed;inset:0;z-index:60;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom))}
+#langpick[hidden]{display:none}
+#langpick:focus{outline:0}
+#langpick img{width:120px;height:120px;border-radius:22px}
+#langpick .lptitle{font-size:1.45rem;font-weight:800;text-align:center;margin:0 0 .6rem;line-height:1.4;color:var(--sea2)}
+#langpick button{width:min(18rem,84vw);height:60px;font-family:inherit;font-weight:800;font-size:1.3rem;border:3px solid var(--sea);background:#fff;color:var(--sea2);border-radius:10px;cursor:pointer}
+.qr{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.qr>div{flex:1 1 10rem}
+.qr svg{width:160px;height:160px;flex:none;border:2px solid var(--line);border-radius:6px}
+.btn{max-width:100%;font-family:inherit;font-weight:800;font-size:1.05rem;border:0;background:var(--sea);color:#fff;border-radius:8px;padding:.75rem 1rem;min-height:50px;cursor:pointer}
+.btn.wa{background:#1F7A45}
+.hero h2{font-size:1.2rem}
+li>a[target]{white-space:nowrap}
+.hero{border:2px solid var(--go);background:var(--gobg);border-radius:10px;padding:.8rem;margin:.3rem 0 .6rem}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.5rem 0}
+.tile{background:#fff;border-radius:8px;padding:.55rem .4rem;text-align:center;font-weight:700;line-height:1.3}
+.tile svg{width:54px;height:54px;display:block;margin:0 auto .25rem}
+.notc .ico{position:relative}
+.notc .ico::after{content:'✕';position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--stop);color:#fff;font:900 15px/24px system-ui,sans-serif;text-align:center}
+.pairbox{border:2px solid var(--line);border-radius:10px;background:var(--card);padding:.8rem;margin:.6rem 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.pcard{text-align:center;padding:.2rem 0}
+.pcard svg{width:64px;height:76px;display:block;margin:0 auto .3rem}.pcard p{margin:.3rem 0 0}
+.act{font-weight:800;font-size:1.12rem;line-height:1.4;margin:.2rem 0 .5rem;padding:.45rem .6rem;background:#fff;border-radius:6px}
+.btn.ghost{background:#fff;color:var(--sea);border:2px solid var(--sea)}
+.note{border:2px solid var(--warn);border-left-width:6px;background:var(--warnbg);padding:.8rem;border-radius:10px;margin:.6rem 0}.note>p{margin:0}
+/* a source line that belongs to a group of cards sits right under the last card */
+.icard+details.srcd,.note+details.srcd{margin-top:-.3rem}
+.foot{margin-top:1.5rem;font-size:.95rem}
+.wb-row{margin:.5rem 0 .6rem;font-size:1rem;font-weight:600;color:var(--ink)}.wb-link{font-weight:800;color:var(--sea2);white-space:nowrap}
+.shbtns{display:grid;gap:.5rem;margin:.6rem 0 .2rem}.shbtns .btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;width:100%}
+.shst{min-height:1.4em;margin:.2rem 0;color:#1F7A45;font-weight:700}.shst.err{color:var(--stop)}
+a{color:var(--sea2)}
+p.small,.small{font-size:.95rem}
+details.srcd{border:0;background:none;margin:.25rem 0 0;border-radius:0}
+details.srcd>summary{min-height:0;padding:.15rem 0;font-weight:700;font-size:.9rem;color:var(--ink2);gap:.3rem}
+details.srcd>summary::after{font-size:1.05rem;margin-left:.3rem}
+details.srcd ol{margin:.2rem 0 .3rem;padding-left:1.6rem;font-size:.9rem;font-weight:500}
+details.srcd li{margin:.25rem 0;word-break:break-word}
+ol.rl{list-style:none;padding-left:0!important}
+ol.rl li{display:grid;grid-template-columns:1.9em 1fr;column-gap:.35em}
+ol.rl .rn{text-align:right;font-variant-numeric:tabular-nums}
+.verdict h3{color:var(--ink)}
+
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.6rem 0}
+.flow>div{background:#fff;border:2px solid var(--line);border-radius:8px;padding:.45rem .3rem;text-align:center;font-weight:700;font-size:.92rem;line-height:1.3;position:relative}
+.flow>div svg{width:56px;height:56px;display:block;margin:0 auto .2rem}
+.flow>div .fn{position:absolute;left:.3rem;top:.2rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--sea);color:#fff;font-size:.85rem;line-height:1.5rem}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.5rem 0}
+.keys>div{background:#fff;border:2px solid var(--line);border-radius:8px;padding:.55rem .5rem}
+.keys b{display:block;font-size:1.25rem;color:var(--sea2);line-height:1.25}
+.keys span{font-size:.95rem}
+.chk{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.6rem;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:8px;padding:.55rem .6rem;margin:.4rem 0;font-family:inherit;font-weight:600;font-size:1rem;line-height:1.4;color:var(--ink);cursor:pointer;min-height:56px}
+.chk .box{width:2.4rem;height:2.4rem;border:3px solid var(--sea);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#fff;background:#fff}
+.chk[aria-pressed="true"]{border-color:var(--go);background:var(--gobg)}
+.chk[aria-pressed="true"] .box{background:var(--go);border-color:var(--go)}
+.tl{list-style:none;padding:0;margin:.5rem 0}
+.tl>li{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:.6rem;align-items:start;border-left:4px solid var(--sea);margin-left:1.6rem;padding:0 0 .9rem 0;position:relative}
+.tl>li:last-child{border-left-color:transparent}
+.tl>li>svg{width:3.2rem;height:3.2rem;margin-left:-1.85rem;background:var(--paper);border-radius:50%}
+.tl .when{display:block;font-weight:800;color:var(--sea2);font-size:1.05rem}
+.tl .what{font-weight:700}
+.tl p{margin:.2rem 0}
+.flag{width:56px;height:38px;flex:none;border:1px solid #8C8472;border-radius:3px}
+.icard .ich>svg.flag{width:56px;height:38px}
+.rtab{width:100%;border-collapse:collapse;margin:.4rem 0;font-size:.97rem}
+.rtab th,.rtab td{border-bottom:2px solid var(--line);padding:.4rem .3rem;text-align:left;vertical-align:top}
+.rtab th{font-weight:800;color:var(--sea2)}
+.rtab td.n{text-align:right;white-space:nowrap;font-weight:700}
+.outgrid{display:grid;gap:.15rem;margin:.3rem 0}
+.outgrid p{margin:.15rem 0}
+.warnline{font-weight:700;color:var(--stop)}
+input[type=date]{font-family:inherit;font-weight:600;font-size:1.1rem;color:var(--ink);background:#fff;border:2px solid #8C8472;border-radius:6px;padding:.5rem .6rem;min-height:48px;max-width:100%}
+.stepcard .ich .sn{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:1.1rem}
+.nosrc{color:var(--ink2);font-style:italic}
+.verd{display:flex;gap:.6rem;align-items:center}.verd svg{width:48px;height:48px;flex:none}
+</style>
+</head>
+
+<body>
+<header>
+  <img src="./icons/pbz-icon-192.png" alt="">
+  <h1 id="apptitle">榴莲PBZ催花</h1>
+  <button type="button" class="hbtn" id="fsbtn" aria-label="Aa">Aa</button>
+  <button type="button" class="hbtn" id="langbtn">中文</button>
+</header>
+<main>
+  <section class="tab" id="tab-home"></section>
+  <section class="tab" id="tab-steps" hidden></section>
+  <section class="tab" id="tab-calc" hidden></section>
+  <section class="tab" id="tab-world" hidden></section>
+  <section class="tab" id="tab-safe" hidden></section>
+  <p class="wb-row" id="wbrow"><span class="wb-more">更多软件：</span> <a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
+</main>
+<nav id="nav"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastmsg"></span>
+  <button type="button" id="toastgo"></button>
+  <button type="button" id="toastx" aria-label="✕">✕</button>
+</div>
+<div id="langpick" role="dialog" aria-modal="true" tabindex="-1" aria-label="中文 · English · Malay" hidden>
+  <img src="./icons/pbz-icon-192.png" alt="">
+  <p class="lptitle">榴莲PBZ催花<br>PBZ Durian Flowering<br>Pembungaan Durian PBZ</p>
+  <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
+  <button type="button" data-lang="en" lang="en">English</button>
+  <button type="button" data-lang="ms" lang="ms">Malay</button>
+</div>
+<template id="qrsvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" width="200" height="200" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="33" height="33" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM18 3h1v1h-1zM21 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM2 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM3 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM30 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM29 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1z" fill="#000"/></svg></template>
+<script>
+/* ---------- Illustrations (inline SVG, no text inside) ---------- */
+function svgw(vb, body, cls){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'>'+body+'</svg>'; }
+function leaf(x,y,rot,col,len){ len=len||16; return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+len+'" ry="'+(len*0.38)+'" transform="rotate('+rot+' '+x+' '+y+')" fill="'+col+'"/>'; }
+function spikes(cx, cy, rx, ry, n, col){
+  var s = '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+col+'"/>';
+  for (var i=0;i<n;i++){
+    var a=i/n*Math.PI*2, x=cx+Math.cos(a)*rx, y=cy+Math.sin(a)*ry, x2=cx+Math.cos(a)*(rx+4), y2=cy+Math.sin(a)*(ry+4), px=-Math.sin(a)*2.6, py=Math.cos(a)*2.6;
+    s+='<polygon points="'+(x+px).toFixed(1)+','+(y+py).toFixed(1)+' '+x2.toFixed(1)+','+y2.toFixed(1)+' '+(x-px).toFixed(1)+','+(y-py).toFixed(1)+'" fill="'+col+'"/>';
+  }
+  return s;
+}
+var BRANCH = '<path d="M4 18 Q30 10 60 16" stroke="#6B4A22" stroke-width="4" fill="none" stroke-linecap="round"/>';
+function flower(x,y){ return '<path d="M'+x+' '+(y-12)+'v8" stroke="#6B4A22" stroke-width="1.6"/><path d="M'+(x-6)+' '+(y-4)+'q6-4 12 0l-2 11h-8z" fill="#FFF7E0" stroke="#C9B26A" stroke-width="1.3"/><path d="M'+(x-2)+' '+(y+7)+'l-1 7M'+x+' '+(y+7)+'v8M'+(x+2)+' '+(y+7)+'l1 7" stroke="#D6A014" stroke-width="1.4"/>'; }
+function tree(extra){ return '<rect x="29" y="34" width="6" height="26" fill="#6B4A22"/><path d="M32 4C14 4 6 18 10 30c4 10 18 12 22 12s18-2 22-12C58 18 50 4 32 4z" fill="#2E7330"/>'+(extra||''); }
+var IC = {
+  flushYoung: svgw('0 0 64 64', BRANCH+leaf(18,30,35,'#C9A96E',13)+leaf(34,30,50,'#D8B985',12)+leaf(48,30,40,'#C9A96E',13)+leaf(26,8,-30,'#DCC08F',10)+leaf(46,8,-25,'#D8B985',10)),
+  flushHalf: svgw('0 0 64 64', BRANCH+leaf(18,30,35,'#8CC63F',15)+leaf(34,31,50,'#9BD36A',14)+leaf(48,30,40,'#8CC63F',15)+leaf(25,7,-30,'#A6D46F',12)+leaf(46,7,-25,'#9BD36A',12)),
+  flushMature: svgw('0 0 64 64', BRANCH+leaf(16,30,35,'#1F5E22',16)+leaf(32,32,50,'#24692A',16)+leaf(48,30,40,'#1F5E22',16)+leaf(24,6,-30,'#2A7230',13)+leaf(46,6,-25,'#24692A',13)),
+  tree: svgw('0 0 64 64', tree()),
+  oldTree: svgw('0 0 64 64', tree('<g fill="#9BD36A"><circle cx="20" cy="14" r="3"/><circle cx="44" cy="12" r="3"/><circle cx="32" cy="8" r="3"/></g>')),
+  harvestCut: svgw('0 0 64 64', tree()+'<path d="M44 44l14-14M50 44l8-8" stroke="#3B3B3B" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="46" r="4" fill="none" stroke="#3B3B3B" stroke-width="2.5"/><circle cx="52" cy="50" r="4" fill="none" stroke="#3B3B3B" stroke-width="2.5"/>'),
+  sack: svgw('0 0 64 64','<path d="M16 14h32l4 10-4 34H16l-4-34z" fill="#E7D7B5" stroke="#8C6A3A" stroke-width="2.5"/><path d="M16 14q16-8 32 0" fill="none" stroke="#8C6A3A" stroke-width="2.5"/><circle cx="25" cy="38" r="5" fill="#3D6B1F"/><circle cx="39" cy="38" r="5" fill="#D6A014"/><circle cx="32" cy="48" r="4" fill="#A3201B"/>'),
+  jug: svgw('0 0 64 64','<path d="M22 10h14v8l8 8v30a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V26l8-8z" fill="#fff" stroke="#3B3B3B" stroke-width="2.5"/><rect x="14" y="34" width="30" height="16" fill="#1E88E5" opacity=".75"/><path d="M44 30h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#3B3B3B" stroke-width="2.5"/><path d="M50 6l4 6M56 14l6 2" stroke="#1E88E5" stroke-width="2.5" stroke-linecap="round"/>'),
+  dry: svgw('0 0 64 64','<circle cx="18" cy="16" r="10" fill="#F2A900"/><g stroke="#F2A900" stroke-width="3" stroke-linecap="round"><path d="M18 1v4M18 27v4M3 16h4M29 16h4M7 5l3 3M26 24l3 3M7 27l3-3M26 8l3-3"/></g><path d="M2 44l30-8 30 8v6H2z" fill="#BFC7CC" opacity=".9"/><rect x="2" y="48" width="60" height="14" fill="#B98A55"/><path d="M12 48l4 6-3 8M30 48l-3 6 4 8M48 48l3 7-4 7" stroke="#6B4A22" stroke-width="2" fill="none"/><path d="M40 10v6M44 20h8" stroke="#A3201B" stroke-width="0"/><path d="M48 8c0 0-6 8-6 12a6 6 0 0 0 12 0c0-4-6-12-6-12z" fill="#1E88E5"/><path d="M40 6l16 18" stroke="#A3201B" stroke-width="3.5" stroke-linecap="round"/>'),
+  spray: svgw('0 0 64 64', '<g transform="translate(14 0)">'+tree()+'</g><rect x="2" y="46" width="14" height="12" rx="2" fill="#A3201B"/><circle cx="6" cy="60" r="3" fill="#3B3B3B"/><circle cx="13" cy="60" r="3" fill="#3B3B3B"/><path d="M16 50q8-2 10-14" stroke="#3B3B3B" stroke-width="2.5" fill="none"/><g fill="#1E88E5" opacity=".8"><circle cx="30" cy="30" r="1.8"/><circle cx="34" cy="26" r="1.8"/><circle cx="30" cy="22" r="1.8"/><circle cx="36" cy="32" r="1.8"/><circle cx="38" cy="22" r="1.8"/><circle cx="33" cy="18" r="1.8"/></g>'),
+  buds: svgw('0 0 64 64', BRANCH+leaf(52,6,-25,'#1F5E22',12)+'<g fill="#C9B26A"><circle cx="16" cy="24" r="3.6"/><circle cx="21" cy="26" r="3.6"/><circle cx="18" cy="30" r="3.6"/><circle cx="36" cy="22" r="3.6"/><circle cx="41" cy="25" r="3.6"/><circle cx="38" cy="29" r="3.6"/><circle cx="33" cy="27" r="3"/></g><g fill="#8E7A3A"><circle cx="16" cy="24" r="1.3"/><circle cx="36" cy="22" r="1.3"/><circle cx="41" cy="25" r="1.3"/></g>'),
+  bloom: svgw('0 0 64 64', BRANCH+flower(16,32)+flower(28,34)+flower(42,31)+flower(52,30)),
+  fruitSet: svgw('0 0 64 64', BRANCH+'<path d="M20 17v8M44 16v10" stroke="#6B4A22" stroke-width="2.5"/>'+spikes(20,32,6,7,14,'#7FA33A')+spikes(44,35,7,9,16,'#7FA33A')),
+  fruit: svgw('0 0 64 64', BRANCH+'<path d="M32 15v8" stroke="#6B4A22" stroke-width="3"/>'+spikes(32,42,15,18,28,'#7FA33A')),
+  basket: svgw('0 0 64 64', spikes(22,30,11,13,20,'#9DB23E')+spikes(42,28,11,13,20,'#8CA637')+'<path d="M6 38h52l-6 22H12z" fill="#B98A55" stroke="#6B4A22" stroke-width="2.5"/><path d="M14 46h36M16 53h32" stroke="#6B4A22" stroke-width="2"/>'),
+  rain: svgw('0 0 64 64','<path d="M14 30a10 10 0 0 1 4-19 13 13 0 0 1 24 2 9 9 0 0 1 4 17z" fill="#8FA3B0"/><g stroke="#1E88E5" stroke-width="3" stroke-linecap="round"><path d="M18 36l-3 7M28 36l-3 7M38 36l-3 7"/></g><circle cx="46" cy="46" r="14" fill="#fff" stroke="#3B3B3B" stroke-width="3"/><path d="M46 38v8l6 4" stroke="#3B3B3B" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+  ruler: svgw('0 0 64 64', tree()+'<path d="M6 50h52" stroke="#A3201B" stroke-width="3"/><path d="M6 46v8M58 46v8" stroke="#A3201B" stroke-width="3"/>'),
+  scale: svgw('0 0 64 64','<rect x="8" y="40" width="48" height="16" rx="3" fill="#3B3B3B"/><rect x="18" y="44" width="28" height="8" rx="1" fill="#C5E1A5"/><path d="M14 40l4-10h28l4 10" fill="#8C8472"/><path d="M22 30c0-8 20-8 20 0" fill="#fff" stroke="#3B3B3B" stroke-width="2"/>'),
+  bucket: svgw('0 0 64 64','<path d="M12 18h40l-5 40H17z" fill="#1E88E5" opacity=".85"/><path d="M12 18h40" stroke="#0D47A1" stroke-width="3"/><path d="M14 18q18-16 36 0" fill="none" stroke="#3B3B3B" stroke-width="2.5"/><path d="M40 6l-8 22" stroke="#8C6A3A" stroke-width="4" stroke-linecap="round"/><g fill="#fff" opacity=".8"><circle cx="24" cy="32" r="2"/><circle cx="34" cy="40" r="2.5"/><circle cx="28" cy="48" r="2"/></g>'),
+  stalk: svgw('0 0 64 64', BRANCH+'<path d="M22 16v4M34 16v4M46 16v4" stroke="#6B4A22" stroke-width="2.5"/>'+spikes(20,30,8,9,16,'#7FA33A')+spikes(34,31,7,10,16,'#8CA637')+spikes(47,29,8,8,16,'#7FA33A')+'<path d="M26 44l-3 6M40 44l3 6" stroke="#A3201B" stroke-width="3" stroke-linecap="round"/>'),
+  small: svgw('0 0 64 64', spikes(20,36,14,16,24,'#7FA33A')+spikes(48,42,7,8,14,'#7FA33A')+'<path d="M36 40l6 0M39 37l3 3-3 3" stroke="#A3201B" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+  drop: svgw('0 0 64 64', BRANCH+'<path d="M24 16v6" stroke="#6B4A22" stroke-width="2.5"/>'+spikes(24,27,5,6,12,'#7FA33A')+spikes(42,52,5,6,12,'#7FA33A')+'<path d="M40 22v16M35 33l5 6 5-6" stroke="#A3201B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 60h52" stroke="#B98A55" stroke-width="4"/>'),
+  burn: svgw('0 0 64 64', leaf(28,30,-35,'#3C8A3A',26)+'<path d="M48 12q8 6 4 16-6 4-10-2z" fill="#8B5A2B"/><path d="M8 46q4 6 12 6" stroke="#8B5A2B" stroke-width="5" fill="none"/>'+leaf(46,50,30,'#C9A14E',12)+leaf(54,58,60,'#B07A2E',9)),
+  noFlush: svgw('0 0 64 64','<path d="M4 40 Q30 32 60 38" stroke="#6B4A22" stroke-width="5" fill="none" stroke-linecap="round"/>'+leaf(18,48,35,'#1F5E22',12)+leaf(40,46,30,'#1F5E22',12)+'<path d="M52 36v-6" stroke="#6B4A22" stroke-width="3"/><circle cx="52" cy="28" r="3" fill="#8CC63F"/><circle cx="46" cy="16" r="10" fill="none" stroke="#A3201B" stroke-width="3"/><path d="M39 9l14 14" stroke="#A3201B" stroke-width="3"/>'),
+  gum: svgw('0 0 64 64','<rect x="22" y="2" width="20" height="60" rx="4" fill="#7A5320"/><path d="M26 10v44M38 6v50" stroke="#5E3E16" stroke-width="2"/><path d="M30 26c-4 6-2 12 2 16 3-6 2-11-2-16z" fill="#C0392B"/><path d="M32 42c0 6-2 10-3 14" stroke="#8E2A1E" stroke-width="3" fill="none"/>'),
+  soil: svgw('0 0 64 64','<rect x="2" y="10" width="60" height="16" fill="#8B5E34"/><rect x="2" y="26" width="60" height="18" fill="#A0703F"/><rect x="2" y="44" width="60" height="18" fill="#B98A55"/><g fill="#A3201B"><circle cx="10" cy="16" r="2.4"/><circle cx="20" cy="20" r="2.4"/><circle cx="30" cy="15" r="2.4"/><circle cx="40" cy="21" r="2.4"/><circle cx="50" cy="16" r="2.4"/><circle cx="56" cy="22" r="2.4"/><circle cx="16" cy="32" r="2"/><circle cx="44" cy="34" r="2"/><circle cx="30" cy="52" r="1.6"/></g><path d="M2 10h60" stroke="#2E7330" stroke-width="4"/>'),
+  ga: svgw('0 0 64 64','<rect x="12" y="16" width="22" height="40" rx="4" fill="#fff" stroke="#3B3B3B" stroke-width="2.5"/><rect x="16" y="8" width="14" height="8" fill="#3B3B3B"/><rect x="12" y="32" width="22" height="12" fill="#43A047"/><path d="M48 58V24M40 32l8-10 8 10" stroke="#1B6E2A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+leaf(52,20,-50,'#8CC63F',8)),
+  hidden: svgw('0 0 64 64','<path d="M16 10h24l10 10v38H16z" fill="#fff" stroke="#3B3B3B" stroke-width="2.5"/><path d="M40 10v10h10" fill="none" stroke="#3B3B3B" stroke-width="2.5"/><circle cx="33" cy="38" r="10" fill="none" stroke="#A3201B" stroke-width="4"/><path d="M33 33v6" stroke="#A3201B" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="43" r="2" fill="#A3201B"/>'),
+  globe: svgw('0 0 64 64','<circle cx="32" cy="32" r="26" fill="#1E88E5"/><path d="M20 14c6 4 4 10 10 12s4 10 0 14-2 10 2 14M40 10c-2 6 4 8 8 10s6 10 2 14" fill="none" stroke="#8CC63F" stroke-width="6" stroke-linecap="round"/>'),
+  shield: svgw('0 0 64 64','<path d="M32 4l24 9v17c0 15-10 26-24 31C18 56 8 45 8 30V13z" fill="#1B6E2A"/><path d="M20 32l8 8 16-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  book: svgw('0 0 64 64','<path d="M6 12c9-4 18-4 26 2 8-6 17-6 26-2v40c-9-4-18-4-26 2-8-6-17-6-26-2z" fill="#fff" stroke="#3D6B1F" stroke-width="3" stroke-linejoin="round"/><path d="M32 14v40" stroke="#3D6B1F" stroke-width="3"/>'),
+  science: svgw('0 0 64 64', tree('<path d="M32 58V40" stroke="#1E88E5" stroke-width="3"/><path d="M26 44l6-7 6 7" stroke="#1E88E5" stroke-width="3" fill="none"/>')+'<path d="M10 62q22-8 44 0" stroke="#B98A55" stroke-width="4" fill="none"/>'),
+  cal: svgw('0 0 64 64','<rect x="6" y="10" width="52" height="48" rx="5" fill="#fff" stroke="#3B3B3B" stroke-width="3"/><path d="M6 22h52" stroke="#3B3B3B" stroke-width="3"/><path d="M18 4v12M46 4v12" stroke="#3B3B3B" stroke-width="4" stroke-linecap="round"/><g fill="#3D6B1F"><rect x="14" y="28" width="8" height="7"/><rect x="28" y="28" width="8" height="7"/><rect x="42" y="28" width="8" height="7"/><rect x="14" y="40" width="8" height="7"/></g><rect x="28" y="40" width="8" height="7" fill="#D6A014"/>'),
+  /* verdict marks */
+  go: svgw('0 0 54 54','<circle cx="27" cy="27" r="25" fill="#1B6E2A"/><path d="M15 28l8 8 16-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  wait: svgw('0 0 54 54','<circle cx="27" cy="27" r="25" fill="#8A5A00"/><path d="M27 13v15l9 6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'),
+  stop: svgw('0 0 54 54','<circle cx="27" cy="27" r="25" fill="#A3201B"/><path d="M17 17l20 20M37 17L17 37" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'),
+  /* flags (simplified, no text) */
+  flagTH: svgw('0 0 60 40','<rect width="60" height="40" fill="#A51931"/><rect y="6.7" width="60" height="26.6" fill="#F4F5F8"/><rect y="13.3" width="60" height="13.4" fill="#2D2A4A"/>','flag'),
+  flagVN: svgw('0 0 60 40','<rect width="60" height="40" fill="#DA251D"/><path d="M30 8l3.5 10.8H45l-9.2 6.7 3.5 10.8L30 29.6l-9.3 6.7 3.5-10.8L15 18.8h11.5z" fill="#FFFF00"/>','flag'),
+  flagKH: svgw('0 0 60 40','<rect width="60" height="40" fill="#032EA1"/><rect y="10" width="60" height="20" fill="#E00025"/><path d="M20 27h20v-2h-2v-5h-2v-4h-2v-3h-1l-1-3-1 3h-1v3h-2v4h-2v5h-2v2z" fill="#fff"/>','flag'),
+  flagLA: svgw('0 0 60 40','<rect width="60" height="40" fill="#CE1126"/><rect y="10" width="60" height="20" fill="#002868"/><circle cx="30" cy="20" r="8" fill="#fff"/>','flag'),
+  flagMY: svgw('0 0 60 40', (function(){ var s='<rect width="60" height="40" fill="#fff"/>'; for (var i=0;i<7;i++) s+='<rect y="'+(i*40/7*1).toFixed(2)+'" width="60" height="'+(40/14).toFixed(2)+'" fill="#CC0001"/>'; return s+'<rect width="30" height="22.86" fill="#010066"/><circle cx="12" cy="11.4" r="7" fill="#FC0"/><circle cx="14.2" cy="11.4" r="6" fill="#010066"/><path d="M22 6l1.2 3.6 3.8-.4-2.8 2.4 2.8 2.4-3.8-.4L22 17l-1.2-3.4-3.8.4 2.8-2.4-2.8-2.4 3.8.4z" fill="#FC0"/>'; })(),'flag'),
+  pump: svgw('0 0 32 32','<rect x="2" y="14" width="13" height="11" rx="2" fill="currentColor"/><circle cx="6" cy="27" r="3" fill="currentColor"/><circle cx="12" cy="27" r="3" fill="currentColor"/><path d="M15 19c6 0 4 8 10 8h5" stroke="currentColor" stroke-width="2.4" fill="none"/><rect x="4" y="6" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>'),
+  knap: svgw('0 0 32 32','<rect x="8" y="5" width="13" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M21 22c4 0 5-4 9-8" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M11 10h7" stroke="currentColor" stroke-width="2.4"/>'),
+  /* nav */
+  navHome: svgw('0 0 32 32','<path d="M4 15L16 5l12 10v13H19v-8h-6v8H4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>'),
+  navSteps: svgw('0 0 32 32','<rect x="5" y="6" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M5 12h22M11 3v6M21 3v6" stroke="currentColor" stroke-width="2.6"/><path d="M10 19l3 3 6-6" stroke="currentColor" stroke-width="2.6" fill="none"/>'),
+  navCalc: svgw('0 0 32 32','<path d="M12 4h8M13 4v9L6 26a2 2 0 0 0 2 3h16a2 2 0 0 0 2-3l-7-13V4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 21h14" stroke="currentColor" stroke-width="2.4"/>'),
+  navWorld: svgw('0 0 32 32','<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4 16h24M16 4c-5 6-5 18 0 24M16 4c5 6 5 18 0 24" fill="none" stroke="currentColor" stroke-width="2.2"/>'),
+  navSafe: svgw('0 0 32 32','<path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 10v7M16 21v1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>')
+};
+/* how PBZ works: water and PBZ go up from roots (left), shoot growth slows (crossed arrow), flowers come (right) */
+function heroFig(){
+  return svgw('0 0 320 150',
+    '<path d="M0 132h320" stroke="#B98A55" stroke-width="6"/>'+
+    '<rect x="66" y="70" width="12" height="62" fill="#6B4A22"/><path d="M72 10C40 10 26 34 32 56c6 16 30 20 40 20s34-4 40-20C118 34 104 10 72 10z" fill="#2E7330"/>'+
+    '<path d="M60 140q12-6 24 0M50 146q22-8 44 0" stroke="#6B4A22" stroke-width="3" fill="none"/>'+
+    '<path d="M100 120V60" stroke="#1E88E5" stroke-width="5"/><path d="M92 70l8-12 8 12" stroke="#1E88E5" stroke-width="5" fill="none" stroke-linejoin="round"/>'+
+    '<path d="M140 75h36M168 65l10 10-10 10" stroke="#3B3B3B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M196 62v-46" stroke="#8CC63F" stroke-width="7" stroke-linecap="round"/><path d="M188 26l8-12 8 12" stroke="#8CC63F" stroke-width="6" fill="none" stroke-linejoin="round"/>'+
+    '<circle cx="196" cy="38" r="20" fill="none" stroke="#A3201B" stroke-width="5"/><path d="M182 24l28 28" stroke="#A3201B" stroke-width="5"/>'+
+    '<path d="M222 78Q260 66 312 74" stroke="#6B4A22" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+    (function(){ var s=''; [[236,96],[254,100],[272,96],[290,99],[306,94]].forEach(function(p){ s+='<path d="M'+p[0]+' 76v'+(p[1]-90)+'" stroke="#6B4A22" stroke-width="2"/>'+'<path d="M'+(p[0]-8)+' '+(p[1]-6)+'q8-5 16 0l-3 14h-10z" fill="#FFF7E0" stroke="#C9B26A" stroke-width="1.6"/><path d="M'+(p[0]-3)+' '+(p[1]+8)+'l-1 9M'+p[0]+' '+(p[1]+8)+'v10M'+(p[0]+3)+' '+(p[1]+8)+'l1 9" stroke="#D6A014" stroke-width="2"/>'; }); return s; })(),
+    'fig');
+}
+
+/* ---------- Content: every figure tied to a numbered source in REFS ---------- */
+function X(z,e,m){ return {zh:z,en:e,ms:m}; }
+var REFS = [null,
+  ['Chandraparnik S. et al. (Thai Dept. of Agriculture, Chanthaburi Horticultural Research Centre). Paclobutrazol influences flower induction in durian. Acta Horticulturae 321:282–290; also Thai Agric. Res. J. 11(3):107–113 (1993).','https://ishs.org/ishs-article/321_28/'],
+  ['Subhadrabandhu S. & Kaiviparkbunyay C. (1998). Effects of paclobutrazol on flowering, fruit set and fruit quality of durian cv. Chanee. Kasetsart Journal (Nat. Sci.) 32:73–83.','https://li01.tci-thaijo.org/index.php/anres/article/download/240556/164038'],
+  ['Kozai N. et al. (2024). Flowering of durian in Chanthaburi, Thailand under paclobutrazol and drought treatments. JARQ 58(2):121–128 (JIRCAS).','https://www.jircas.go.jp/sites/default/files/publication/jarq/jarq58-2_121-128.pdf'],
+  ['Sukhothai Thammathirat Open University thesis: guidelines for promoting off-season durian production (Rayong growers; sets out the Chanthaburi off-season protocol).','https://ir.stou.ac.th/bitstream/123456789/14294/1/2649001035.pdf'],
+  ['Chaiprasart P. (Naresuan University). Durian production technology for export (extension manual, NRCT).','https://dkmmap.nrct.go.th/dkmmap-2021/dkm-dm/upload_manual/60-032.pdf'],
+  ['Chitaree, Sittijinda & Prathumyot (2020). Paclobutrazol at fruit set in durian, Makham, Chanthaburi. Rambhai Barni Rajabhat University Journal.','https://so05.tci-thaijo.org/index.php/RRBR/article/download/248238/168476/868289'],
+  ['Trần Văn Hâu (2024). Kỹ thuật xử lý sầu riêng ra hoa bền vững (sustainable durian flower induction). Can Tho University durian workshop proceedings, 30-4-2024, pp. 36–41 and other papers in the same proceedings.','https://coa.ctu.edu.vn/images/upload/Cacbomon/BVTV/hoithao/Ton-vn-ti-liu-Hi-tho-SU-RING-30-4-2024.pdf'],
+  ['Trần Văn Hâu (2009). Sự ra hoa và biện pháp xử lý ra hoa sầu riêng (durian flowering and induction methods). Can Tho University (hosted by HCMUAF).','https://hcmuaf.edu.vn/giangvien/data/pvhien/s%E1%BB%B1%20ra%20hoa%20v%C3%A0%20bi%C3%AAn%20ph%C3%A1p%20x%E1%BB%AD%20l%C3%BD%20ra%20hoa%20s%E1%BA%A7u%20ri%C3%AAng%20(Durio%20zibethinus%20Murr)_tailieunongnghiep_wordpress_com.pdf'],
+  ['Phạm Thị Thùy Dương et al. (2022). Use and soil residue of paclobutrazol in durian orchards in Tiền Giang and Bến Tre. Journal of Agriculture and Development 21(2):1–8 (Nong Lam University).','https://jad.hcmuaf.edu.vn/index.php/jad/article/view/506'],
+  ['Vietnam Crop Production Department (Cục Trồng trọt) & GIZ. VietGAP durian cultivation handbook, section 3.8 (posted by Đắk Lắk AFIQAD, 2025).','https://daklakafiqad.gov.vn/Uploads/Content/2025/T4/huong%20dan%20ky%20thuat%20canh%20tac%20sau%20rieng.pdf'],
+  ['Nguyễn Hải Tiến & Vũ Ngọc Hoa (2024). Techniques for off-season durian farming and harvesting. Vietnam Agriculture (Báo Nông nghiệp).','https://van.nongnghiepmoitruong.vn/techniques-for-off-season-durian-farming-and-harvesting-d395594.html'],
+  ['Báo Đắk Lắk (11 Dec 2025). Cẩn trọng khi sử dụng chế phẩm chứa Paclo trên cây sầu riêng (be careful with products containing Paclo on durian).','https://baodaklak.vn/kinh-te/202512/can-trong-khi-su-dung-che-pham-chua-paclo-tren-cay-sau-rieng-30915e4/'],
+  ['Nguyen Huynh Duong et al. (2025). Musang King durian in Vietnam: flowering and fruit development under PBZ induction. Open Agriculture 10(1), doi 10.1515/opag-2025-0422.','https://www.degruyterbrill.com/document/doi/10.1515/opag-2025-0422/html'],
+  ['Var S. et al. (Royal University of Agriculture, Cambodia) (2026). Effect of drought application on flower, yield and leaf mineral content of durian cv. Monthong in Cambodia. J. Agric. Sci. Technol. A 16:108–112.','https://www.davidpublisher.com/Public/uploads/Contribute/6a6c5d2aac59b.pdf'],
+  ['Eguchi, Hassan & Numata (2024). Dry spells trigger durian flowering in aseasonal tropics (Johor). Int. J. Biometeorology 69:403–409.','https://pmc.ncbi.nlm.nih.gov/articles/PMC11785592'],
+  ['Rademacher W. (2000). Growth retardants: effects on gibberellin biosynthesis and other metabolic pathways. Annu. Rev. Plant Physiol. Plant Mol. Biol. 51:501–531.','https://www.jkip.kit.edu/botzell/downloads/intern_Rademacher_2000.pdf'],
+  ['Kishore K. et al. (2015). Paclobutrazol use in perennial fruit crops and its residual effects: a review. Indian J. Agric. Sci. 85(7):863–872.','https://epubs.icar.org.in/index.php/IJAgS/article/download/50091/21398/373534'],
+  ['Pesticide Properties DataBase (PPDB), University of Hertfordshire: paclobutrazol.','https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/504.htm'],
+  ['ACIAR Vietnam mango project: paclobutrazol alternatives study (interim report, 2022).','https://research.aciar.gov.au/vietnammangonet/wp-content/uploads/2022/05/A2.2_PBZ-Alternative_Study_Interim.pdf'],
+  ['Rukayah Aman (1989). Improving the yield of mango clone MA 125 with flower inductants. Teknologi Buah-buahan (MARDI) 5:7–15.','https://agris.fao.org/search/ru/records/6511acbb0777009829fa2e40'],
+  ['Malaysia Food Regulations 1985, regulation 41 (pesticide residue limits).','https://www.importlicensing.wto.org/sites/default/files/members/91/Regulation%20No.437%20-%20Food%201985_01.01.2014.pdf'],
+  ['China GB 2763-2019, maximum residue limits for pesticides in food.','https://nyncw.sh.gov.cn/cmsres/2b/2b883e1ab03843219ad485c27bf472d6/0aa902a98de948912eef082611290b9e.pdf'],
+  ['EFSA (2017). Review of the existing maximum residue levels for paclobutrazol. EFSA Journal.','https://pmc.ncbi.nlm.nih.gov/articles/PMC7009975'],
+  ['Punnachit U., Kwangthong & Chandraparnik. Effect of growth regulators on leaf flushing of durian. Acta Horticulturae 321:343–347.','https://ishs.org/ishs-article/321_36/'],
+  ['Vietnam Crop Production Department (Cục Trồng trọt) & GIZ. Farmer handbook for VietGAP durian (posted by Lâm Đồng Agricultural Extension, 2025).','https://khuyennong.lamdong.gov.vn/UpLoaded/files/2025/STHDKT%20canh%20tac%20sau%20rieng.pdf'],
+  ['Lê Minh Quốc (2024). Kỹ thuật xử lý ra hoa sầu riêng nghịch vụ (off-season durian flower induction). Báo Nông nghiệp.','https://nongnghiepmoitruong.vn/ky-thuat-xu-ly-ra-hoa-sau-rieng-nghich-vu-d397211.html'],
+  ['The Star (2 Nov 2026). Uncertain season for farms (Department of Agriculture Malaysia on the 2026–27 durian season).','https://www.thestar.com.my/news/nation/2026/11/02/uncertain-season-for-farms'],
+  ['Nguyễn Ngọc Thành et al. (2022). Microbial compost to break down paclobutrazol in mango orchard soil. Journal of Agriculture and Rural Development (Vietnam).','https://iasvn.org/upload/files/IUSPT6R26T1.pdf'],
+  ['Thai Department of Agriculture (2018). Fruit age and maturity of Monthong durian (research report).','https://info.doa.go.th/research/pdf/2561/711_2561.pdf']
+];
+
+var U = {
+  title: X('榴莲PBZ催花','PBZ Durian Flowering','Pembungaan Durian PBZ'),
+  nav: [X('首页','Home','Utama'), X('步骤','Steps','Langkah'), X('计算','Calculator','Kira'), X('各国做法','Countries','Negara'), X('风险','Risks','Risiko')],
+  src: X('来源','Sources','Sumber'),
+  toast: X('新版本已准备好。','A new version is ready.','Versi baharu sudah sedia.'),
+  refresh: X('刷新','Refresh','Muat semula'),
+  updated: X('本版更新','This version','Versi ini'),
+  nosrc: X('找不到可靠资料，所以留空。','No reliable source found, so this is left blank.','Tiada sumber yang boleh dipercayai, jadi dibiarkan kosong.')
+};
+
+/* step-by-step, one season (durian fruits twice a year in Malaysia: run this once per season) */
+var STEPS = [
+  { ic:'harvestCut',
+    t: X('收果后：修剪、施肥、浇水，让树长新梢','After harvest: prune, feed and water so the tree grows new flushes','Selepas tuai: cantas, baja dan siram supaya pokok keluar pucuk baharu'),
+    d: X('越南官方手册：收果后施 NPK 2:1:1 或 2:2:1，每棵 2–3 公斤，加有机肥。泰国大学手册：15-15-15 等复合肥每棵 1–3 公斤，加有机肥 10–20 公斤，离树干至少 50 厘米。',
+         'Vietnam’s official handbook: after harvest, NPK 2:1:1 or 2:2:1 at 2–3 kg per tree plus organic fertiliser. A Thai university manual: a compound such as 15-15-15 at 1–3 kg per tree plus 10–20 kg organic fertiliser, at least 50 cm from the trunk.',
+         'Buku panduan rasmi Vietnam: selepas tuai, NPK 2:1:1 atau 2:2:1 sebanyak 2–3 kg sepokok serta baja organik. Manual universiti Thailand: baja sebatian seperti 15-15-15 sebanyak 1–3 kg sepokok serta 10–20 kg baja organik, sekurang-kurangnya 50 cm dari batang.'),
+    src:[10,5] },
+  { ic:'flushMature',
+    t: X('养出 2–3 批健康新梢','Grow 2–3 healthy flushes','Keluarkan 2–3 pusingan pucuk yang sihat'),
+    d: X('泰国做法：收果后养两批梢，在第二批梢半老时喷 PBZ。越南官方手册：第二批梢 8–9 周时开始控水。越南猫山王试验和柬埔寨试验都等到第三批梢。梢要健康、没有病虫害。梢没养好之前不要催花。',
+         'Thai practice: two flushes after harvest, spraying PBZ when the 2nd is half-mature. Vietnam’s handbook: start drying the soil when the 2nd flush is 8–9 weeks old. The Vietnamese Musang King trial and the Cambodian trial both waited for a 3rd flush. The flushes must be healthy and free of pests and disease. Don’t induce before they are done.',
+         'Amalan Thailand: dua pusingan pucuk selepas tuai, sembur PBZ bila pucuk ke-2 separuh matang. Buku panduan Vietnam: mula keringkan tanah bila pucuk ke-2 berumur 8–9 minggu. Ujian Musang King di Vietnam dan ujian di Kemboja kedua-duanya menunggu pucuk ke-3. Pucuk mesti sihat tanpa perosak dan penyakit. Jangan aruh sebelum ia siap.'),
+    src:[4,10,13,14] },
+  { ic:'jug',
+    t: X('喷 PBZ 前约 7 天：叶面喷 MKP（0-52-34）0.5%','About 7 days before PBZ: spray MKP (0-52-34) at 0.5% on the leaves','Kira-kira 7 hari sebelum PBZ: sembur MKP (0-52-34) 0.5% pada daun'),
+    d: X('0.5% 就是每 20 升水 100 克。帮助叶片老熟。越南手册也用 MKP、硝酸钾或 10-60-10，用量照标签。',
+         '0.5% means 100 g in 20 L of water. It helps the leaves harden. Vietnam’s handbook also uses MKP, potassium nitrate or 10-60-10, at the label rate.',
+         '0.5% bermaksud 100 g dalam 20 L air. Ia membantu daun matang. Buku panduan Vietnam juga guna MKP, kalium nitrat atau 10-60-10, ikut kadar label.'),
+    src:[11,10] },
+  { ic:'dry',
+    t: X('让土变干：停水、清走覆盖物、土干后盖塑料布','Dry the soil: stop watering, clear the mulch, and cover the root zone with plastic once the soil is dry','Keringkan tanah: henti siram, buang sungkupan, tutup kawasan akar dengan plastik bila tanah kering'),
+    d: X('越南：喷 PBZ 前 7–10 天停水；排干沟水；土干后盖塑料布，盖好第二天喷 PBZ。干旱期 7–14 天，土壤湿度约 50–60%。塑料布也接住喷雾滴下的药，不让药进土。泰国试验：喷了 PBZ 的树只需连续 3–7 天干旱就开花，没喷的要 10–14 天。但太旱反而不好：泰国试验里塑料布下干得太厉害，开花推迟、花序大减。',
+         'Vietnam: stop watering 7–10 days before spraying PBZ; drain the ditches; once the soil is dry, cover it with plastic and spray PBZ the next day. The dry spell is 7–14 days, at about 50–60% soil moisture. The plastic also catches spray drip so it doesn’t reach the soil. A Thai trial: trees sprayed with PBZ needed only 3–7 dry days in a row to flower, untreated trees 10–14. Too dry is worse: in another Thai trial, very strong drought under plastic delayed flowering and cut the number of flower clusters sharply.',
+         'Vietnam: henti siram 7–10 hari sebelum sembur PBZ; keringkan parit; bila tanah kering, tutup dengan plastik dan sembur PBZ esoknya. Musim kering 7–14 hari, kelembapan tanah kira-kira 50–60%. Plastik juga menadah titisan semburan supaya tidak masuk tanah. Ujian Thailand: pokok yang disembur PBZ hanya perlu 3–7 hari kering berturut-turut untuk berbunga, pokok tanpa PBZ 10–14 hari. Terlalu kering lebih buruk: dalam ujian Thailand lain, kemarau kuat di bawah plastik melambatkan bunga dan sangat mengurangkan jambak bunga.'),
+    src:[8,10,7,1,3] },
+  { ic:'spray',
+    t: X('喷 PBZ：最后一批梢半老（浅绿发亮）时，1,000–1,500 ppm，叶两面喷湿','Spray PBZ when the last flush is half-mature (light green, glossy): 1,000–1,500 ppm, wetting both sides of the leaves','Sembur PBZ bila pucuk terakhir separuh matang (hijau muda berkilat): 1,000–1,500 ppm, basahkan kedua-dua belah daun'),
+    d: X('泰国：第二批梢在“半老叶”阶段（新叶出来约 15–20 天）喷；全园少于 70% 的叶到这阶段就再等一批。越南：最后一批梢约 30–40 天、叶片“绸叶”阶段喷。浓度：泰国 1,000–1,500 ppm，长势旺（叶大、深绿、节长）的树用高的；越南官方：金枕（Monthong）和 Ri6 用 1,200 ppm。越南猫山王试验：1,250 ppm，每棵 10 升，清晨喷。细雾喷树冠里外，加展着剂。只喷一次：越南调查中 92–97% 农户一季只喷一次。',
+         'Thailand: spray when the 2nd flush is at the half-mature leaf stage (about 15–20 days after the new leaves appear); if under 70% of the orchard’s leaves are at that stage, wait for another flush. Vietnam: spray when the last flush is about 30–40 days old, at the pale glossy “silk leaf” stage. Strength: Thailand 1,000–1,500 ppm, the higher rate for vigorous trees (big dark leaves, long internodes); Vietnam’s official figure is 1,200 ppm for Monthong and Ri6. A Vietnamese Musang King trial: 1,250 ppm, 10 L per tree, early morning. Use a fine mist inside and outside the canopy and add a spreader-sticker. Spray once: 92–97% of farmers in a Vietnamese survey sprayed once a season.',
+         'Thailand: sembur bila pucuk ke-2 pada peringkat daun separuh matang (kira-kira 15–20 hari selepas daun baharu keluar); jika kurang 70% daun kebun pada peringkat itu, tunggu satu pucuk lagi. Vietnam: sembur bila pucuk terakhir berumur kira-kira 30–40 hari, peringkat daun "sutera" hijau pucat berkilat. Kepekatan: Thailand 1,000–1,500 ppm, kadar tinggi untuk pokok subur (daun besar hijau gelap, ruas panjang); angka rasmi Vietnam 1,200 ppm untuk Monthong dan Ri6. Ujian Musang King di Vietnam: 1,250 ppm, 10 L sepokok, awal pagi. Guna kabus halus di dalam dan luar kanopi dan tambah bahan perata-pelekat. Sembur sekali: 92–97% petani dalam tinjauan Vietnam menyembur sekali semusim.'),
+    src:[4,7,10,13,9] },
+  { ic:'rain',
+    t: X('天气：喷前 1–2 天无雨，喷后至少 2 小时不下雨','Weather: no rain for 1–2 days before, and at least 2 hours rain-free after','Cuaca: tiada hujan 1–2 hari sebelum, dan sekurang-kurangnya 2 jam tanpa hujan selepas'),
+    d: X('天晴、无风时喷。喷后下雨就第二天补喷。泰国一个试验里喷后一周下了约 50 毫米雨，PBZ 就没起作用。',
+         'Spray on a clear, calm day. If it rains after spraying, spray again the next day. In one Thai trial about 50 mm of rain fell in the week after spraying and PBZ did not work.',
+         'Sembur pada hari cerah dan tenang. Jika hujan selepas sembur, sembur semula esoknya. Dalam satu ujian Thailand, kira-kira 50 mm hujan turun dalam seminggu selepas sembur dan PBZ tidak berkesan.'),
+    src:[4,3] },
+  { ic:'sack',
+    t: X('喷完后：施高磷高钾肥，促花芽','Right after spraying: feed high phosphorus and potassium for flower buds','Sejurus selepas sembur: baja tinggi fosforus dan kalium untuk kudup bunga'),
+    d: X('泰国：8-24-24 或 9-24-24，每棵公斤数 = 树冠直径（米）的一半，例如树冠 8 米就施 4 公斤（计算页会算）。越南官方：每棵 N 100 克、P₂O₅ 300 克、K₂O 200 克（1:3:2）。两周后泰国做法再叶面喷 10-52-17、0-42-56 或 9-27-34，用量照标签。',
+         'Thailand: 8-24-24 or 9-24-24, kg per tree = half the canopy diameter in metres, so an 8 m canopy gets 4 kg (the Calculator works it out). Vietnam’s official figure: 100 g N, 300 g P₂O₅ and 200 g K₂O per tree (1:3:2). Two weeks later the Thai practice sprays 10-52-17, 0-42-56 or 9-27-34 on the leaves, at the label rate.',
+         'Thailand: 8-24-24 atau 9-24-24, kg sepokok = separuh diameter kanopi dalam meter, jadi kanopi 8 m dapat 4 kg (halaman Kira mengiranya). Angka rasmi Vietnam: 100 g N, 300 g P₂O₅ dan 200 g K₂O sepokok (1:3:2). Dua minggu kemudian amalan Thailand menyembur 10-52-17, 0-42-56 atau 9-27-34 pada daun, ikut kadar label.'),
+    src:[4,10] },
+  { ic:'flushYoung',
+    t: X('喷后 1–2 周：还在抽新梢就补喷一次 500–700 ppm','1–2 weeks after spraying: if new leaves still flush, spray once more at 500–700 ppm','1–2 minggu selepas sembur: jika daun baharu masih keluar, sembur sekali lagi 500–700 ppm'),
+    d: X('这是泰国尖竹汶的做法。补喷用较低浓度，不要再用全量。',
+         'This is the Chanthaburi (Thailand) practice. Use the lower strength for the follow-up, not the full rate again.',
+         'Ini amalan Chanthaburi (Thailand). Guna kepekatan rendah untuk semburan susulan, bukan kadar penuh lagi.'),
+    src:[4] },
+  { ic:'buds',
+    t: X('干旱开始后 20–40 天出花芽：喷硝酸钾 1–1.5%，花芽约 0.5 厘米时拿掉塑料布，慢慢恢复浇水','20–40 days after the dry spell starts, flower buds appear: spray potassium nitrate 1–1.5%; remove the plastic when buds are about 0.5 cm and bring water back slowly','20–40 hari selepas musim kering bermula, kudup bunga keluar: sembur kalium nitrat 1–1.5%; buang plastik bila kudup kira-kira 0.5 cm dan siram semula perlahan-lahan'),
+    d: X('越南官方：干旱开始后约 20–40 天开花芽；另一资料说 25–35 天；金枕和 Ri6 约 30–35 天。硝酸钾（13-0-46）1–1.5% 防止花芽休眠。没盖好的花芽淋到约 10 毫米雨就可能休眠或变成新梢。',
+         'Vietnam’s handbook: buds about 20–40 days after the dry spell starts; another source says 25–35 days; Monthong and Ri6 about 30–35 days. Potassium nitrate (13-0-46) at 1–1.5% keeps the buds from going dormant. About 10 mm of rain on uncovered buds can send them dormant or turn them into shoots.',
+         'Buku panduan Vietnam: kudup kira-kira 20–40 hari selepas musim kering bermula; sumber lain 25–35 hari; Monthong dan Ri6 kira-kira 30–35 hari. Kalium nitrat (13-0-46) 1–1.5% menghalang kudup tidur. Kira-kira 10 mm hujan pada kudup yang tidak berlindung boleh membuatnya tidur atau bertukar menjadi pucuk.'),
+    src:[10,7,26] },
+  { ic:'bloom',
+    t: X('出芽到开花约 55–60 天（猫山王约 49 天）：开花前后喷钙硼','From bud to bloom takes about 55–60 days (Musang King about 49): spray calcium and boron around flowering','Dari kudup ke bunga kira-kira 55–60 hari (Musang King kira-kira 49): sembur kalsium dan boron sekitar waktu berbunga'),
+    d: X('越南资料：开花前后喷钙加硼，用量照标签。花梗太短（PBZ 的副作用）时，泰国做法在“鱼卵”芽期或花梗伸长期喷 GA3 5 ppm（每 20 升 100 毫克有效成分），每周两次。',
+         'Vietnamese sources: spray calcium plus boron before and after flowering, at the label rate. If flower stalks are too short (a side effect of PBZ), the Thai practice sprays GA3 at 5 ppm (100 mg active ingredient per 20 L) twice a week at the “fish-egg” bud stage or while the stalks stretch.',
+         'Sumber Vietnam: sembur kalsium dan boron sebelum dan selepas berbunga, ikut kadar label. Jika tangkai bunga terlalu pendek (kesan sampingan PBZ), amalan Thailand menyembur GA3 5 ppm (100 mg bahan aktif bagi 20 L) dua kali seminggu pada peringkat kudup "telur ikan" atau semasa tangkai memanjang.'),
+    src:[7,13,25,4] },
+  { ic:'fruitSet',
+    t: X('坐果后：小果期不要让树抽梢；开花后约 14 天追肥','After fruit set: keep the tree from flushing while fruit is small; feed about 14 days after bloom','Selepas buah jadi: jangan biar pokok keluar pucuk semasa buah kecil; baja kira-kira 14 hari selepas berbunga'),
+    d: X('泰国资料：果实 1–2 厘米时抽梢会大量落果。越南：喷 MKP 2–2.5% 或硝酸钾 1.5% 可压梢约两周。开花后约 14 天施 NPK 2:1:1（每棵 N 200 克、P₂O₅ 100 克、K₂O 100 克）。',
+         'A Thai source: flushing when fruit is 1–2 cm causes heavy fruit drop. Vietnam: spraying MKP at 2–2.5% or potassium nitrate at 1.5% holds back flushing for about two weeks. About 14 days after bloom, apply NPK 2:1:1 (200 g N, 100 g P₂O₅, 100 g K₂O per tree).',
+         'Sumber Thailand: pucuk keluar ketika buah 1–2 cm menyebabkan banyak buah gugur. Vietnam: sembur MKP 2–2.5% atau kalium nitrat 1.5% menahan pucuk kira-kira dua minggu. Kira-kira 14 hari selepas berbunga, beri NPK 2:1:1 (200 g N, 100 g P₂O₅, 100 g K₂O sepokok).'),
+    src:[6,7,10] },
+  { ic:'basket',
+    t: X('采收：金枕开花后 115–120 天，Ri6 85–100 天，猫山王约 97 天','Harvest: Monthong 115–120 days after bloom, Ri6 85–100 days, Musang King about 97 days','Tuai: Monthong 115–120 hari selepas berbunga, Ri6 85–100 hari, Musang King kira-kira 97 hari'),
+    d: X('猫山王的数字来自越南试验：开花到坐果 7 天，坐果到采收 90 天（97 是两者相加）。其他品种找不到可靠数字。马来西亚的榴莲一年两季，以上步骤每季走一遍。',
+         'The Musang King figure is from a Vietnamese trial: 7 days from bloom to fruit set and 90 days from fruit set to harvest (97 is the two added). No reliable figure was found for other varieties. Malaysian durian fruits twice a year, so run these steps once per season.',
+         'Angka Musang King dari ujian Vietnam: 7 hari dari berbunga ke buah jadi dan 90 hari dari buah jadi ke tuai (97 ialah jumlah kedua-duanya). Tiada angka yang boleh dipercayai untuk varieti lain. Durian Malaysia berbuah dua kali setahun, jadi jalankan langkah ini sekali setiap musim.'),
+    src:[7,25,13,29] }
+];
+
+/* readiness check before spraying */
+var READY = [
+  { k:'flush', t:X('已经养好至少 2 批梢，全园七成以上的叶到了半老/老叶','At least 2 flushes are done and over 70% of the orchard’s leaves are half-mature or mature','Sekurang-kurangnya 2 pucuk sudah siap dan lebih 70% daun kebun separuh matang atau matang'),
+    no:X('再等一批梢。泰国做法：少于七成叶到半老阶段就等下一批。','Wait for another flush. Thai practice: if under 70% of leaves are half-mature, wait for the next one.','Tunggu satu pucuk lagi. Amalan Thailand: jika kurang 70% daun separuh matang, tunggu pucuk seterusnya.'), src:[4] },
+  { k:'health', t:X('树健康：没有树干流胶、根腐，叶上没有明显病虫害','The tree is healthy: no trunk gummosis or root rot, no obvious pests or disease on the leaves','Pokok sihat: tiada gumosis batang atau reput akar, tiada perosak atau penyakit ketara pada daun'),
+    no:X('先治树，不要催花。越南资料只对没有病虫害的健康梢处理。','Treat the tree first; don’t induce. Vietnamese guidance treats only healthy flushes free of pests and disease.','Rawat pokok dahulu; jangan aruh. Panduan Vietnam hanya merawat pucuk sihat tanpa perosak dan penyakit.'), src:[7] },
+  { k:'age', t:X('是成年结果树（泰国做法写的是 8–15 年的树）','The tree is a mature bearing tree (the Thai protocol is written for 8–15-year-old trees)','Pokok matang yang sudah berbuah (protokol Thailand untuk pokok 8–15 tahun)'),
+    no:X('幼树先不要用。泰国试验：5 年树喷了 PBZ，果重从 2.65 公斤降到 2.05 公斤。','Leave young trees out. A Thai trial: on 5-year-old trees PBZ cut fruit weight from 2.65 kg to 2.05 kg.','Jangan guna pada pokok muda. Ujian Thailand: pada pokok 5 tahun, PBZ menurunkan berat buah dari 2.65 kg ke 2.05 kg.'), src:[2,4] },
+  { k:'fruit', t:X('树上没有挂果','The tree is not carrying fruit','Pokok tidak sedang berbuah'),
+    no:X('等收完果、养好梢再说。','Wait until the fruit is harvested and the new flushes are grown.','Tunggu sehingga buah dituai dan pucuk baharu sudah keluar.'), src:[] },
+  { k:'last', t:X('上一季用过 PBZ 后，新梢长得正常（不短、不小、不卷）','After last season’s PBZ, new flushes grew normally (not short, small or curled)','Selepas PBZ musim lalu, pucuk baharu tumbuh normal (tidak pendek, kecil atau kerekot)'),
+    no:X('PBZ 可能还留在树里或土里。这一季不要再用，先看“风险”页怎样恢复。','PBZ may still be in the tree or soil. Skip it this season and see the Risks page on recovery.','PBZ mungkin masih dalam pokok atau tanah. Langkau musim ini dan lihat halaman Risiko tentang pemulihan.'), src:[7,8] },
+  { k:'rain', t:X('天气预报：喷前 1–2 天无雨，喷后至少 2 小时不下雨','The forecast is dry: no rain 1–2 days before, and at least 2 hours rain-free after spraying','Ramalan kering: tiada hujan 1–2 hari sebelum, dan sekurang-kurangnya 2 jam tanpa hujan selepas sembur'),
+    no:X('改天再喷。喷后下雨会把药冲掉。','Spray another day. Rain after spraying washes the PBZ off.','Sembur hari lain. Hujan selepas sembur membasuh PBZ.'), src:[4,3] }
+];
+
+/* variety timings for the planner (days); only varieties with a published figure */
+var VARS = {
+  mk: { n:X('猫山王 Musang King','Musang King','Musang King'), b2b:[49,49], h:[97,97], src:[13] },
+  mt: { n:X('金枕 Monthong','Monthong','Monthong'), b2b:[55,60], h:[115,120], src:[7,5] },
+  ri6:{ n:X('Ri6','Ri6','Ri6'), b2b:[56,56], h:[85,100], src:[7,25] }
+};
+
+/* countries */
+var COUNTRY = [
+  { f:'flagTH', n:X('泰国','Thailand','Thailand'),
+    rows:[
+      X('<b>主要方法：叶面喷。</b>泰国榴莲几乎都是叶面喷；研究者说灌根少用，因为树会衰弱、恢复慢。','<b>Main method: leaf spray.</b> Thai durian is almost always sprayed; researchers say soil drenching is seldom used because trees decline or recover slowly.','<b>Kaedah utama: semburan daun.</b> Durian Thailand hampir selalu disembur; penyelidik berkata siraman tanah jarang diguna kerana pokok merosot atau lambat pulih.'),
+      X('<b>浓度：</b>1,000–1,500 ppm 有效成分。每 20 升水：10% 产品 200–300 克，15% 产品 130–200 克，25% 产品 80–120。补喷 500–700 ppm。','<b>Strength:</b> 1,000–1,500 ppm active ingredient. Per 20 L of water: 10% product 200–300 g, 15% product 130–200 g, 25% product 80–120. Follow-up spray 500–700 ppm.','<b>Kepekatan:</b> 1,000–1,500 ppm bahan aktif. Bagi 20 L air: produk 10% 200–300 g, produk 15% 130–200 g, produk 25% 80–120. Semburan susulan 500–700 ppm.'),
+      X('<b>时机：</b>收果后第二批梢半老时；泰国做法用于 8–15 年的树。','<b>Timing:</b> when the 2nd flush after harvest is half-mature; the Thai protocol is for 8–15-year-old trees.','<b>Masa:</b> bila pucuk ke-2 selepas tuai separuh matang; protokol Thailand untuk pokok 8–15 tahun.'),
+      X('<b>试验结果：</b>尖竹汶研究中心（Chanee 品种）750–1,500 ppm：提早 14–45 天开花，花多 29–64%。另一试验（Chanee）500–1,000 ppm：没有提早，果梗变短、果挤、畸形、果皮有疤。尖竹汶近年一个试验：喷后一周下了约 50 毫米雨，PBZ 没有催出花。','<b>Trial results:</b> Chanthaburi research centre (Chanee) at 750–1,500 ppm: flowering 14–45 days earlier with 29–64% more flowers. Another trial (Chanee) at 500–1,000 ppm: no earlier flowering, but shorter fruit stalks, crowded and misshapen fruit and scarred skin. A later Chanthaburi trial: about 50 mm of rain fell in the week after spraying and PBZ brought no flowers.','<b>Keputusan ujian:</b> pusat penyelidikan Chanthaburi (Chanee) pada 750–1,500 ppm: berbunga 14–45 hari lebih awal dengan 29–64% lebih banyak bunga. Ujian lain (Chanee) pada 500–1,000 ppm: tidak lebih awal, tetapi tangkai buah lebih pendek, buah bersesak, cacat dan kulit berparut. Ujian Chanthaburi kemudian: kira-kira 50 mm hujan turun seminggu selepas sembur dan PBZ tidak mengeluarkan bunga.')
+    ], src:[1,2,3,4] },
+  { f:'flagVN', n:X('越南','Vietnam','Vietnam'),
+    rows:[
+      X('<b>主要方法：叶面喷，叶两面都喷。</b>越南资料明确说不要把 PBZ 施进土里，因为会在土里留两年以上。','<b>Main method: leaf spray on both leaf surfaces.</b> Vietnamese sources say plainly not to put PBZ in the soil, because it stays there for over two years.','<b>Kaedah utama: semburan pada kedua-dua permukaan daun.</b> Sumber Vietnam jelas berkata jangan letak PBZ dalam tanah, kerana ia kekal lebih dua tahun.'),
+      X('<b>浓度：</b>0.10–0.15%（1,000–1,500 ppm）。官方手册：金枕、Ri6 用 1,200 ppm，Cơm vàng sữa hạt lép 用 1,500 ppm。','<b>Strength:</b> 0.10–0.15% (1,000–1,500 ppm). Official handbook: 1,200 ppm for Monthong and Ri6, 1,500 ppm for Cơm vàng sữa hạt lép.','<b>Kepekatan:</b> 0.10–0.15% (1,000–1,500 ppm). Buku panduan rasmi: 1,200 ppm untuk Monthong dan Ri6, 1,500 ppm untuk Cơm vàng sữa hạt lép.'),
+      X('<b>顺序：</b>停水排沟 → 土干后盖塑料布 → 第二天喷 PBZ → 花芽约 0.5 厘米时拿掉塑料布。不用 PBZ 的话，反季节开花只有 50–60%。','<b>Order:</b> stop water and drain ditches → cover with plastic once the soil is dry → spray PBZ the next day → remove the plastic when buds are about 0.5 cm. Without PBZ, off-season flowering reaches only 50–60%.','<b>Turutan:</b> henti air dan keringkan parit → tutup plastik bila tanah kering → sembur PBZ esoknya → buang plastik bila kudup kira-kira 0.5 cm. Tanpa PBZ, pembungaan luar musim hanya 50–60%.'),
+      X('<b>用过头的情况：</b>120 户调查：前江省 65% 的农户超过建议浓度，平均 1,816 ppm；树冠边缘表土残留最高，1.036 毫克/公斤。越南已禁用硫脲，改用硝酸钾催芽。据芹苴大学陈文厚教授（2024），PBZ 不在农业部的许可清单上。','<b>Overuse seen:</b> in a survey of 120 households, 65% in Tiền Giang used more than the recommended strength, averaging 1,816 ppm; topsoil at the canopy edge held the most residue, 1.036 mg/kg. Vietnam banned thiourea, so potassium nitrate is used to wake the buds. According to Prof. Trần Văn Hâu (Can Tho University, 2024), PBZ is not on the agriculture ministry’s permitted list.','<b>Penggunaan berlebihan:</b> dalam tinjauan 120 isi rumah, 65% di Tiền Giang guna lebih daripada kepekatan disyorkan, purata 1,816 ppm; tanah atas di tepi kanopi menyimpan sisa paling banyak, 1.036 mg/kg. Vietnam mengharamkan tiourea, jadi kalium nitrat diguna untuk mengejutkan kudup. Menurut Prof. Trần Văn Hâu (Universiti Can Tho, 2024), PBZ tiada dalam senarai dibenarkan kementerian pertanian.')
+    ], src:[7,9,10,11] },
+  { f:'flagKH', n:X('柬埔寨','Cambodia','Kemboja'),
+    rows:[
+      X('<b>找不到柬埔寨公开的 PBZ 榴莲用法。</b>','<b>No published Cambodian guide on PBZ for durian was found.</b>','<b>Tiada panduan Kemboja yang diterbitkan tentang PBZ untuk durian ditemui.</b>'),
+      X('<b>不用药的做法：</b>柬埔寨皇家农业大学在蒙多基里试验 6 年生金枕：第三批梢老熟后，用塑料布盖住树干周围 5 米挡雨。干旱 28 天：每米枝条的花从 100 朵增到 202 朵，产量从每棵 58.5 公斤增到 76.4 公斤（多约 31%），果重没变。','<b>Without chemicals:</b> the Royal University of Agriculture tested 6-year-old Monthong in Mondulkiri. After the 3rd flush matured, plastic within 5 m of the trunk kept rain out. 28 days of drought raised flowers per metre of branch from 100 to 202 and yield from 58.5 to 76.4 kg per tree (about 31% more), with no change in fruit weight.','<b>Tanpa bahan kimia:</b> Universiti Pertanian Diraja menguji Monthong 6 tahun di Mondulkiri. Selepas pucuk ke-3 matang, plastik dalam 5 m dari batang menghalang hujan. Kemarau 28 hari menaikkan bunga semeter dahan dari 100 ke 202 dan hasil dari 58.5 ke 76.4 kg sepokok (kira-kira 31% lebih), tanpa perubahan berat buah.'),
+      X('同一篇论文提醒：长期用 PBZ 会留残留、伤树，并提到出口残留限量 0.05 毫克/公斤。','The same paper warns that long-term PBZ use leaves residues and can harm the tree, and cites an export residue limit of 0.05 mg/kg.','Kertas yang sama memberi amaran penggunaan PBZ jangka panjang meninggalkan sisa dan boleh merosakkan pokok, serta menyebut had sisa eksport 0.05 mg/kg.')
+    ], src:[14] },
+  { f:'flagLA', n:X('老挝','Laos','Laos'),
+    rows:[
+      X('<b>找不到老挝公开的 PBZ 榴莲用法。</b>能找到的老挝榴莲报道只谈施肥、病虫害和授粉，没有提到催花药。','<b>No published Lao guide on PBZ for durian was found.</b> The Lao durian reports that could be found cover feeding, pest control and pollination, with no mention of flowering chemicals.','<b>Tiada panduan Laos yang diterbitkan tentang PBZ untuk durian ditemui.</b> Laporan durian Laos yang ditemui hanya tentang baja, kawalan perosak dan pendebungaan, tanpa sebut bahan kimia pembungaan.')
+    ], src:[] },
+  { f:'flagMY', n:X('马来西亚：本地要注意的','Malaysia: local notes','Malaysia: nota tempatan'),
+    rows:[
+      X('<b>自然开花靠干旱：</b>柔佛的研究：开花前有 4–15 天干旱；15 天平均雨量降到 1 毫米以下后约 50 天达到开花高峰。半岛收果期 5–8 月和 11–12 月。','<b>Natural flowering follows dry spells:</b> a Johor study found 4–15 dry days before flowering, with peak flowering about 50 days after the 15-day average rain fell to 1 mm or less. Peninsular harvests run May–August and November–December.','<b>Pembungaan semula jadi ikut musim kering:</b> kajian di Johor mendapati 4–15 hari kering sebelum berbunga, dengan puncak bunga kira-kira 50 hari selepas purata hujan 15 hari turun ke 1 mm atau kurang. Musim tuai Semenanjung Mei–Ogos dan November–Disember.'),
+      X('<b>农业局（2026 年 11 月）：</b>适度干旱有助开花；太严重的缺水会让花脱落、小果掉落、果小或畸形。','<b>Department of Agriculture (Nov 2026):</b> a moderate dry spell helps flowering; severe water stress makes flowers abort and young fruit drop, and gives smaller or misshapen fruit.','<b>Jabatan Pertanian (Nov 2026):</b> musim kering sederhana membantu pembungaan; tekanan air yang teruk menyebabkan bunga gugur, buah muda gugur, dan buah lebih kecil atau cacat.'),
+      X('<b>本地旧研究：</b>马来西亚 D8 品系灌根每棵 5–10 克有效成分（Hasan & Karim 1990，陈文厚 2009 引述）。马来西亚农业研究发展局（MARDI）芒果 MA125：每棵 5–10 克有效成分可以，15 克在第二季有害。','<b>Older local work:</b> Malaysian clone D8 was soil-drenched at 5–10 g active ingredient per tree (Hasan & Karim 1990, cited by Trần Văn Hâu 2009). MARDI mango clone MA125: 5–10 g active ingredient per tree was suitable; 15 g was harmful in the second season.','<b>Kajian tempatan lama:</b> klon Malaysia D8 disiram tanah 5–10 g bahan aktif sepokok (Hasan & Karim 1990, dipetik oleh Trần Văn Hâu 2009). Mangga MARDI klon MA125: 5–10 g bahan aktif sepokok sesuai; 15 g memudaratkan pada musim kedua.'),
+      X('<b>买药：</b>只买标签上有马来西亚农药局（Lembaga Racun Makhluk Perosak）注册号、并列出作物的产品。马来西亚食品法规：没有列明限量的农药，残留限量按 Codex，没有 Codex 就是 0.01 毫克/公斤。','<b>Buying:</b> buy only products whose label carries a Malaysian Pesticides Board (Lembaga Racun Makhluk Perosak) registration number and lists the crop. Malaysia’s Food Regulations: where no limit is listed, the Codex limit applies, and without one the limit is 0.01 mg/kg.','<b>Membeli:</b> beli hanya produk yang labelnya ada nombor pendaftaran Lembaga Racun Makhluk Perosak dan menyenaraikan tanaman. Peraturan Makanan Malaysia: jika tiada had disenaraikan, had Codex terpakai, dan tanpanya hadnya 0.01 mg/kg.')
+    ], src:[15,27,8,20,21] }
+];
+
+/* overuse signs */
+var SIGNS = [
+  { ic:'stalk', t:X('果梗变短，果挤在一起，畸形、果皮有疤','Short fruit stalks, crowded fruit, misshapen fruit and scarred skin','Tangkai buah pendek, buah bersesak, buah cacat dan kulit berparut'),
+    d:X('泰国 Chanee 试验：500–1,000 ppm 使果梗从 6.2 厘米短到 4.9 厘米。','A Thai Chanee trial: 500–1,000 ppm shortened fruit stalks from 6.2 cm to 4.9 cm.','Ujian Chanee di Thailand: 500–1,000 ppm memendekkan tangkai buah dari 6.2 cm ke 4.9 cm.'), src:[2] },
+  { ic:'small', t:X('幼树果变小','Smaller fruit on young trees','Buah lebih kecil pada pokok muda'),
+    d:X('同一试验：5 年树的果重从 2.65 公斤降到 2.05 公斤。','The same trial: fruit on 5-year-old trees fell from 2.65 kg to 2.05 kg.','Ujian yang sama: buah pada pokok 5 tahun turun dari 2.65 kg ke 2.05 kg.'), src:[2] },
+  { ic:'drop', t:X('落果增加','More fruit drop','Lebih banyak buah gugur'),
+    d:X('泰国 Chanee 试验：1,000 ppm 的树落果较多。','In the Thai Chanee trial, more fruit dropped at 1,000 ppm.','Dalam ujian Chanee di Thailand, lebih banyak buah gugur pada 1,000 ppm.'), src:[2] },
+  { ic:'burn', t:X('叶片焦边，然后大量落叶；伤根，严重时树死','Leaf burn, then heavy leaf drop; root damage, and in bad cases the tree dies','Daun hangus, kemudian daun gugur banyak; akar rosak, dan dalam kes teruk pokok mati'),
+    d:X('多乐省（2025）报道：用了含 Paclo 的产品后，树要好几年才恢复。','Đắk Lắk (2025) reported that after products containing Paclo, trees took several years to recover.','Đắk Lắk (2025) melaporkan selepas produk mengandungi Paclo, pokok mengambil beberapa tahun untuk pulih.'), src:[12] },
+  { ic:'noFlush', t:X('收果后抽不出新梢，树变弱','No new flush after harvest; the tree weakens','Tiada pucuk baharu selepas tuai; pokok menjadi lemah'),
+    d:X('PBZ 用多了，树很难再抽嫩梢；长期依赖会让树很快衰竭。','Too much PBZ makes it hard for the tree to push new shoots; relying on it season after season exhausts the tree quickly.','PBZ berlebihan menyukarkan pokok mengeluarkan pucuk baharu; bergantung padanya setiap musim cepat meletihkan pokok.'), src:[8,7,26] }
+];
+
+/* how to recover */
+var FIX = [
+  { ic:'stop', t:X('停一季，不要“加量补救”','Skip a season; never add more to “fix” it','Langkau satu musim; jangan tambah dos untuk "membetulkan"'),
+    d:X('先让树正常抽梢、长回叶片。绝不要改用灌根来加强效果。','Let the tree flush and grow its leaves back normally first. Never switch to a soil drench to make it stronger.','Biar pokok keluar pucuk dan daun semula seperti biasa dahulu. Jangan sekali-kali tukar ke siraman tanah untuk menguatkannya.'), src:[2,11] },
+  { ic:'ga', t:X('想推新梢：赤霉素（GA）10–15 ppm 叶面喷','To push a new flush: spray gibberellin (GA) at 10–15 ppm','Untuk keluarkan pucuk baharu: sembur giberelin (GA) 10–15 ppm'),
+    d:X('这是越南芹苴大学陈文厚教授（2009）给的推梢浓度。泰国研究也显示 GA3 能促进榴莲叶芽生长。下面的计算器会算用量。','This is the flush-pushing strength given by Prof. Trần Văn Hâu (Can Tho University, 2009). Thai research also showed GA3 promotes durian leaf buds. The calculator below works out the amount.','Ini kepekatan untuk keluarkan pucuk yang diberi oleh Prof. Trần Văn Hâu (Universiti Can Tho, 2009). Kajian Thailand juga menunjukkan GA3 menggalakkan kudup daun durian. Kalkulator di bawah mengira jumlahnya.'), src:[8,24] },
+  { ic:'bloom', t:X('花梗太短：GA3 5 ppm，每周两次','Flower stalks too short: GA3 at 5 ppm, twice a week','Tangkai bunga terlalu pendek: GA3 5 ppm, dua kali seminggu'),
+    d:X('泰国做法，在“鱼卵”芽期或花梗伸长期喷。','The Thai practice, sprayed at the “fish-egg” bud stage or while the stalks stretch.','Amalan Thailand, disembur pada peringkat kudup "telur ikan" atau semasa tangkai memanjang.'), src:[4] },
+  { ic:'soil', t:X('帮土壤分解残留','Help the soil break the residue down','Bantu tanah menguraikan sisa'),
+    d:X('越南芒果园试验：微生物堆肥 9 个月分解了 99.77% 的 PBZ。湄公河果园的土里也分离出能分解 PBZ 的细菌。（这是芒果园的数据，不是榴莲。）','A Vietnamese mango-orchard trial: microbial compost broke down 99.77% of PBZ in 9 months. Bacteria that break PBZ down have also been isolated from Mekong orchard soils. (These are mango-orchard figures, not durian.)','Ujian kebun mangga Vietnam: kompos mikrob menguraikan 99.77% PBZ dalam 9 bulan. Bakteria yang menguraikan PBZ juga diasingkan daripada tanah kebun Mekong. (Ini angka kebun mangga, bukan durian.)'), src:[28] }
+];
+
+/* ---------- TESTABLE START (pure functions, run by tests/calc.test.js) ---------- */
+/* dot = decimal mark; comma only as a thousands separator (1,000 or 1,250.5). Anything else, like 2,5, is not guessed at. */
+function num(v){
+  if (v===undefined||v===null) return NaN; v=String(v).trim(); if(v==='') return NaN;
+  if (v.indexOf(',')>=0){ if (!/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v)) return NaN; v=v.replace(/,/g,''); }
+  if (!/^(\d+\.?\d*|\.\d+)$/.test(v)) return NaN;
+  var n=Number(v); return isFinite(n)?n:NaN;
+}
+/* amounts: 4 significant figures, commas from 1,000 up, '<0.001' below 0.001, '–' if not a number */
+function qfmt(n){ if(!isFinite(n)) return '–'; if (n===0) return '0'; if (Math.abs(n)<0.001) return '<0.001'; var v=Number(n.toPrecision(4)); if (Math.abs(v)>=1000) return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return String(v); }
+/* PBZ products: % active ingredient and whether it is weighed (powder, g) or measured (liquid, mL).
+   25% SC holds 250 g of PBZ per litre, so 1 mL carries 0.25 g. */
+var PRODS = { p10:[10,'powder'], p15:[15,'powder'], sc25:[25,'liquid'] };
+function pbzCalc(c){
+  if (!c) return null;
+  var pct, form;
+  if (PRODS[c.prod]){ pct=PRODS[c.prod][0]; form=PRODS[c.prod][1]; }
+  else if (c.prod==='other'){ pct=num(c.pct); form=(c.form==='liquid')?'liquid':(c.form==='powder'?'powder':''); }
+  else return null;
+  var ppm=num(c.ppm), tank=num(c.tank);
+  if (!(pct>0 && pct<=100 && form && ppm>0 && tank>0)) return null;
+  var r={ pct:pct, form:form, ppm:ppm, tank:tank };
+  r.perL = ppm/(pct*10);            /* g or mL of product per litre of water */
+  r.perTank = r.perL*tank;
+  r.aiPerL = ppm/1000;              /* g of PBZ per litre */
+  r.aiPerTank = r.aiPerL*tank;
+  r.impossible = (form==='liquid') && (r.perTank >= tank*1000);
+  r.high = ppm>1500; r.veryHigh = ppm>2000;
+  var lpt=num(c.lpt), trees=num(c.trees), can=num(c.canopy);
+  if (lpt>0){
+    r.lpt=lpt; r.prodPerTree=r.perL*lpt; r.aiPerTree=r.aiPerL*lpt; r.treesPerTank=tank/lpt;
+    if (trees>0){ r.trees=trees; r.totalL=lpt*trees; r.totalProd=r.prodPerTree*trees; r.tanks=r.totalL/tank; r.tanksUp=Math.ceil(r.tanks-1e-9); }
+    if (can>0) r.aiPerM = r.aiPerTree/can;
+  }
+  if (can>0){ r.canopy=can; r.fertKg = can/2; if (trees>0) r.fertTotal = r.fertKg*trees; }
+  return r;
+}
+/* GA3: grams of product for a tank at a given strength */
+function gaCalc(c){
+  if (!c) return null;
+  var pct=num(c.pct), ppm=num(c.ppm), tank=num(c.tank);
+  if (!(pct>0 && pct<=100 && ppm>0 && tank>0)) return null;
+  return { perTank: ppm*tank/(pct*10), aiMg: ppm*tank, perL: ppm/(pct*10) };
+}
+/* season planner, in whole days. Variety: [bud-to-bloom min,max], [bloom-to-harvest min,max].
+   Buds: 20–40 days after the dry spell starts (Vietnam handbook); the dry spell is taken to start 7 days before spraying (stop watering 7–10 days before). */
+var STOPW = 7, BUDA = 20, BUDB = 40;
+function planCalc(spray, v){
+  if (!isFinite(spray) || !v) return null;
+  var d0=spray-STOPW, budA=d0+BUDA, budB=d0+BUDB;
+  var e = {
+    stopWater:[spray-10, spray-STOPW], mkp:[spray-7, spray-7], plastic:[spray-1, spray-1], spray:[spray, spray],
+    feed:[spray, spray], check:[spray+7, spray+14], foliar:[spray+14, spray+14],
+    buds:[budA, budB], bloom:[budA+v.b2b[0], budB+v.b2b[1]], feed2:[budA+v.b2b[0]+14, budB+v.b2b[1]+14],
+    harvest:[budA+v.b2b[0]+v.h[0], budB+v.b2b[1]+v.h[1]]
+  };
+  return e;
+}
+/* the spray window that should give a harvest on day H */
+function sprayFor(H, v){
+  if (!isFinite(H) || !v) return null;
+  var early = H - v.h[1] - v.b2b[1] - (BUDB - STOPW), late = H - v.h[0] - v.b2b[0] - (BUDA - STOPW);
+  return [early, late, Math.round((early+late)/2)];
+}
+function dayOf(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||'')); if(!m) return NaN; var t=Date.UTC(+m[1],+m[2]-1,+m[3]); var d=new Date(t); if (d.getUTCMonth()!==+m[2]-1) return NaN; return Math.round(t/86400000); }
+function isoOf(d){ var x=new Date(d*86400000), p=function(n){return (n<10?'0':'')+n;}; return x.getUTCFullYear()+'-'+p(x.getUTCMonth()+1)+'-'+p(x.getUTCDate()); }
+/* ---------- TESTABLE END ---------- */
+
+/* ---------- App logic ---------- */
+var $ = function(s){ return document.querySelector(s); };
+var mem = {};
+var store = {
+  get:function(k){ try{ var v=localStorage.getItem('pbz.'+k); return v===null?mem[k]:v; }catch(e){ return mem[k]; } },
+  set:function(k,v){ mem[k]=v; try{ localStorage.setItem('pbz.'+k,v); }catch(e){} }
+};
+var LANGS = { zh:'zh-Hans', en:'en', ms:'ms' };
+var LSHORT = { zh:'中文', en:'EN', ms:'BM' };
+var LANG = store.get('lang');
+var FIRST_LAUNCH = !LANGS[LANG];
+if (FIRST_LAUNCH) LANG = 'zh';
+function L(o){ return o ? (o[LANG]!==undefined ? o[LANG] : o.en) : ''; }
+function T(z,e,m){ return LANG==='zh'?z:(LANG==='ms'?m:e); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var APPURL = 'https://stanleywoosweeleong.github.io/PBZ/';
+function colon(){ return LANG==='zh'?'：':': '; }
+function sp(){ return LANG==='zh'?'':' '; }
+
+function refLi(n){ var r=REFS[n]; if (!r) return ''; return '<li><span class="rn">'+n+'.</span><span>'+esc(r[0])+' <a href="'+r[1]+'" target="_blank" rel="noopener">'+T('打开','Open','Buka')+'</a></span></li>'; }
+function srcBox(arr){
+  if (!arr || !arr.length) return '';
+  var a=[]; arr.forEach(function(n){ if (REFS[n] && a.indexOf(n)<0) a.push(n); }); a.sort(function(x,y){ return x-y; });
+  if (!a.length) return '';
+  var s='<details class="srcd"><summary>'+L(U.src)+' '+a.join(' · ')+'</summary><ol class="rl">';
+  for (var i=0;i<a.length;i++) s+=refLi(a[i]);
+  return s+'</ol></details>';
+}
+function icard(cls, ic, title, body, src){
+  return '<div class="icard '+(cls||'')+'"><div class="ich">'+ic+(title?'<b>'+title+'</b>':'')+'</div>'+(body?'<div class="icb">'+body+'</div>':'')+srcBox(src)+'</div>';
+}
+function chip(group, val, label, on, extra){
+  return '<button type="button" class="chip'+(extra||'')+'" data-g="'+group+'" data-v="'+esc(val)+'" aria-pressed="'+(on?'true':'false')+'">'+label+'</button>';
+}
+function raw(v){ return (v===undefined||v===null)?'':esc(v); }
+function unreadable(v){ return v!==undefined && v!==null && String(v).trim()!=='' && !isFinite(num(v)); }
+function badNumMsg(){ return T('有个数字看不懂。小数请用点，例如 2.5，不要用逗号。','A number can’t be read. Use a dot for decimals, for example 2.5, not a comma.','Satu nombor tidak dapat dibaca. Guna titik untuk perpuluhan, contohnya 2.5, bukan koma.'); }
+function numIn(id, val, unit){ return '<div class="row"><input type="text" inputmode="decimal" id="'+id+'" name="'+id+'" autocomplete="off" value="'+raw(val)+'">'+(unit?'<span class="unit">'+unit+'</span>':'')+'</div>'; }
+
+/* ---------- state ---------- */
+function loadObj(k){ var o={}; try{ o=JSON.parse(store.get(k)||'{}')||{}; }catch(e){ o={}; } return (typeof o==='object'&&!Array.isArray(o))?o:{}; }
+var S = { tab: store.get('tab') || 'home' };
+var C = loadObj('calc'), G = loadObj('ga'), P = loadObj('plan'), RD = loadObj('ready');
+function save(){ store.set('calc',JSON.stringify(C)); store.set('ga',JSON.stringify(G)); store.set('plan',JSON.stringify(P)); store.set('ready',JSON.stringify(RD)); }
+
+/* dates shown in the reader's language */
+var MON = { en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], ms:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'] };
+function dstr(d){ var x=new Date(d*86400000), y=x.getUTCFullYear(), m=x.getUTCMonth(), dd=x.getUTCDate();
+  return LANG==='zh' ? y+'年'+(m+1)+'月'+dd+'日' : dd+' '+MON[LANG==='ms'?'ms':'en'][m]+' '+y; }
+function drange(a,b){ return a===b ? dstr(a) : dstr(a)+' – '+dstr(b); }
+function todayDay(){ var n=new Date(); return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000); }
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  var s='<div class="hero">'+heroFig();
+  s+='<h2 style="margin:.3rem 0 .3rem">'+T('PBZ：让榴莲树少长叶、多开花','PBZ: less leaf growth, more flowers on durian','PBZ: kurang pucuk, lebih bunga pada durian')+'</h2>';
+  s+='<p>'+T('PBZ 是多效唑（paclobutrazol），农友也叫它 Cultar（“Cutlar”）等商品名。它减少树里的赤霉素，新梢长得慢，树遇到干旱时就更容易转去开花。','PBZ is paclobutrazol, also sold under trade names such as Cultar (“Cutlar”). It lowers gibberellin inside the tree, so new shoots grow less and the tree turns to flowering more easily when the weather is dry.','PBZ ialah paclobutrazol, juga dijual dengan nama dagang seperti Cultar (“Cutlar”). Ia mengurangkan giberelin dalam pokok, jadi pucuk baharu kurang tumbuh dan pokok lebih mudah berbunga bila cuaca kering.')+'</p>'+srcBox([16,1]);
+  s+='</div>';
+  s+='<h2>'+T('几个关键数字','Key numbers','Nombor penting')+'</h2><div class="keys">';
+  [[ '1,000–1,500 ppm', X('泰国和越南叶面喷的浓度','Leaf-spray strength in Thailand and Vietnam','Kepekatan sembur daun di Thailand dan Vietnam')],
+   [ T('一季一次','Once a season','Sekali semusim'), X('越南调查：92–97% 农户只喷一次','Vietnam survey: 92–97% of farmers spray once','Tinjauan Vietnam: 92–97% petani sembur sekali')],
+   [ T('3–7 天 / 10–14 天','3–7 days / 10–14 days','3–7 hari / 10–14 hari'), X('开花需要的连续干旱：喷了 PBZ / 没喷','Dry days in a row needed to flower: with PBZ / without','Hari kering berturut-turut untuk berbunga: dengan PBZ / tanpa')],
+   [ T('20–40 天','20–40 days','20–40 hari'), X('干旱开始后到出花芽（越南官方）','From the start of the dry spell to flower buds (Vietnam official)','Dari mula musim kering ke kudup bunga (rasmi Vietnam)')]
+  ].forEach(function(k){ s+='<div><b>'+k[0]+'</b><span>'+L(k[1])+'</span></div>'; });
+  s+='</div>'+srcBox([4,7,9,1,10]);
+  s+='<h2>'+T('一季的流程','One season at a glance','Satu musim sepintas lalu')+'</h2><div class="flow">';
+  [['flushMature',X('养梢','Grow flushes','Pucuk')],['dry',X('控水','Dry the soil','Keringkan')],['spray',X('喷 PBZ','Spray PBZ','Sembur PBZ')],
+   ['buds',X('出花芽','Buds','Kudup')],['bloom',X('开花','Bloom','Bunga')],['basket',X('采收','Harvest','Tuai')]].forEach(function(f,i){
+    s+='<div><span class="fn">'+(i+1)+'</span>'+IC[f[0]]+L(f[1])+'</div>'; });
+  s+='</div><p>'+T('马来西亚的榴莲一年两季，每季走一遍。详细做法在“步骤”页。','Malaysian durian fruits twice a year, so this runs once per season. The details are on the Steps page.','Durian Malaysia berbuah dua kali setahun, jadi ini dijalankan sekali setiap musim. Butirannya di halaman Langkah.')+'</p>';
+  s+='<div class="note"><p><b>'+T('先记住三件事','Three things to keep in mind','Tiga perkara untuk diingat')+'</b></p><ul class="clean">'+
+    '<li>'+T('PBZ 只喷在叶上。越南资料明确说不要施进土里，因为会在土里留两年以上。','Spray PBZ on the leaves only. Vietnamese sources say plainly not to put it in the soil, because it stays there for over two years.','Sembur PBZ pada daun sahaja. Sumber Vietnam jelas berkata jangan letak dalam tanah, kerana ia kekal lebih dua tahun.')+'</li>'+
+    '<li>'+T('不是越多越好。用多了果梗变短、果畸形、树抽不出新梢。','More is not better. Too much gives short fruit stalks, misshapen fruit and a tree that can’t push new shoots.','Lebih banyak bukan lebih baik. Berlebihan memberi tangkai buah pendek, buah cacat dan pokok yang tidak dapat keluar pucuk.')+'</li>'+
+    '<li>'+T('PBZ 不是肥料，也救不了弱树。先把树养好。','PBZ is not a fertiliser and won’t rescue a weak tree. Get the tree healthy first.','PBZ bukan baja dan tidak dapat menyelamatkan pokok lemah. Sihatkan pokok dahulu.')+'</li></ul></div>'+srcBox([7,11,2,8]);
+  s+='<details><summary>'+IC.science+'<span>'+T('它在树里怎么起作用（点开）','How it works inside the tree (tap to open)','Bagaimana ia bekerja dalam pokok (tekan untuk buka)')+'</span></summary><div class="in">'+
+    '<p>'+T('PBZ 挡住植物制造赤霉素的一步（贝壳杉烯氧化酶）。赤霉素少了，枝条就长得短。','PBZ blocks one step in how the plant makes gibberellin (the enzyme ent-kaurene oxidase). With less gibberellin, shoots grow shorter.','PBZ menyekat satu langkah dalam cara pokok membuat giberelin (enzim ent-kaurene oksidase). Dengan kurang giberelin, pucuk tumbuh lebih pendek.')+'</p>'+
+    '<p>'+T('它随水分在木质部往上走，主要从根吸收，从枝叶吸收得少。所以施进土里的效果更强、更持久，也更难收回。','It moves upward with the water in the wood (xylem). It is taken up mainly by the roots and much less by shoots and leaves. That is why PBZ in the soil acts more strongly and for longer, and is harder to undo.','Ia bergerak ke atas bersama air dalam kayu (xilem). Ia diserap terutamanya oleh akar dan kurang melalui pucuk dan daun. Itulah sebabnya PBZ dalam tanah bertindak lebih kuat dan lebih lama, dan lebih sukar dipulihkan.')+'</p>'+
+    '<p>'+T('在土里分解得慢：果园土壤的半衰期报告为 450–950 天；实验室数据约 120 天，田间约 30 天，差别很大。','It breaks down slowly in soil: orchard-soil half-lives of 450–950 days have been reported; lab data give about 120 days and field data about 30, so figures vary a lot.','Ia terurai perlahan dalam tanah: separuh hayat tanah kebun 450–950 hari pernah dilaporkan; data makmal kira-kira 120 hari dan lapangan kira-kira 30, jadi angkanya sangat berbeza.')+'</p>'+
+    '<p>'+T('泰国试验：喷了 PBZ 的树提早 14–45 天开花，花多 29–64%，只需 3–7 天干旱；坐果率不受影响，但果实发育变慢。','A Thai trial: trees sprayed with PBZ flowered 14–45 days earlier with 29–64% more flowers, needing only 3–7 dry days; fruit set was unaffected, but fruit grew more slowly.','Ujian Thailand: pokok yang disembur PBZ berbunga 14–45 hari lebih awal dengan 29–64% lebih banyak bunga, hanya perlu 3–7 hari kering; buah jadi tidak terjejas, tetapi buah membesar lebih perlahan.')+'</p>'+
+    srcBox([16,17,18,1])+'</div></details>';
+  $('#tab-home').innerHTML=s;
+}
+
+/* ---------- STEPS ---------- */
+var VORDER=['mk','mt','ri6'];
+function renderSteps(){
+  var s='<h2 style="margin-top:.3rem">'+T('喷之前：这棵树可以了吗？','Before you spray: is this tree ready?','Sebelum sembur: adakah pokok ini sedia?')+'</h2>';
+  s+='<p>'+T('全部打勾才喷。点一下打勾，再点一下取消。','Spray only when every line is ticked. Tap to tick, tap again to untick.','Sembur hanya bila semua baris ditanda. Tekan untuk tanda, tekan lagi untuk buang.')+'</p>';
+  READY.forEach(function(r){ var on=RD[r.k]===1; s+='<button type="button" class="chk" data-rd="'+r.k+'" aria-pressed="'+(on?'true':'false')+'"><span class="box">'+(on?'✓':'')+'</span><span>'+L(r.t)+'</span></button>'; });
+  s+='<div id="readyOut"></div>';
+  s+='<h2>'+T('排一季的日期','Plan the season’s dates','Rancang tarikh musim')+'</h2>';
+  s+='<div class="card settings"><span class="lbl">'+T('从哪一天算？','Plan from which date?','Rancang dari tarikh mana?')+'</span><div class="chips">'+
+    chip('pmode','spray',IC.spray+T('我要喷 PBZ 的日子','The day I spray PBZ','Hari saya sembur PBZ'),P.mode!=='harvest')+
+    chip('pmode','harvest',IC.basket+T('我想采收的日子','The day I want to harvest','Hari saya mahu tuai'),P.mode==='harvest')+'</div>';
+  s+='<label class="lbl" for="pDate">'+(P.mode==='harvest'?T('想采收的日子','Harvest date wanted','Tarikh tuai yang dimahukan'):T('喷 PBZ 的日子','Spray date','Tarikh sembur'))+'</label>'+
+    '<div class="row"><input type="date" id="pDate" name="pDate" value="'+raw(P.date)+'"></div>';
+  s+='<span class="lbl">'+T('品种','Variety','Varieti')+'</span><div class="chips">';
+  VORDER.forEach(function(k){ s+=chip('pvar',k,L(VARS[k].n),P.v===k); });
+  s+='</div><p class="small">'+T('只列出找到可靠天数的品种。','Only varieties with a published number of days are listed.','Hanya varieti yang ada bilangan hari yang diterbitkan disenaraikan.')+'</p></div><div id="planOut"></div>';
+  s+='<h2>'+T('一步一步做（每季一遍）','Step by step (once per season)','Langkah demi langkah (sekali semusim)')+'</h2>';
+  STEPS.forEach(function(st,i){
+    s+='<div class="icard stepcard"><div class="ich"><span class="sn">'+(i+1)+'</span>'+IC[st.ic]+'<b>'+L(st.t)+'</b></div>'+
+      '<details><summary><span>'+T('详细和原因','Details and why','Butiran dan sebab')+'</span></summary><div class="in"><p>'+L(st.d)+'</p></div></details>'+srcBox(st.src)+'</div>';
+  });
+  $('#tab-steps').innerHTML=s;
+  var d=$('#pDate'); d.onchange=d.oninput=function(){ P.date=d.value; save(); planOut(); };
+  readyOut(); planOut();
+}
+function readyOut(){
+  var o=$('#readyOut'); if(!o) return;
+  var miss=READY.filter(function(r){ return RD[r.k]!==1; });
+  if (!miss.length){ o.innerHTML='<div class="card result"><div class="verd">'+IC.go+'<b class="big" style="font-size:1.3rem">'+T('可以喷了','Ready to spray','Sedia untuk sembur')+'</b></div></div>'; return; }
+  if (miss.length===READY.length){ o.innerHTML='<div class="card result empty"><p>'+T('每一行都符合就打勾。全部打勾，这里会说可以喷。','Tick each line that is true. When every line is ticked, this says the tree is ready.','Tanda setiap baris yang benar. Bila semua ditanda, ini akan kata pokok sedia.')+'</p></div>'; return; }
+  var s='<div class="card note" style="margin-top:.5rem"><div class="verd">'+IC.wait+
+    '<b style="font-size:1.2rem">'+T('还不能喷，先看没打勾的：','Not ready yet. For each line not ticked:','Belum sedia. Untuk setiap baris yang belum ditanda:')+'</b></div><ul class="clean">';
+  miss.forEach(function(r){ s+='<li>'+L(r.no)+srcBox(r.src)+'</li>'; });
+  o.innerHTML=s+'</ul></div>';
+}
+var EVT = [
+  ['stopWater','dry',X('停水、排沟、清走覆盖物','Stop watering, drain ditches, clear the mulch','Henti siram, keringkan parit, buang sungkupan'),[8,10]],
+  ['mkp','jug',X('叶面喷 MKP 0.5%','Spray MKP 0.5% on the leaves','Sembur MKP 0.5% pada daun'),[11]],
+  ['plastic','dry',X('土干了就盖塑料布','Cover the root zone with plastic once the soil is dry','Tutup kawasan akar dengan plastik bila tanah kering'),[10]],
+  ['spray','spray',X('喷 PBZ（看“计算”页）','Spray PBZ (see the Calculator page)','Sembur PBZ (lihat halaman Kira)'),[4,10]],
+  ['feed','sack',X('施 8-24-24 或 9-24-24','Apply 8-24-24 or 9-24-24','Beri 8-24-24 atau 9-24-24'),[4]],
+  ['check','flushYoung',X('看有没有新梢；有就补喷 500–700 ppm','Check for new flush; if any, spray again at 500–700 ppm','Periksa pucuk baharu; jika ada, sembur semula 500–700 ppm'),[4]],
+  ['foliar','jug',X('叶面喷 10-52-17、0-42-56 或 9-27-34','Spray 10-52-17, 0-42-56 or 9-27-34 on the leaves','Sembur 10-52-17, 0-42-56 atau 9-27-34 pada daun'),[4]],
+  ['buds','buds',X('出花芽：喷硝酸钾 1–1.5%；花芽约 0.5 厘米拿掉塑料布','Buds: spray potassium nitrate 1–1.5%; remove the plastic at about 0.5 cm','Kudup: sembur kalium nitrat 1–1.5%; buang plastik pada kira-kira 0.5 cm'),[10,7]],
+  ['bloom','bloom',X('开花：前后喷钙硼','Bloom: calcium and boron before and after','Berbunga: kalsium dan boron sebelum dan selepas'),[7,25]],
+  ['feed2','sack',X('开花后约 14 天：NPK 2:1:1','About 14 days after bloom: NPK 2:1:1','Kira-kira 14 hari selepas berbunga: NPK 2:1:1'),[10]],
+  ['harvest','basket',X('采收','Harvest','Tuai'),[]]
+];
+function planOut(){
+  var o=$('#planOut'); if(!o) return;
+  var v=VARS[P.v], D=dayOf(P.date);
+  if (!v || !isFinite(D)){ o.innerHTML='<div class="card result empty"><p>'+T('选好日期和品种，这里会排出每一步的日子。','Pick a date and a variety, and the date of each step shows here.','Pilih tarikh dan varieti, dan tarikh setiap langkah dipaparkan di sini.')+'</p></div>'; return; }
+  var s='', spray=D;
+  if (P.mode==='harvest'){
+    var w=sprayFor(D,v); spray=w[2];
+    s+='<div class="card result"><p>'+T('想在 ','To harvest around ','Untuk tuai sekitar ')+'<b>'+dstr(D)+'</b>'+T(' 左右采收（'+L(v.n)+'），在这段时间喷 PBZ：',' ('+L(v.n)+'), spray PBZ between:',' ('+L(v.n)+'), sembur PBZ antara:')+'</p><p class="big" style="font-size:1.35rem">'+drange(w[0],w[1])+'</p>'+
+      '<p>'+T('下面按中间的日子 ','The plan below uses the middle date, ','Pelan di bawah guna tarikh tengah, ')+'<b>'+dstr(spray)+'</b>'+T(' 排。','.','.')+'</p></div>';
+  }
+  var e=planCalc(spray,v);
+  s+='<ol class="tl">';
+  EVT.forEach(function(ev){ var r=e[ev[0]]; s+='<li>'+IC[ev[1]]+'<div><span class="when">'+drange(r[0],r[1])+'</span><span class="what">'+L(ev[2])+'</span></div></li>'; });
+  s+='</ol>';
+  s+='<p class="small">'+T('这些日子是本软件把资料里的天数加起来得出的估计：停水定在喷药前 7 天，出花芽取干旱开始后 20–40 天（越南官方手册），出芽到开花、开花到采收取该品种的资料数字。天气会让实际日子前后差很多。下雨多就会推迟。','These dates are this app’s estimate, adding up the day counts in the sources: watering stops 7 days before spraying, buds come 20–40 days after the dry spell starts (Vietnam’s official handbook), and bud-to-bloom and bloom-to-harvest use the published figures for the variety. Weather can move the real dates a lot; heavy rain delays them.','Tarikh ini anggaran aplikasi ini, menjumlahkan bilangan hari dalam sumber: siraman berhenti 7 hari sebelum sembur, kudup keluar 20–40 hari selepas musim kering bermula (buku panduan rasmi Vietnam), dan kudup-ke-bunga serta bunga-ke-tuai guna angka diterbitkan untuk varieti itu. Cuaca boleh mengubah tarikh sebenar dengan banyak; hujan lebat melambatkannya.')+'</p>'+srcBox([10].concat(v.src));
+  s+='<p class="small">'+T('参考：马来西亚半岛的收果期多在 5–8 月和 11–12 月。','For reference: Peninsular Malaysia’s harvests mostly fall in May–August and November–December.','Rujukan: musim tuai Semenanjung Malaysia kebanyakannya Mei–Ogos dan November–Disember.')+'</p>'+srcBox([15]);
+  o.innerHTML=s;
+}
+
+/* ---------- CALCULATOR ---------- */
+var SPRAYERS = { pump:[100,200,500], knap:[16,20] };
+var PPMS = [[1000,''],[1200,''],[1500,''],[500,'re'],[700,'re']];
+var LPTS = [7,10,18,20];
+function unitP(form){ return form==='liquid' ? T('毫升','mL','mL') : T('克','g','g'); }
+function renderCalc(){
+  var s='<div class="card settings"><h2 style="margin-top:.1rem">'+T('PBZ 怎么配','Mixing PBZ','Campuran PBZ')+'</h2>';
+  s+='<span class="lbl">'+T('你的 PBZ 产品','Your PBZ product','Produk PBZ anda')+'</span><div class="chips">'+
+    chip('prod','p10',T('10% 粉剂','10% powder','Serbuk 10%'),C.prod==='p10')+
+    chip('prod','p15',T('15% 粉剂','15% powder','Serbuk 15%'),C.prod==='p15')+
+    chip('prod','sc25',T('25% 液剂（每升 250 克）','25% liquid (250 g per L)','Cecair 25% (250 g seliter)'),C.prod==='sc25')+
+    chip('prod','other',T('其他','Other','Lain-lain'),C.prod==='other')+'</div>';
+  if (C.prod==='other'){
+    s+='<label class="lbl" for="pctIn">'+T('标签上的有效成分 %','Active ingredient % on the label','% bahan aktif pada label')+'</label>'+numIn('pctIn',C.pct,'%');
+    s+='<div class="chips">'+chip('form','powder',T('粉剂（称克）','Powder (weigh in g)','Serbuk (timbang g)'),C.form==='powder')+chip('form','liquid',T('液剂（量毫升）','Liquid (measure mL)','Cecair (sukat mL)'),C.form==='liquid')+'</div>';
+    if (C.form==='liquid') s+='<p class="small">'+T('液剂的 % 是每 100 毫升里有几克。标签写“克/升”的话，除以 10 就是 %，例如 250 克/升 = 25%。','For a liquid, % means grams per 100 mL. If the label gives g/L, divide by 10 to get %, so 250 g/L = 25%.','Bagi cecair, % bermaksud gram bagi 100 mL. Jika label beri g/L, bahagi 10 untuk dapat %, jadi 250 g/L = 25%.')+'</p>';
+  }
+  s+='<label class="lbl" for="ppmIn">'+T('浓度（ppm 有效成分）','Strength (ppm active ingredient)','Kepekatan (ppm bahan aktif)')+'</label><div class="chips">';
+  PPMS.forEach(function(p){ s+=chip('ppm',p[0],(p[1]?T('补喷 ','Follow-up ','Susulan '):'')+qfmt(p[0]),num(C.ppm)===p[0],' small'); });
+  s+='</div>'+numIn('ppmIn',C.ppm,'ppm')+'<p class="small">'+T('泰国和越南：1,000–1,500 ppm；越南官方：金枕、Ri6 用 1,200。补喷（喷后 1–2 周还抽梢）：500–700。','Thailand and Vietnam: 1,000–1,500 ppm; Vietnam’s official figure for Monthong and Ri6 is 1,200. Follow-up (still flushing 1–2 weeks later): 500–700.','Thailand dan Vietnam: 1,000–1,500 ppm; angka rasmi Vietnam untuk Monthong dan Ri6 ialah 1,200. Susulan (masih keluar pucuk 1–2 minggu kemudian): 500–700.')+'</p>'+srcBox([4,7,10]);
+  s+='<span class="lbl">'+T('喷雾器','Sprayer','Penyembur')+'</span><div class="chips">'+
+    chip('sprayer','pump',IC.pump+T('过山泵','Power pump (过山泵)','Pam enjin'),C.sprayer==='pump')+
+    chip('sprayer','knap',IC.knap+T('背负式喷雾器','Knapsack','Penyembur galas'),C.sprayer==='knap')+'</div>';
+  if (SPRAYERS[C.sprayer]){
+    s+='<label class="lbl" for="tankIn">'+(C.sprayer==='pump'?T('药桶多大','Tank size','Saiz tangki'):T('喷雾器装多少','Sprayer capacity','Isi penyembur'))+'</label><div class="chips">';
+    SPRAYERS[C.sprayer].forEach(function(v){ s+=chip('tank',v,v+' L',num(C.tank)===v); });
+    s+='</div>'+numIn('tankIn',C.tank,T('升','L','L'));
+  }
+  s+='<label class="lbl" for="lptIn">'+T('每棵树喷多少升药水','Litres of spray per tree','Liter semburan sepokok')+'</label><div class="chips">';
+  LPTS.forEach(function(v){ s+=chip('lpt',v,v+' L',num(C.lpt)===v,' small'); });
+  s+='</div>'+numIn('lptIn',C.lpt,T('升 / 棵','L / tree','L / pokok'))+'<p class="small">'+T('越南调查：农户平均每棵 7–9.5 升；越南猫山王试验 10 升；泰国试验约 18–20 升（9 年树）。喷到叶两面湿、刚要滴下为止。','Vietnam survey: farmers averaged 7–9.5 L per tree; a Vietnamese Musang King trial used 10 L; Thai trials about 18–20 L (9-year-old trees). Spray until both leaf sides are wet, just before it drips.','Tinjauan Vietnam: purata petani 7–9.5 L sepokok; ujian Musang King di Vietnam 10 L; ujian Thailand kira-kira 18–20 L (pokok 9 tahun). Sembur sehingga kedua-dua belah daun basah, sebelum menitis.')+'</p>'+srcBox([9,13,3,6]);
+  s+='<label class="lbl" for="treesIn">'+T('几棵树','How many trees','Berapa pokok')+'</label>'+numIn('treesIn',C.trees,T('棵','trees','pokok'));
+  s+='<label class="lbl" for="canIn">'+T('树冠直径（可不填）','Canopy width (optional)','Lebar kanopi (pilihan)')+'</label>'+numIn('canIn',C.canopy,T('米','m','m'));
+  s+='</div><div id="calcOut"></div>';
+  /* GA3 */
+  s+='<div class="card settings" style="margin-top:1rem"><h2 style="margin-top:.1rem">'+IC.ga.replace('aria-hidden="true"','aria-hidden="true" style="width:40px;height:40px;vertical-align:middle"')+' '+T('赤霉素 GA3 怎么配','Mixing GA3 (gibberellin)','Campuran GA3 (giberelin)')+'</h2>';
+  s+='<p class="small">'+T('用来：花梗太短（5 ppm），或 PBZ 用多了推新梢（10–15 ppm）。','Used for flower stalks that are too short (5 ppm), or to push a new flush after too much PBZ (10–15 ppm).','Diguna untuk tangkai bunga terlalu pendek (5 ppm), atau untuk keluarkan pucuk baharu selepas PBZ berlebihan (10–15 ppm).')+'</p>'+srcBox([4,8]);
+  s+='<label class="lbl" for="gpctIn">'+T('产品的有效成分 %','Active ingredient % of the product','% bahan aktif produk')+'</label><div class="chips">';
+  [10,20,40,90].forEach(function(v){ s+=chip('gpct',v,v+'%',num(G.pct)===v,' small'); });
+  s+='</div>'+numIn('gpctIn',G.pct,'%');
+  s+='<label class="lbl" for="gppmIn">'+T('浓度','Strength','Kepekatan')+'</label><div class="chips">'+
+    chip('gppm',5,T('5 ppm 花梗','5 ppm stalks','5 ppm tangkai'),num(G.ppm)===5,' small')+
+    chip('gppm',10,T('10 ppm 推梢','10 ppm flush','10 ppm pucuk'),num(G.ppm)===10,' small')+
+    chip('gppm',15,T('15 ppm 推梢','15 ppm flush','15 ppm pucuk'),num(G.ppm)===15,' small')+'</div>'+numIn('gppmIn',G.ppm,'ppm');
+  s+='<label class="lbl" for="gtankIn">'+T('水量','Water','Air')+'</label><div class="chips">';
+  [16,20,200].forEach(function(v){ s+=chip('gtank',v,v+' L',num(G.tank)===v,' small'); });
+  s+='</div>'+numIn('gtankIn',G.tank,T('升','L','L'))+'</div><div id="gaOut"></div>';
+  /* soil drench: information only */
+  s+='<details><summary>'+IC.soil+'<span>'+T('为什么这里没有灌根计算','Why there is no soil-drench calculator','Kenapa tiada kalkulator siraman tanah')+'</span></summary><div class="in">'+
+    '<p>'+T('泰国研究者说榴莲少用灌根，因为树会衰弱、恢复慢。越南资料说不要把 PBZ 施进土里：土里残留超过两年（约 28 个月），叶面喷的不到一年。','Thai researchers say soil drenching is seldom used on durian because trees decline or recover slowly. Vietnamese sources say not to put PBZ in the soil: residues last over two years (about 28 months) in soil, against under a year for leaf spraying.','Penyelidik Thailand berkata siraman tanah jarang diguna pada durian kerana pokok merosot atau lambat pulih. Sumber Vietnam berkata jangan letak PBZ dalam tanah: sisa kekal lebih dua tahun (kira-kira 28 bulan) dalam tanah, berbanding kurang setahun untuk semburan daun.')+'</p>'+
+    '<p>'+T('马来西亚旧研究在 D8 上用过每棵 5–10 克有效成分灌根。芒果 MA125 用到 15 克在第二季就有害。这些只作参考。','Older Malaysian work drenched clone D8 at 5–10 g active ingredient per tree. On mango MA125, 15 g was harmful by the second season. These are for reference only.','Kajian lama Malaysia menyiram klon D8 pada 5–10 g bahan aktif sepokok. Pada mangga MA125, 15 g memudaratkan menjelang musim kedua. Ini untuk rujukan sahaja.')+'</p>'+srcBox([2,7,11,8,20])+'</div></details>';
+  s+='<details><summary>'+IC.globe+'<span>'+T('无人机喷 PBZ？','Spraying PBZ by drone?','Sembur PBZ dengan dron?')+'</span></summary><div class="in"><p class="nosrc">'+L(U.nosrc)+'</p></div></details>';
+  $('#tab-calc').innerHTML=s;
+  bindIns({pctIn:[C,'pct'],ppmIn:[C,'ppm'],tankIn:[C,'tank'],lptIn:[C,'lpt'],treesIn:[C,'trees'],canIn:[C,'canopy'],gpctIn:[G,'pct'],gppmIn:[G,'ppm'],gtankIn:[G,'tank']});
+  calcOut(); gaOut();
+}
+var CHIPKEY = { ppm:[C,'ppm'], tank:[C,'tank'], lpt:[C,'lpt'], gpct:[G,'pct'], gppm:[G,'ppm'], gtank:[G,'tank'] };
+var INOF = { ppm:'ppmIn', tank:'tankIn', lpt:'lptIn', gpct:'gpctIn', gppm:'gppmIn', gtank:'gtankIn' };
+function bindIns(m){
+  Object.keys(m).forEach(function(id){ var el=document.getElementById(id); if(!el) return;
+    el.oninput=function(){ m[id][0][m[id][1]]=el.value; save(); syncAll(); calcOut(); gaOut(); }; });
+}
+function syncAll(){
+  Object.keys(CHIPKEY).forEach(function(g){ var o=CHIPKEY[g][0], k=CHIPKEY[g][1];
+    var els=document.querySelectorAll('#tab-calc .chip[data-g="'+g+'"]');
+    for (var i=0;i<els.length;i++) els[i].setAttribute('aria-pressed', num(els[i].getAttribute('data-v'))===num(o[k])?'true':'false'); });
+}
+function line(lbl, val){ return '<p><b>'+lbl+colon()+'</b>'+val+'</p>'; }
+function calcOut(){
+  var out=$('#calcOut'); if(!out) return;
+  var bad=['pct','ppm','tank','lpt','trees','canopy'].some(function(k){ return unreadable(C[k]); });
+  if (bad){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
+  var r=pbzCalc(C);
+  if (!r){ out.innerHTML='<div class="card result empty"><p>'+T('选好产品、浓度、喷雾器和药桶，这里会算出每桶加多少。','Pick the product, strength, sprayer and tank, and the amount per tank shows here.','Pilih produk, kepekatan, penyembur dan tangki, dan jumlah setangki dipaparkan di sini.')+'</p></div>'; return; }
+  var u=unitP(r.form);
+  if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+T('按这些数字，单是产品就比整个药桶还多。请检查 % 和浓度。','With these numbers the product alone would be more than the whole tank. Check the % and the strength.','Dengan nombor ini, produk sahaja melebihi isi tangki. Semak % dan kepekatan.')+'</b></p></div>'; return; }
+  var s='<div class="card '+(r.veryHigh?'result stop':'result')+'">';
+  s+='<p>'+T('每 ','Per ','Bagi ')+qfmt(r.tank)+T(' 升水加',' L of water, add',' L air, tambah')+'</p><p class="big">'+qfmt(r.perTank)+' '+u+'</p>';
+  s+='<div class="outgrid">'+line(T('每升水','Per litre of water','Seliter air'),qfmt(r.perL)+' '+u)+line(T('桶里的 PBZ 有效成分','PBZ active ingredient in the tank','Bahan aktif PBZ dalam tangki'),qfmt(r.aiPerTank)+' '+T('克','g','g'));
+  if (r.lpt){
+    s+=line(T('每棵树','Per tree','Sepokok'),qfmt(r.prodPerTree)+' '+u+T('（有效成分 ',' (',' (')+qfmt(r.aiPerTree)+T(' 克）',' g active ingredient)',' g bahan aktif)'));
+    s+=line(T('一桶喷几棵','Trees per tank','Pokok setangki'),qfmt(r.treesPerTank));
+    if (r.trees){
+      s+=line(T(qfmt(r.trees)+' 棵树共要',qfmt(r.trees)+' trees need',qfmt(r.trees)+' pokok perlu'),'<b>'+qfmt(r.totalProd)+' '+u+'</b>'+T('，药水 ',' of product in ',' produk dalam ')+qfmt(r.totalL)+T(' 升',' L of spray',' L semburan'));
+      s+=line(T('要配几桶','Tanks to mix','Tangki untuk dicampur'),qfmt(r.tanks)+(r.tanks!==r.tanksUp?T('（即 '+r.tanksUp+' 桶，最后一桶不用满）',' (so '+r.tanksUp+' tanks, the last one not full)',' (jadi '+r.tanksUp+' tangki, yang terakhir tidak penuh)'):''));
+    }
+    if (r.aiPerM) s+=line(T('每米树冠的有效成分','Active ingredient per metre of canopy','Bahan aktif semeter kanopi'),qfmt(r.aiPerM)+' '+T('克','g','g')+'<br><span class="small">'+T('越南调查里农户平均 1.5–1.8 克/米，而其中很多人已超过建议浓度，所以这不是目标数字。','In the Vietnamese survey farmers averaged 1.5–1.8 g per metre, and many of them were above the recommended strength, so this is not a target.','Dalam tinjauan Vietnam purata petani 1.5–1.8 g semeter, dan ramai antara mereka melebihi kepekatan disyorkan, jadi ini bukan sasaran.')+'</span>'+srcBox([9]));
+  }
+  s+='</div>';
+  if (r.veryHigh) s+='<p class="warnline">'+T('超过 2,000 ppm：比泰国和越南做法高很多。越南调查中用过头的果园，土里残留也最高。','Over 2,000 ppm: far above Thai and Vietnamese practice. In the Vietnamese survey, orchards that overused PBZ also had the most residue in the soil.','Melebihi 2,000 ppm: jauh di atas amalan Thailand dan Vietnam. Dalam tinjauan Vietnam, kebun yang guna berlebihan juga ada sisa paling banyak dalam tanah.')+'</p>'+srcBox([9]);
+  else if (r.high) s+='<p class="warnline">'+T('超过 1,500 ppm：高于泰国和越南的建议范围。','Over 1,500 ppm: above the range recommended in Thailand and Vietnam.','Melebihi 1,500 ppm: di atas julat disyorkan di Thailand dan Vietnam.')+'</p>';
+  s+='<p class="small">'+T('先用一点水把产品搅开，再倒进桶里补满水。加展着剂。混好当天喷完。','Stir the product into a little water first, then pour it into the tank and top up. Add a spreader-sticker. Spray the same day.','Kacau produk dalam sedikit air dahulu, kemudian tuang ke tangki dan penuhkan. Tambah bahan perata-pelekat. Sembur pada hari yang sama.')+'</p>';
+  s+='</div>';
+  if (r.fertKg){
+    s+='<div class="card"><h3 style="margin:.1rem 0">'+IC.sack.replace('aria-hidden="true"','aria-hidden="true" style="width:40px;height:40px;vertical-align:middle"')+' '+T('喷完后施 8-24-24 或 9-24-24','After spraying: 8-24-24 or 9-24-24','Selepas sembur: 8-24-24 atau 9-24-24')+'</h3>'+
+      '<p class="big" style="font-size:1.5rem">'+qfmt(r.fertKg)+' '+T('公斤 / 棵','kg / tree','kg / pokok')+'</p>'+(r.fertTotal?'<p>'+T('共 ','Total ','Jumlah ')+qfmt(r.fertTotal)+T(' 公斤',' kg',' kg')+'</p>':'')+
+      '<p class="small">'+T('泰国做法：每棵公斤数 = 树冠直径（米）的一半。','Thai practice: kg per tree = half the canopy width in metres.','Amalan Thailand: kg sepokok = separuh lebar kanopi dalam meter.')+'</p>'+srcBox([4])+'</div>';
+  }
+  out.innerHTML=s;
+}
+function gaOut(){
+  var out=$('#gaOut'); if(!out) return;
+  if (['pct','ppm','tank'].some(function(k){ return unreadable(G[k]); })){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
+  var r=gaCalc(G);
+  if (!r){ out.innerHTML='<div class="card result empty"><p>'+T('填好 %、浓度和水量就会算出来。','Fill in the %, strength and water, and the amount shows here.','Isi %, kepekatan dan air, dan jumlahnya dipaparkan di sini.')+'</p></div>'; return; }
+  var s='<div class="card result"><p>'+T('每 ','Per ','Bagi ')+qfmt(num(G.tank))+T(' 升水加',' L of water, add',' L air, tambah')+'</p><p class="big">'+qfmt(r.perTank)+' '+T('克','g','g')+'</p>'+
+    line(T('有效成分','Active ingredient','Bahan aktif'),qfmt(r.aiMg)+' '+T('毫克','mg','mg'));
+  if (r.perTank<0.5) s+='<p class="warnline">'+T('分量很小，一般厨房秤称不准。可以配大一点的桶，或用 % 低一点的产品。','That is very little; a normal kitchen scale can’t weigh it accurately. Mix a bigger tank, or use a lower-% product.','Itu sangat sedikit; penimbang dapur biasa tidak dapat menimbang dengan tepat. Campur tangki lebih besar, atau guna produk % lebih rendah.')+'</p>';
+  s+='<p class="small">'+T('产品是片剂的话，照标签上每片几克换算。','If the product comes as tablets, use the grams per tablet on the label.','Jika produk dalam bentuk tablet, guna gram setablet pada label.')+'</p></div>';
+  out.innerHTML=s;
+}
+
+/* ---------- COUNTRIES ---------- */
+function renderCountries(){
+  var s='<h2 style="margin-top:.3rem">'+T('东南亚各国怎么做','How each country does it','Cara setiap negara')+'</h2>';
+  s+='<p>'+T('下面是找得到的公开资料。没有资料的地方就照实说没有。','Below is what the published sources say. Where nothing was published, this says so.','Di bawah ialah apa yang sumber diterbitkan katakan. Jika tiada yang diterbitkan, ia dinyatakan.')+'</p>';
+  COUNTRY.forEach(function(c){
+    var b='<ul class="clean">'; c.rows.forEach(function(r){ b+='<li>'+L(r)+'</li>'; }); b+='</ul>';
+    s+=icard(c.f==='flagMY'?'m-green':'',IC[c.f],L(c.n),b,c.src);
+  });
+  s+='<div class="note"><p><b>'+T('本软件故意不放的做法','Methods this app leaves out on purpose','Kaedah yang sengaja tidak dimasukkan')+'</b></p><ul class="clean">'+
+    '<li>'+T('硫脲（泰国有人用来催芽）：越南已禁用。','Thiourea (used in Thailand to wake buds): banned in Vietnam.','Tiourea (diguna di Thailand untuk mengejutkan kudup): diharamkan di Vietnam.')+'</li>'+
+    '<li>'+T('灌根用 PBZ：残留久、难恢复。','PBZ as a soil drench: it lingers and is hard to recover from.','PBZ sebagai siraman tanah: ia kekal lama dan sukar dipulihkan.')+'</li>'+
+    '<li>'+T('切根、环剥等伤树的做法。','Root cutting, girdling and other methods that wound the tree.','Memotong akar, gelang kulit dan kaedah lain yang mencederakan pokok.')+'</li></ul></div>'+srcBox([7,11,2]);
+  $('#tab-world').innerHTML=s;
+}
+
+/* ---------- RISKS ---------- */
+function renderSafe(){
+  var s='<h2 style="margin-top:.3rem">'+T('用多了会怎样','Signs of too much PBZ','Tanda PBZ berlebihan')+'</h2>';
+  SIGNS.forEach(function(x){ s+=icard('m-red',IC[x.ic],L(x.t),'<p>'+L(x.d)+'</p>',x.src); });
+  s+='<h2>'+T('怎样补救','How to recover','Cara memulihkan')+'</h2>';
+  FIX.forEach(function(x){ s+=icard('m-green',IC[x.ic],L(x.t),'<p>'+L(x.d)+'</p>',x.src); });
+  s+=icard('m-amber',IC.hidden,T('小心“有机”“生物”产品里藏着 PBZ','Watch for PBZ hidden in “organic” or “biological” products','Awas PBZ tersembunyi dalam produk "organik" atau "biologi"'),
+    '<p>'+T('越南多乐省报道：有些标“有机”“生物”的产品没写成分，其实含 Paclo。农友不知道自己用了，再加上正常喷的 PBZ，就过量了。只买标签写清楚成分和含量的产品。','Đắk Lắk (Vietnam) reported products labelled “organic” or “biological” that listed no ingredients but contained Paclo. Farmers used them without knowing, on top of their normal PBZ spray, and overdosed. Buy only products whose label states the ingredients and amounts.','Đắk Lắk (Vietnam) melaporkan produk berlabel "organik" atau "biologi" yang tidak menyenaraikan bahan tetapi mengandungi Paclo. Petani menggunakannya tanpa sedar, di atas semburan PBZ biasa, dan terlebih dos. Beli hanya produk yang labelnya menyatakan bahan dan kandungan.')+'</p>',[12]);
+  s+='<h2>'+T('残留','Residues','Sisa')+'</h2>';
+  s+=icard('',IC.soil,T('土里','In the soil','Dalam tanah'),'<ul class="clean">'+
+    '<li>'+T('越南：灌根的残留超过两年（约 28 个月），叶面喷的不到一年。','Vietnam: soil-applied PBZ lingers over two years (about 28 months), leaf spray under a year.','Vietnam: PBZ dalam tanah kekal lebih dua tahun (kira-kira 28 bulan), semburan daun kurang setahun.')+'</li>'+
+    '<li>'+T('即使只喷叶，药也会滴进土里：树冠边缘 0–20 厘米表土残留最高（每公斤 0.48–1.04 毫克），40–60 厘米深几乎没有。盖塑料布可以接住滴下的药。','Even leaf spray drips into the soil: the top 0–20 cm at the canopy edge held the most (0.48–1.04 mg/kg), with almost none at 40–60 cm deep. Plastic sheeting catches the drip.','Malah semburan daun menitis ke tanah: 0–20 cm atas di tepi kanopi paling banyak (0.48–1.04 mg/kg), hampir tiada pada 40–60 cm dalam. Plastik menadah titisan.')+'</li>'+
+    '<li>'+T('文献综述：长期用的果园，生长受抑制可能持续多年，最多报告到 7 年。','A review: in orchards with long use, stunting may last for years, reported up to 7.','Ulasan: di kebun yang lama menggunakannya, bantutan boleh berlarutan bertahun-tahun, dilaporkan sehingga 7.')+'</li></ul>',[7,9,17]);
+  s+=icard('',IC.basket,T('果实残留限量','Residue limits in fruit','Had sisa dalam buah'),'<ul class="clean">'+
+    '<li>'+T('马来西亚食品法规：没有单独列出的农药，照 Codex；没有 Codex 就是每公斤 0.01 毫克。','Malaysia’s Food Regulations: where a pesticide isn’t listed, the Codex limit applies; without one, 0.01 mg/kg.','Peraturan Makanan Malaysia: jika racun tidak disenaraikan, had Codex terpakai; jika tiada, 0.01 mg/kg.')+'</li>'+
+    '<li>'+T('中国 GB 2763-2019：芒果 0.05 毫克/公斤，没有榴莲的条目。','China GB 2763-2019: mango 0.05 mg/kg; there is no durian entry.','China GB 2763-2019: mangga 0.05 mg/kg; tiada entri untuk durian.')+'</li>'+
+    '<li>'+T('欧盟：默认 0.01 毫克/公斤。','European Union: default 0.01 mg/kg.','Kesatuan Eropah: lalai 0.01 mg/kg.')+'</li>'+
+    '<li>'+T('出口前问清楚买家的要求。','Before exporting, check what the buyer requires.','Sebelum eksport, semak keperluan pembeli.')+'</li></ul>',[21,22,23,14]);
+  s+=icard('m-amber',IC.shield,T('保护自己','Protect yourself','Lindungi diri'),'<p>'+T('照产品标签穿戴手套、口罩、长袖，标签写的安全间隔期和储存方法都要照做。只买标签上有马来西亚农药局注册号、并列出作物的产品。','Wear the gloves, mask and long sleeves the product label asks for, and follow its safety interval and storage instructions. Buy only products with a Malaysian Pesticides Board registration number that list the crop.','Pakai sarung tangan, pelitup dan lengan panjang seperti diminta label produk, dan ikut selang keselamatan serta arahan simpanan. Beli hanya produk dengan nombor pendaftaran Lembaga Racun Makhluk Perosak yang menyenaraikan tanaman.')+'</p>',[]);
+  s+='<details><summary>'+IC.book+'<span>'+T('全部参考资料','All references','Semua rujukan')+'</span></summary><div class="in"><ol class="refs rl">';
+  for (var i=1;i<REFS.length;i++) s+=refLi(i);
+  s+='</ol></div></details>';
+  s+='<h2>'+T('分享给农友','Share with other farmers','Kongsi dengan petani lain')+'</h2><div class="qr">'+$('#qrsvg').innerHTML+'<div><p>'+T('扫码打开，或用 WhatsApp 分享。可以先改下面的文字。','Scan to open, or share on WhatsApp. You can edit the text below first.','Imbas untuk buka, atau kongsi di WhatsApp. Anda boleh ubah teks di bawah dahulu.')+'</p></div></div>'+
+    '<div id="wbslot"></div>'+
+    '<label class="lbl" for="shareTxt">'+T('要发的文字','Message to send','Mesej untuk dihantar')+'</label><textarea id="shareTxt" name="shareTxt" autocomplete="off">'+esc(shareDefault())+'</textarea>'+
+    '<div class="shbtns"><a class="btn wa" id="shareWa" href="https://wa.me/?text='+encodeURIComponent(shareDefault())+'" target="_blank" rel="noopener">'+T('分享到 WhatsApp','Share on WhatsApp','Kongsi di WhatsApp')+'</a>'+
+    '<button type="button" class="btn ghost" id="shareCopy">'+T('复制链接','Copy link','Salin pautan')+'</button></div>'+
+    '<p id="shareStatus" class="small shst" role="status" aria-live="polite"></p>';
+  var d=new Date(document.lastModified), pad=function(n){return (n<10?'0':'')+n;};
+  var ds=isNaN(d)?'':d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+  s+='<p class="foot">'+L(U.updated)+colon()+ds+'</p>';
+  parkWb();
+  $('#tab-safe').innerHTML=s;
+  placeWb();
+  $('#shareTxt').addEventListener('input', function(){ $('#shareWa').href='https://wa.me/?text='+encodeURIComponent(this.value); fitShare(); });
+  $('#shareCopy').onclick=function(){
+    var ok=T('链接已复制','Link copied','Pautan disalin'), no=T('无法自动复制。请长按上面框里的链接手动复制。','Couldn’t copy automatically. Press and hold the link in the box above to copy it.','Tidak dapat menyalin secara automatik. Tekan lama pautan dalam kotak di atas untuk menyalinnya.');
+    var fb=function(){ var t=$('#shareTxt'), v=t.value, k=v.indexOf(APPURL); t.focus(); if(k>=0) t.setSelectionRange(k,k+APPURL.length); else t.select(); var done=false; try{ done=document.execCommand('copy'); }catch(e){} sayShare(done?ok:no,!done); };
+    try { navigator.clipboard.writeText(APPURL).then(function(){ sayShare(ok); }, fb); } catch(e){ fb(); }
+  };
+  fitShare();
+}
+function shareDefault(){ return T('榴莲PBZ催花：泰国、越南、柬埔寨、老挝的做法，浓度计算、排日期、用多了怎么办。离线也能用。','PBZ Durian Flowering: how Thailand, Vietnam, Cambodia and Laos do it, with a mixing calculator, season planner and what to do about overuse. Works offline.','Pembungaan Durian PBZ: cara Thailand, Vietnam, Kemboja dan Laos, dengan kalkulator campuran, perancang musim dan apa perlu dibuat jika berlebihan. Boleh guna luar talian.')+'\n'+APPURL; }
+function placeWb(){ var w=document.getElementById('wbrow'), slot=document.getElementById('wbslot'); if(!w) return; var m=w.querySelector('.wb-more'); if(m){ m.textContent=T('更多软件：','More apps:','Lagi aplikasi:'); var sp=m.nextSibling; if(sp&&sp.nodeType===3) sp.nodeValue=T('',' ',' '); } if(slot) slot.appendChild(w); }
+function parkWb(){ var w=document.getElementById('wbrow'); if(w && w.parentNode && w.parentNode.id==='wbslot') document.querySelector('main').appendChild(w); }
+function sayShare(m, err){ var p=document.getElementById('shareStatus'); if(!p) return; p.className='small shst'+(err?' err':''); p.textContent=m; }
+function fitShare(){ var t=document.getElementById('shareTxt'); if(!t||!t.offsetParent) return; t.style.height='auto'; t.style.height=(t.scrollHeight+4)+'px'; }
+
+/* ---------- shell ---------- */
+var TABS=['home','steps','calc','world','safe'], NAVIC=['navHome','navSteps','navCalc','navWorld','navSafe'];
+function renderNav(){
+  var s=''; for (var i=0;i<TABS.length;i++) s+='<button type="button" data-tab="'+TABS[i]+'"'+(S.tab===TABS[i]?' aria-current="page"':'')+'>'+IC[NAVIC[i]]+'<span>'+L(U.nav[i])+'</span></button>';
+  $('#nav').innerHTML=s;
+}
+function showTab(t){
+  if (TABS.indexOf(t)<0) t='home';
+  S.tab=t; store.set('tab',t);
+  for (var i=0;i<TABS.length;i++) document.getElementById('tab-'+TABS[i]).hidden = (TABS[i]!==t);
+  renderNav();
+  if (t==='safe') fitShare();
+}
+function applyLang(){
+  document.documentElement.lang=LANGS[LANG];
+  document.title=L(U.title);
+  $('#apptitle').textContent=L(U.title);
+  $('#langbtn').textContent=LSHORT[LANG];
+  $('#toastmsg').textContent=L(U.toast);
+  $('#toastgo').textContent=L(U.refresh);
+  renderHome(); renderSteps(); renderCalc(); renderCountries(); renderSafe();
+  showTab(S.tab);
+}
+function setLang(l){
+  if (!LANGS[l]) return false;
+  var changed=(l!==LANG); LANG=l; store.set('lang',LANG);
+  if (changed) applyLang();
+  return true;
+}
+function showLangPick(on){
+  $('#langpick').hidden=!on;
+  document.body.classList.toggle('picking',on);
+  [document.querySelector('header'),document.querySelector('main'),$('#nav')].forEach(function(n){ n.inert=on; });
+}
+var FS=['','fs1','fs2'];
+function applyFs(){ var f=num(store.get('fs')); if(!(f%1===0&&f>=0&&f<=2)) f=0; document.documentElement.classList.remove('fs1','fs2'); if (FS[f]) document.documentElement.classList.add(FS[f]); }
+function keepScroll(fn){ var y=window.scrollY; fn(); window.scrollTo(0,y); }
+function onChip(e){
+  var rd=e.target.closest ? e.target.closest('.chk[data-rd]') : null;
+  if (rd){ var k=rd.getAttribute('data-rd'), on=RD[k]!==1; RD[k]=on?1:0; save(); rd.setAttribute('aria-pressed',on?'true':'false'); rd.querySelector('.box').textContent=on?'✓':''; readyOut(); return; }
+  var b=e.target.closest ? e.target.closest('.chip[data-g]') : null; if(!b) return;
+  var g=b.getAttribute('data-g'), v=b.getAttribute('data-v');
+  if (g==='prod'){ if (C.prod===v) return; C.prod=v; save(); keepScroll(renderCalc); return; }
+  if (g==='form'){ if (C.form===v) return; C.form=v; save(); keepScroll(renderCalc); return; }
+  if (g==='sprayer'){ if (C.sprayer===v) return; C.sprayer=v; C.tank=''; save(); keepScroll(renderCalc); return; }
+  if (g==='pmode'){ P.mode=v; save(); keepScroll(renderSteps); return; }
+  if (g==='pvar'){ P.v=v; save(); var els=document.querySelectorAll('.chip[data-g="pvar"]'); for (var i=0;i<els.length;i++) els[i].setAttribute('aria-pressed',els[i].getAttribute('data-v')===v?'true':'false'); planOut(); return; }
+  if (CHIPKEY[g]){ CHIPKEY[g][0][CHIPKEY[g][1]]=v; save(); var inp=document.getElementById(INOF[g]); if (inp) inp.value=v; syncAll(); calcOut(); gaOut(); }
+}
+
+function init(){
+  applyFs();
+  document.addEventListener('click', onChip);
+  $('#nav').onclick=function(e){ var b=e.target.closest('button[data-tab]'); if(b){ showTab(b.getAttribute('data-tab')); window.scrollTo(0,0); } };
+  $('#langbtn').onclick=function(){ var order=['zh','en','ms']; setLang(order[(order.indexOf(LANG)+1)%3]); };
+  $('#fsbtn').onclick=function(){ var f=num(store.get('fs')); if(!(f%1===0&&f>=0&&f<=2)) f=0; store.set('fs',String((f+1)%3)); applyFs(); fitShare(); };
+  $('#langpick').onclick=function(e){ if (setLang(e.target.getAttribute('data-lang'))){ showLangPick(false); window.scrollTo(0,0); } };
+  $('#toastgo').onclick=function(){ location.reload(); };
+  window.addEventListener('resize', fitShare);
+  $('#toastx').onclick=function(){ $('#toast').hidden=true; };
+  applyLang();
+  if (FIRST_LAUNCH){ showLangPick(true); $('#langpick').focus(); }
+  if ('serviceWorker' in navigator && location.protocol!=='file:'){
+    var lastAsk=0;
+    var askForUpdate=function(force){
+      if (navigator.onLine===false) return;
+      var now=Date.now(); if (force!==true && now-lastAsk<600000) return; lastAsk=now;
+      navigator.serviceWorker.ready.then(function(reg){ if (reg.active) reg.active.postMessage('check'); }).catch(function(){});
+    };
+    navigator.serviceWorker.addEventListener('message', function(e){ if (e.data==='updated') $('#toast').hidden=false; });
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').then(function(){ askForUpdate(true); }).catch(function(){}); });
+    document.addEventListener('visibilitychange', function(){ if (document.visibilityState==='visible') askForUpdate(); });
+    window.addEventListener('online', function(){ askForUpdate(true); });
+  }
+}
+init();
+
+</script>
+</body>
+</html>
