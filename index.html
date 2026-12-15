@@ -175,6 +175,7 @@ ol.rl .rn{text-align:right;font-variant-numeric:tabular-nums}
 .outgrid{display:grid;gap:.15rem;margin:.3rem 0}
 .outgrid p{margin:.15rem 0}
 .warnline{font-weight:700;color:var(--stop)}
+.labelcheck{margin:1rem 0 .5rem;padding:.6rem .8rem;border-left:5px solid var(--stop);background:#fff}
 input[type=date]{font-family:inherit;font-weight:600;font-size:1.1rem;color:var(--ink);background:#fff;border:2px solid #8C8472;border-radius:6px;padding:.5rem .6rem;min-height:48px;max-width:100%}
 .stepcard .ich .sn{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:1.1rem}
 .nosrc{color:var(--ink2);font-style:italic}
@@ -443,7 +444,7 @@ var COUNTRY = [
   { f:'flagTH', n:X('泰国','Thailand','Thailand'),
     rows:[
       X('<b>主要方法：叶面喷。</b>泰国榴莲几乎都是叶面喷；研究者说灌根少用，因为树会衰弱、恢复慢。','<b>Main method: leaf spray.</b> Thai durian is almost always sprayed; researchers say soil drenching is seldom used because trees decline or recover slowly.','<b>Kaedah utama: semburan daun.</b> Durian Thailand hampir selalu disembur; penyelidik berkata siraman tanah jarang diguna kerana pokok merosot atau lambat pulih.'),
-      X('<b>浓度：</b>1,000–1,500 ppm 有效成分。每 20 升水：10% 产品 200–300 克，15% 产品 130–200 克，25% 产品 80–120 毫升。补喷 500–700 ppm。','<b>Strength:</b> 1,000–1,500 ppm active ingredient. Per 20 L of water: 10% product 200–300 g, 15% product 130–200 g, 25% product 80–120 mL. Follow-up spray 500–700 ppm.','<b>Kepekatan:</b> 1,000–1,500 ppm bahan aktif. Bagi 20 L air: produk 10% 200–300 g, produk 15% 130–200 g, produk 25% 80–120 mL. Semburan susulan 500–700 ppm.'),
+      X('<b>浓度：</b>1,000–1,500 ppm 有效成分。每 20 升水：10% 产品 200–300 克，15% 产品 130–200 克，25% 液剂（每升 250 克）80–120 毫升。补喷 500–700 ppm。','<b>Strength:</b> 1,000–1,500 ppm active ingredient. Per 20 L of water: 10% product 200–300 g, 15% product 130–200 g, 25% liquid (250 g/L) 80–120 mL. Follow-up spray 500–700 ppm.','<b>Kepekatan:</b> 1,000–1,500 ppm bahan aktif. Bagi 20 L air: produk 10% 200–300 g, produk 15% 130–200 g, cecair 25% (250 g/L) 80–120 mL. Semburan susulan 500–700 ppm.'),
       X('<b>时机：</b>收果后第二批梢半老时；泰国做法用于 8–15 年的树。','<b>Timing:</b> when the 2nd flush after harvest is half-mature; the Thai protocol is for 8–15-year-old trees.','<b>Masa:</b> bila pucuk ke-2 selepas tuai separuh matang; protokol Thailand untuk pokok 8–15 tahun.'),
       X('<b>试验结果：</b>尖竹汶研究中心（Chanee 品种）750–1,500 ppm：提早 14–45 天开花，花多 29–64%。另一试验（Chanee）500–1,000 ppm：没有提早，果梗变短、果挤、畸形、果皮有疤。尖竹汶近年一个试验：喷后一周下了约 50 毫米雨，PBZ 没有催出花。','<b>Trial results:</b> Chanthaburi research centre (Chanee) at 750–1,500 ppm: flowering 14–45 days earlier with 29–64% more flowers. Another trial (Chanee) at 500–1,000 ppm: no earlier flowering, but shorter fruit stalks, crowded and misshapen fruit and scarred skin. A later Chanthaburi trial: about 50 mm of rain fell in the week after spraying and PBZ brought no flowers.','<b>Keputusan ujian:</b> pusat penyelidikan Chanthaburi (Chanee) pada 750–1,500 ppm: berbunga 14–45 hari lebih awal dengan 29–64% lebih banyak bunga. Ujian lain (Chanee) pada 500–1,000 ppm: tidak lebih awal, tetapi tangkai buah lebih pendek, buah bersesak, cacat dan kulit berparut. Ujian Chanthaburi kemudian: kira-kira 50 mm hujan turun seminggu selepas sembur dan PBZ tidak mengeluarkan bunga.'),
       X('<b>塑料布：</b>尖竹汶农户做法不盖，只把树下枯叶枯枝清干净、停水。日泰合作试验在 8–9 月盖透气塑料布，盖了的树花反而少很多（每米枝条 0.3–0.6 个花序，不盖的 8.4–9.8 个）。','<b>Plastic sheeting:</b> the Chanthaburi growers’ practice doesn’t use it; they rake dry leaves and twigs from under the tree and stop watering. A Japanese–Thai trial laid breathable plastic in August–September, and the covered trees flowered far less (0.3–0.6 flower clusters per metre of branch, against 8.4–9.8 uncovered).','<b>Plastik:</b> amalan petani Chanthaburi tidak menggunakannya; mereka menyapu daun dan ranting kering dari bawah pokok dan henti siram. Ujian Jepun–Thailand memasang plastik telap udara pada Ogos–September, dan pokok bertutup berbunga jauh kurang (0.3–0.6 jambak bunga semeter dahan, berbanding 8.4–9.8 tanpa tutup).')
@@ -513,24 +514,46 @@ function num(v){
 }
 /* amounts: 4 significant figures, commas from 1,000 up, '<0.001' below 0.001, '–' if not a number */
 function qfmt(n){ if(!isFinite(n)) return '–'; if (n===0) return '0'; if (Math.abs(n)<0.001) return '<0.001'; var v=Number(n.toPrecision(4)); if (Math.abs(v)>=1000) return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return String(v); }
-/* PBZ products: % active ingredient and whether it is weighed (powder, g) or measured (liquid, mL).
+/* PBZ products: % active ingredient and whether it is weighed (powder or liqw, g) or measured (liquid, mL; only for a label in g/L or % w/v).
    25% SC holds 250 g of PBZ per litre, so 1 mL carries 0.25 g. */
 var PRODS = { p10:[10,'powder'], p15:[15,'powder'], sc25:[25,'liquid'] };
+/* how strong a product is, from its label.
+   Returns pct = grams of active ingredient per 100 mL (a liquid measured in mL) or per 100 g (weighed), and form:
+   'powder' and 'liqw' are weighed in grams, 'liquid' is measured in mL.
+   A liquid can be measured in mL when the label gives g/L or % w/v, or gives % w/w together with its density (g/mL):
+   then g per 100 mL = % w/w x density. % w/w (or a plain %) with no density is weighed. */
+function strength(f, lu, p, d){
+  p=num(p);
+  if (!(p>0)) return null;
+  if (f==='powder') return p<=100 ? {pct:p, form:'powder'} : null;
+  if (f!=='liquid') return null;
+  if (lu==='gl') return p<=1000 ? {pct:p/10, form:'liquid'} : null;
+  if (lu==='wv') return p<=100 ? {pct:p, form:'liquid'} : null;
+  if (lu==='ww'){
+    if (!(p<=100)) return null;
+    if (d===undefined || d===null || String(d).trim()==='') return {pct:p, form:'liqw'};
+    d=num(d); if (!(d>=0.5 && d<=2)) return null;
+    return {pct:p*d, form:'liquid', dens:d};
+  }
+  return null;
+}
+/* strength in ppm from "so much product in so much water": amount in mL (liquid) or g (weighed), water in litres */
+function ppmOf(amt, wat, pct){ amt=num(amt); wat=num(wat); if (!(amt>0 && wat>0 && pct>0)) return NaN; return amt*pct*10/wat; }
 function pbzCalc(c){
   if (!c) return null;
-  var pct, form;
+  var pct, form, st=null;
   if (PRODS[c.prod]){ pct=PRODS[c.prod][0]; form=PRODS[c.prod][1]; }
-  else if (c.prod==='other'){ pct=num(c.pct); form=(c.form==='liquid')?'liquid':(c.form==='powder'?'powder':''); }
+  else if (c.prod==='other'){ st=strength(c.form, c.lu, c.pct, c.dens); if (!st) return null; pct=st.pct; form=st.form; }
   else return null;
-  var ppm=num(c.ppm), tank=num(c.tank);
-  if (!(pct>0 && pct<=100 && form && ppm>0 && tank>0)) return null;
-  var r={ pct:pct, form:form, ppm:ppm, tank:tank };
+  var ppm = c.mode==='ml' ? ppmOf(c.amt, c.wat, pct) : num(c.ppm), tank=num(c.tank);
+  if (!(pct>0 && form && ppm>0 && tank>0)) return null;
+  var r={ pct:pct, form:form, ppm:ppm, tank:tank, mode:(c.mode==='ml'?'ml':'ppm'), dens:(st&&st.dens)||0 };
   r.perL = ppm/(pct*10);            /* g or mL of product per litre of water */
   r.perTank = r.perL*tank;
   r.aiPerL = ppm/1000;              /* g of PBZ per litre */
   r.aiPerTank = r.aiPerL*tank;
-  r.impossible = (form==='liquid') && (r.perTank >= tank*1000);
-  r.high = ppm>1500; r.veryHigh = ppm>2000;
+  r.impossible = (form!=='powder') && (r.perTank >= tank*1000);
+  r.high = ppm>1500; r.veryHigh = ppm>2000; r.low = ppm<500;
   var lpt=num(c.lpt), trees=num(c.trees), can=num(c.canopy);
   if (lpt>0){
     r.lpt=lpt; r.prodPerTree=r.perL*lpt; r.aiPerTree=r.aiPerL*lpt; r.treesPerTank=tank/lpt;
@@ -540,12 +563,13 @@ function pbzCalc(c){
   if (can>0){ r.canopy=can; r.fertKg = can/2; if (trees>0) r.fertTotal = r.fertKg*trees; }
   return r;
 }
-/* GA3: grams of product for a tank at a given strength */
+/* GA3: product for a tank at a given strength. form defaults to powder (weighed), as before liquids were offered */
 function gaCalc(c){
   if (!c) return null;
-  var pct=num(c.pct), ppm=num(c.ppm), tank=num(c.tank);
-  if (!(pct>0 && pct<=100 && ppm>0 && tank>0)) return null;
-  return { perTank: ppm*tank/(pct*10), aiMg: ppm*tank, perL: ppm/(pct*10) };
+  var st=strength(c.form||'powder', c.lu, c.pct, c.dens); if (!st) return null;
+  var ppm = c.mode==='ml' ? ppmOf(c.amt, c.wat, st.pct) : num(c.ppm), tank=num(c.tank);
+  if (!(ppm>0 && tank>0)) return null;
+  return { perTank: ppm*tank/(st.pct*10), aiMg: ppm*tank, perL: ppm/(st.pct*10), ppm:ppm, form:st.form, dens:st.dens||0, mode:(c.mode==='ml'?'ml':'ppm') };
 }
 /* season planner, in whole days. Variety: [bud-to-bloom min,max], [bloom-to-harvest min,max].
    Buds: 20–40 days after the dry spell starts (Vietnam handbook); the dry spell is taken to start 7 days before spraying (stop watering 7–10 days before). */
@@ -615,6 +639,9 @@ function numIn(id, val, unit){ return '<div class="row"><input type="text" input
 function loadObj(k){ var o={}; try{ o=JSON.parse(store.get(k)||'{}')||{}; }catch(e){ o={}; } return (typeof o==='object'&&!Array.isArray(o))?o:{}; }
 var S = { tab: store.get('tab') || 'home' };
 var C = loadObj('calc'), G = loadObj('ga'), P = loadObj('plan'), RD = loadObj('ready');
+/* first time: start with mL and litres (the usual way in Malaysia); anyone who already used ppm stays on ppm */
+if (C.mode!=='ml' && C.mode!=='ppm') C.mode = C.ppm ? 'ppm' : 'ml';
+if (G.mode!=='ml' && G.mode!=='ppm') G.mode = G.ppm ? 'ppm' : 'ml';
 function save(){ store.set('calc',JSON.stringify(C)); store.set('ga',JSON.stringify(G)); store.set('plan',JSON.stringify(P)); store.set('ready',JSON.stringify(RD)); }
 
 /* dates shown in the reader's language */
@@ -730,21 +757,70 @@ var SPRAYERS = { pump:[100,200,500], knap:[16,20] };
 var PPMS = [[1000,''],[1200,''],[1500,''],[500,'re'],[700,'re']];
 var LPTS = [7,10,18,20];
 function unitP(form){ return form==='liquid' ? T('毫升','mL','mL') : T('克','g','g'); }
+/* the line that tells the farmer what the bottle or packet must say for this result to be right */
+function labelCheck(r){
+  if (C.prod==='sc25') return T('核对标签：瓶上要写“250 克/升”（或 250 g/L、25% w/v）。如果只写 25% 或 25% w/w，请改选“其他”。','Label check: the bottle must say “250 g/L” (or 25% w/v). If it says only 25%, or 25% w/w, choose “Other” instead.','Semak label: botol mesti tulis “250 g/L” (atau 25% w/v). Jika hanya tulis 25%, atau 25% w/w, pilih “Lain-lain”.');
+  return labelLine(r.form, r.dens, T('包装上的 % 要和你选的一样。选 10% 而包装写 25%，桶里的 PBZ 就多了 2.5 倍。','The % on the packet must match your choice. Choosing 10% when the packet says 25% puts 2.5 times too much PBZ in the tank.','% pada paket mesti sama dengan pilihan anda. Memilih 10% bila paket tulis 25% meletakkan 2.5 kali terlalu banyak PBZ dalam tangki.'));
+}
+function labelLine(form, dens, powderTxt){
+  var h=T('核对标签：','Label check: ','Semak label: ');
+  if (form==='liqw') return h+T('标签只写 % 或写 % w/w，是按重量算的，又没有填密度，所以换不成毫升，只能用秤称克数。标签上如果写了密度（g/mL），填进去就能用毫升量。','the label gives only %, or % w/w, which is by weight, and no density is filled in, so it can’t be turned into mL; weigh it in grams. If the label gives the density (g/mL), fill it in and you can measure in mL.','label hanya tulis %, atau % w/w, iaitu ikut berat, dan tiada ketumpatan diisi, jadi ia tidak boleh ditukar ke mL; timbang dalam gram. Jika label tulis ketumpatan (g/mL), isikan dan anda boleh sukat dalam mL.');
+  if (form==='liquid' && dens) return h+T('瓶上要写你填的 % w/w 和密度。','the bottle must give the % w/w and the density you filled in.','botol mesti tulis % w/w dan ketumpatan yang anda isi.');
+  if (form==='liquid') return h+T('瓶上要写你选的“克/升”或“% w/v”。如果只写 % 或写 % w/w，请改选“% w/w，或只写 %”。','the bottle must say the g/L or % w/v you chose. If it says only %, or % w/w, choose “% w/w, or just %” instead.','botol mesti tulis g/L atau % w/v yang anda pilih. Jika hanya tulis %, atau % w/w, pilih “% w/w, atau hanya %”.');
+  return h+powderTxt;
+}
+/* liquid label unit chips + strength input + density, shared by PBZ "Other" and GA3 */
+function labelInputs(pre, o, pctChips){
+  var s='';
+  if (o.form==='liquid'){
+    s+='<span class="lbl">'+T('标签怎么写浓度？','How does the label give the strength?','Bagaimana label menulis kepekatan?')+'</span><div class="chips">'+
+      chip(pre+'lu','gl',T('克/升（g/L）','g/L','g/L'),o.lu==='gl')+
+      chip(pre+'lu','wv',T('% w/v','% w/v','% w/v'),o.lu==='wv')+
+      chip(pre+'lu','ww',T('% w/w，或只写 %','% w/w, or just %','% w/w, atau hanya %'),o.lu==='ww')+'</div>';
+  }
+  var gl=(o.form==='liquid'&&o.lu==='gl');
+  s+='<label class="lbl" for="'+pre+'pctIn">'+(gl?T('标签上的克/升','The g/L on the label','g/L pada label'):T('标签上的有效成分 %','Active ingredient % on the label','% bahan aktif pada label'))+'</label>';
+  if (pctChips && o.form!=='liquid'){ s+='<div class="chips">'; pctChips.forEach(function(v){ s+=chip(pre+'pct',v,v+'%',num(o.pct)===v,' small'); }); s+='</div>'; }
+  s+=numIn(pre+'pctIn',o.pct,gl?'g/L':'%');
+  if (o.form==='liquid' && o.lu==='ww'){
+    s+='<label class="lbl" for="'+pre+'densIn">'+T('标签上的密度（没写就留空）','Density on the label (leave blank if not given)','Ketumpatan pada label (biarkan kosong jika tiada)')+'</label>'+numIn(pre+'densIn',o.dens,'g/mL')+
+      '<p class="small">'+T('% w/w 是按重量算的。有密度才能换成毫升：每 100 毫升里的有效成分克数 = % w/w × 密度。没有密度就只能称克。','% w/w is by weight. Only the density turns it into mL: grams of active ingredient per 100 mL = % w/w × density. Without it, weigh in grams.','% w/w ialah ikut berat. Hanya ketumpatan boleh menukarnya ke mL: gram bahan aktif setiap 100 mL = % w/w × ketumpatan. Tanpanya, timbang dalam gram.')+'</p>';
+  }
+  return s;
+}
+/* "so much product in so much water" (the usual way in Malaysia) or ppm */
+function modeChips(pre, o){
+  return '<span class="lbl">'+T('你想怎么算？','How do you want to work it out?','Bagaimana anda mahu kira?')+'</span><div class="chips">'+
+    chip(pre+'mode','ml',T('按毫升（或克）和升','By mL (or g) and litres','Ikut mL (atau g) dan liter'),o.mode==='ml')+
+    chip(pre+'mode','ppm',T('按 ppm','By ppm','Ikut ppm'),o.mode==='ppm')+'</div>';
+}
+function amtInputs(pre, o, u, hint){
+  var s='<label class="lbl" for="'+pre+'amtIn">'+T('产品加多少','How much product','Berapa banyak produk')+'</label>'+numIn(pre+'amtIn',o.amt,u);
+  s+='<label class="lbl" for="'+pre+'watIn">'+T('加进多少升水','Into how many litres of water','Ke dalam berapa liter air')+'</label><div class="chips">';
+  [1,10,20].forEach(function(v){ s+=chip(pre+'wat',v,v+' L',num(o.wat)===v,' small'); });
+  s+='</div>'+numIn(pre+'watIn',o.wat,T('升','L','L'))+'<p class="small">'+hint+'</p>';
+  return s;
+}
+function mlUnit(st){ return st ? unitP(st.form) : T('毫升或克','mL or g','mL atau g'); }
 function renderCalc(){
   var s='<div class="card settings"><h2 style="margin-top:.1rem">'+T('PBZ 怎么配','Mixing PBZ','Campuran PBZ')+'</h2>';
   s+='<span class="lbl">'+T('你的 PBZ 产品','Your PBZ product','Produk PBZ anda')+'</span><div class="chips">'+
     chip('prod','p10',T('10% 粉剂','10% powder','Serbuk 10%'),C.prod==='p10')+
     chip('prod','p15',T('15% 粉剂','15% powder','Serbuk 15%'),C.prod==='p15')+
-    chip('prod','sc25',T('25% 液剂（每升 250 克）','25% liquid (250 g per L)','Cecair 25% (250 g seliter)'),C.prod==='sc25')+
+    chip('prod','sc25',T('液剂：标签写 250 克/升','Liquid labelled 250 g/L','Cecair berlabel 250 g/L'),C.prod==='sc25')+
     chip('prod','other',T('其他','Other','Lain-lain'),C.prod==='other')+'</div>';
   if (C.prod==='other'){
-    s+='<label class="lbl" for="pctIn">'+T('标签上的有效成分 %','Active ingredient % on the label','% bahan aktif pada label')+'</label>'+numIn('pctIn',C.pct,'%');
-    s+='<div class="chips">'+chip('form','powder',T('粉剂（称克）','Powder (weigh in g)','Serbuk (timbang g)'),C.form==='powder')+chip('form','liquid',T('液剂（量毫升）','Liquid (measure mL)','Cecair (sukat mL)'),C.form==='liquid')+'</div>';
-    if (C.form==='liquid') s+='<p class="small">'+T('液剂的 % 是每 100 毫升里有几克。标签写“克/升”的话，除以 10 就是 %，例如 250 克/升 = 25%。','For a liquid, % means grams per 100 mL. If the label gives g/L, divide by 10 to get %, so 250 g/L = 25%.','Bagi cecair, % bermaksud gram bagi 100 mL. Jika label beri g/L, bahagi 10 untuk dapat %, jadi 250 g/L = 25%.')+'</p>';
+    s+='<span class="lbl">'+T('产品是','The product is','Produk ini')+'</span><div class="chips">'+chip('form','powder',T('粉剂','Powder','Serbuk'),C.form==='powder')+chip('form','liquid',T('液剂','Liquid','Cecair'),C.form==='liquid')+'</div>';
+    s+=labelInputs('',C,null);
   }
+  var pst = PRODS[C.prod] ? {pct:PRODS[C.prod][0], form:PRODS[C.prod][1]} : (C.prod==='other' ? strength(C.form,C.lu,C.pct,C.dens) : null);
+  s+=modeChips('',C);
+  if (C.mode==='ml') s+=amtInputs('',C,mlUnit(pst),T('照标签上的配法，或你平时的配法填，例如 40 毫升加 10 升水。下面会换算到你的药桶，并算出是多少 ppm，方便和泰国、越南的 1,000–1,500 ppm 比较。','Fill in the label’s mix, or the mix you usually use, for example 40 mL in 10 L of water. Below, it is scaled to your tank and turned into ppm, so you can compare it with the 1,000–1,500 ppm used in Thailand and Vietnam.','Isi campuran pada label, atau campuran biasa anda, contohnya 40 mL dalam 10 L air. Di bawah, ia dikira untuk tangki anda dan ditukar ke ppm, supaya anda boleh banding dengan 1,000–1,500 ppm yang diguna di Thailand dan Vietnam.'))+srcBox([4,7,10]);
+  else {
   s+='<label class="lbl" for="ppmIn">'+T('浓度（ppm 有效成分）','Strength (ppm active ingredient)','Kepekatan (ppm bahan aktif)')+'</label><div class="chips">';
   PPMS.forEach(function(p){ s+=chip('ppm',p[0],(p[1]?T('补喷 ','Follow-up ','Susulan '):'')+qfmt(p[0]),num(C.ppm)===p[0],' small'); });
   s+='</div>'+numIn('ppmIn',C.ppm,'ppm')+'<p class="small">'+T('泰国和越南：1,000–1,500 ppm；越南官方：金枕、Ri6 用 1,200。补喷（喷后 1–2 周还抽梢）：500–700。','Thailand and Vietnam: 1,000–1,500 ppm; Vietnam’s official figure for Monthong and Ri6 is 1,200. Follow-up (still flushing 1–2 weeks later): 500–700.','Thailand dan Vietnam: 1,000–1,500 ppm; angka rasmi Vietnam untuk Monthong dan Ri6 ialah 1,200. Susulan (masih keluar pucuk 1–2 minggu kemudian): 500–700.')+'</p>'+srcBox([4,7,10]);
+  }
   s+='<span class="lbl">'+T('喷雾器','Sprayer','Penyembur')+'</span><div class="chips">'+
     chip('sprayer','pump',IC.pump+T('过山泵','Power pump (过山泵)','Pam enjin'),C.sprayer==='pump')+
     chip('sprayer','knap',IC.knap+T('背负式喷雾器','Knapsack','Penyembur galas'),C.sprayer==='knap')+'</div>';
@@ -762,14 +838,19 @@ function renderCalc(){
   /* GA3 */
   s+='<div class="card settings" style="margin-top:1rem"><h2 style="margin-top:.1rem">'+IC.ga.replace('aria-hidden="true"','aria-hidden="true" style="width:40px;height:40px;vertical-align:middle"')+' '+T('赤霉素 GA3 怎么配','Mixing GA3 (gibberellin)','Campuran GA3 (giberelin)')+'</h2>';
   s+='<p class="small">'+T('什么时候喷：','When to spray: ','Bila sembur: ')+'</p><ul class="small"><li>'+T('花芽一冒出来：10–15 ppm，推一批新叶（越南）','As soon as flower buds appear: 10–15 ppm to push one set of new leaves (Vietnam)','Sebaik kudup bunga keluar: 10–15 ppm untuk keluarkan satu set daun baharu (Vietnam)')+'</li><li>'+T('“鱼卵”期或花梗伸长期，花梗太短时：5 ppm，一周两次（泰国）','At the “fish-egg” stage or while stalks stretch, if stalks are too short: 5 ppm, twice in one week (Thailand)','Pada peringkat "telur ikan" atau semasa tangkai memanjang, jika tangkai terlalu pendek: 5 ppm, dua kali seminggu (Thailand)')+'</li><li>'+T('坐果后 2–4 周掉果多：5–10 ppm 加 NPK 1:2:1 0.5%，10–15 天后再喷（越南）','2–4 weeks after fruit set, if many fruit drop: 5–10 ppm plus NPK 1:2:1 at 0.5%, again 10–15 days later (Vietnam)','2–4 minggu selepas buah jadi, jika banyak buah gugur: 5–10 ppm bersama NPK 1:2:1 0.5%, sekali lagi 10–15 hari kemudian (Vietnam)')+'</li><li>'+T('采收后：5–10 ppm 加 20-20-20 叶面肥，为下季推梢（越南）','After harvest: 5–10 ppm with a 20-20-20 foliar feed to push shoots for next season (Vietnam)','Selepas tuai: 5–10 ppm bersama baja daun 20-20-20 untuk keluarkan pucuk bagi musim seterusnya (Vietnam)')+'</li></ul>'+srcBox([8,4,7]);
-  s+='<label class="lbl" for="gpctIn">'+T('产品的有效成分 %','Active ingredient % of the product','% bahan aktif produk')+'</label><div class="chips">';
-  [10,20,40,90].forEach(function(v){ s+=chip('gpct',v,v+'%',num(G.pct)===v,' small'); });
-  s+='</div>'+numIn('gpctIn',G.pct,'%');
+  var gf=G.form||'powder';
+  s+='<span class="lbl">'+T('产品是','The product is','Produk ini')+'</span><div class="chips">'+chip('gform','powder',T('粉剂或片剂','Powder or tablets','Serbuk atau tablet'),gf==='powder')+chip('gform','liquid',T('液剂','Liquid','Cecair'),gf==='liquid')+'</div>';
+  s+=labelInputs('g',{form:gf,lu:G.lu,pct:G.pct,dens:G.dens},[10,20,40,90]);
+  var gst=strength(gf,G.lu,G.pct,G.dens);
+  s+=modeChips('g',G);
+  if (G.mode==='ml') s+=amtInputs('g',G,mlUnit(gst),T('照标签上的配法，或你平时的配法填。下面会换算到你的水量，并算出是多少 ppm，方便和上面的 5–15 ppm 比较。','Fill in the label’s mix, or the mix you usually use. Below, it is scaled to your water and turned into ppm, so you can compare it with the 5–15 ppm above.','Isi campuran pada label, atau campuran biasa anda. Di bawah, ia dikira untuk air anda dan ditukar ke ppm, supaya anda boleh banding dengan 5–15 ppm di atas.'));
+  else {
   s+='<label class="lbl" for="gppmIn">'+T('浓度','Strength','Kepekatan')+'</label><div class="chips">'+
     chip('gppm',5,T('5 ppm 花梗','5 ppm stalks','5 ppm tangkai'),num(G.ppm)===5,' small')+
     chip('gppm',10,T('10 ppm 推梢','10 ppm flush','10 ppm pucuk'),num(G.ppm)===10,' small')+
     chip('gppm',15,T('15 ppm 推梢','15 ppm flush','15 ppm pucuk'),num(G.ppm)===15,' small')+'</div>'+numIn('gppmIn',G.ppm,'ppm');
-  s+='<label class="lbl" for="gtankIn">'+T('水量','Water','Air')+'</label><div class="chips">';
+  }
+  s+='<label class="lbl" for="gtankIn">'+T('你要配多少升水','How many litres of water you are mixing','Berapa liter air yang anda campur')+'</label><div class="chips">';
   [16,20,200].forEach(function(v){ s+=chip('gtank',v,v+' L',num(G.tank)===v,' small'); });
   s+='</div>'+numIn('gtankIn',G.tank,T('升','L','L'))+'</div><div id="gaOut"></div>';
   /* soil drench: information only */
@@ -778,11 +859,11 @@ function renderCalc(){
     '<p>'+T('马来西亚旧研究在 D8 上用过每棵 5–10 克有效成分灌根。芒果 MA125 用到 15 克在第二季就有害。这些只作参考。','Older Malaysian work drenched clone D8 at 5–10 g active ingredient per tree. On mango MA125, 15 g was harmful by the second season. These are for reference only.','Kajian lama Malaysia menyiram klon D8 pada 5–10 g bahan aktif sepokok. Pada mangga MA125, 15 g memudaratkan menjelang musim kedua. Ini untuk rujukan sahaja.')+'</p>'+srcBox([2,7,11,8,20])+'</div></details>';
   s+='<details><summary>'+IC.globe+'<span>'+T('无人机喷 PBZ？','Spraying PBZ by drone?','Sembur PBZ dengan dron?')+'</span></summary><div class="in"><p class="nosrc">'+L(U.nosrc)+'</p></div></details>';
   $('#tab-calc').innerHTML=s;
-  bindIns({pctIn:[C,'pct'],ppmIn:[C,'ppm'],tankIn:[C,'tank'],lptIn:[C,'lpt'],treesIn:[C,'trees'],canIn:[C,'canopy'],gpctIn:[G,'pct'],gppmIn:[G,'ppm'],gtankIn:[G,'tank']});
+  bindIns({pctIn:[C,'pct'],densIn:[C,'dens'],amtIn:[C,'amt'],watIn:[C,'wat'],ppmIn:[C,'ppm'],tankIn:[C,'tank'],lptIn:[C,'lpt'],treesIn:[C,'trees'],canIn:[C,'canopy'],gpctIn:[G,'pct'],gdensIn:[G,'dens'],gamtIn:[G,'amt'],gwatIn:[G,'wat'],gppmIn:[G,'ppm'],gtankIn:[G,'tank']});
   calcOut(); gaOut();
 }
-var CHIPKEY = { ppm:[C,'ppm'], tank:[C,'tank'], lpt:[C,'lpt'], gpct:[G,'pct'], gppm:[G,'ppm'], gtank:[G,'tank'] };
-var INOF = { ppm:'ppmIn', tank:'tankIn', lpt:'lptIn', gpct:'gpctIn', gppm:'gppmIn', gtank:'gtankIn' };
+var CHIPKEY = { ppm:[C,'ppm'], tank:[C,'tank'], lpt:[C,'lpt'], wat:[C,'wat'], gpct:[G,'pct'], gppm:[G,'ppm'], gtank:[G,'tank'], gwat:[G,'wat'] };
+var INOF = { ppm:'ppmIn', tank:'tankIn', lpt:'lptIn', wat:'watIn', gpct:'gpctIn', gppm:'gppmIn', gtank:'gtankIn', gwat:'gwatIn' };
 function bindIns(m){
   Object.keys(m).forEach(function(id){ var el=document.getElementById(id); if(!el) return;
     el.oninput=function(){ m[id][0][m[id][1]]=el.value; save(); syncAll(); calcOut(); gaOut(); }; });
@@ -795,15 +876,15 @@ function syncAll(){
 function line(lbl, val){ return '<p><b>'+lbl+colon()+'</b>'+val+'</p>'; }
 function calcOut(){
   var out=$('#calcOut'); if(!out) return;
-  var bad=['pct','ppm','tank','lpt','trees','canopy'].some(function(k){ return unreadable(C[k]); });
+  var bad=['pct','dens','amt','wat','ppm','tank','lpt','trees','canopy'].some(function(k){ return unreadable(C[k]); });
   if (bad){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
   var r=pbzCalc(C);
-  if (!r){ out.innerHTML='<div class="card result empty"><p>'+T('选好产品、浓度、喷雾器和药桶，这里会算出每桶加多少。','Pick the product, strength, sprayer and tank, and the amount per tank shows here.','Pilih produk, kepekatan, penyembur dan tangki, dan jumlah setangki dipaparkan di sini.')+'</p></div>'; return; }
+  if (!r){ out.innerHTML='<div class="card result empty"><p>'+(C.prod==='other'&&C.form==='liquid'&&C.lu==='ww'&&unreadable(C.dens)===false&&String(C.dens||'').trim()!==''&&!strength(C.form,C.lu,C.pct,C.dens)&&num(C.pct)>0 ? T('密度要在 0.5 到 2 g/mL 之间，请再看一下标签。','The density should be between 0.5 and 2 g/mL; please check the label again.','Ketumpatan mesti antara 0.5 dan 2 g/mL; sila semak label sekali lagi.') : T('选好产品（液剂要选标签怎么写浓度）、产品加多少和多少水（或 ppm）、喷雾器和药桶，这里会算出每桶加多少。','Pick the product (for a liquid, also how the label gives the strength), how much product in how much water (or the ppm), the sprayer and the tank, and the amount per tank shows here.','Pilih produk (bagi cecair, juga cara label menulis kepekatan), berapa produk dalam berapa air (atau ppm), penyembur dan tangki, dan jumlah setangki dipaparkan di sini.'))+'</p></div>'; return; }
   var u=unitP(r.form);
   if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+T('按这些数字，单是产品就比整个药桶还多。请检查 % 和浓度。','With these numbers the product alone would be more than the whole tank. Check the % and the strength.','Dengan nombor ini, produk sahaja melebihi isi tangki. Semak % dan kepekatan.')+'</b></p></div>'; return; }
-  var s='<div class="card '+(r.veryHigh?'result stop':'result')+'">';
+  var s='<p class="labelcheck"><b>'+labelCheck(r)+'</b></p><div class="card '+(r.veryHigh?'result stop':'result')+'">';
   s+='<p>'+T('每 ','Per ','Bagi ')+qfmt(r.tank)+T(' 升水加',' L of water, add',' L air, tambah')+'</p><p class="big">'+qfmt(r.perTank)+' '+u+'</p>';
-  s+='<div class="outgrid">'+line(T('每升水','Per litre of water','Seliter air'),qfmt(r.perL)+' '+u)+line(T('桶里的 PBZ 有效成分','PBZ active ingredient in the tank','Bahan aktif PBZ dalam tangki'),qfmt(r.aiPerTank)+' '+T('克','g','g'));
+  s+='<div class="outgrid">'+line(T('浓度（参考）','Strength (for reference)','Kepekatan (rujukan)'),qfmt(r.ppm)+' ppm'+(r.mode==='ml'?'<br><span class="small">'+T('泰国和越南用 1,000–1,500 ppm；补喷 500–700。','Thailand and Vietnam use 1,000–1,500 ppm; a follow-up spray 500–700.','Thailand dan Vietnam guna 1,000–1,500 ppm; semburan susulan 500–700.')+'</span>':''))+line(T('每升水','Per litre of water','Seliter air'),qfmt(r.perL)+' '+u)+line(T('每 10 升水','Per 10 litres of water','Setiap 10 liter air'),qfmt(r.perL*10)+' '+u)+line(T('桶里的 PBZ 有效成分','PBZ active ingredient in the tank','Bahan aktif PBZ dalam tangki'),qfmt(r.aiPerTank)+' '+T('克','g','g'));
   if (r.lpt){
     s+=line(T('每棵树','Per tree','Sepokok'),qfmt(r.prodPerTree)+' '+u+T('（有效成分 ',' (',' (')+qfmt(r.aiPerTree)+T(' 克）',' g active ingredient)',' g bahan aktif)'));
     s+=line(T('一桶喷几棵','Trees per tank','Pokok setangki'),qfmt(r.treesPerTank));
@@ -816,6 +897,8 @@ function calcOut(){
   s+='</div>';
   if (r.veryHigh) s+='<p class="warnline">'+T('超过 2,000 ppm：比泰国和越南做法高很多。越南调查中用过头的果园，土里残留也最高。','Over 2,000 ppm: far above Thai and Vietnamese practice. In the Vietnamese survey, orchards that overused PBZ also had the most residue in the soil.','Melebihi 2,000 ppm: jauh di atas amalan Thailand dan Vietnam. Dalam tinjauan Vietnam, kebun yang guna berlebihan juga ada sisa paling banyak dalam tanah.')+'</p>'+srcBox([9]);
   else if (r.high) s+='<p class="warnline">'+T('超过 1,500 ppm：高于泰国和越南的建议范围。','Over 1,500 ppm: above the range recommended in Thailand and Vietnam.','Melebihi 1,500 ppm: di atas julat disyorkan di Thailand dan Vietnam.')+'</p>';
+  else if (r.low) s+='<p class="warnline">'+T('低于 500 ppm：比泰国的补喷（500–700 ppm）还淡，可能不够让树开花。','Under 500 ppm: weaker than even the Thai follow-up spray (500–700 ppm), so it may not be enough to bring on flowers.','Bawah 500 ppm: lebih cair daripada semburan susulan Thailand (500–700 ppm), jadi mungkin tidak cukup untuk berbunga.')+'</p>'+srcBox([4]);
+  if (r.form==='liqw') s+='<p class="small">'+T('称液剂：把空杯放在秤上，按归零，再慢慢倒到这个克数。','To weigh a liquid: put an empty cup on the scale, press zero, then pour slowly up to this weight.','Untuk menimbang cecair: letak cawan kosong di atas penimbang, tekan sifar, kemudian tuang perlahan-lahan hingga berat ini.')+'</p>';
   s+='<p class="small">'+T('先用一点水把产品搅开，再倒进桶里补满水。加展着剂。混好当天喷完。','Stir the product into a little water first, then pour it into the tank and top up. Add a spreader-sticker. Spray the same day.','Kacau produk dalam sedikit air dahulu, kemudian tuang ke tangki dan penuhkan. Tambah bahan perata-pelekat. Sembur pada hari yang sama.')+'</p>';
   s+='</div>';
   if (r.fertKg){
@@ -827,13 +910,24 @@ function calcOut(){
 }
 function gaOut(){
   var out=$('#gaOut'); if(!out) return;
-  if (['pct','ppm','tank'].some(function(k){ return unreadable(G[k]); })){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
+  if (['pct','dens','amt','wat','ppm','tank'].some(function(k){ return unreadable(G[k]); })){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
   var r=gaCalc(G);
-  if (!r){ out.innerHTML='<div class="card result empty"><p>'+T('填好 %、浓度和水量就会算出来。','Fill in the %, strength and water, and the amount shows here.','Isi %, kepekatan dan air, dan jumlahnya dipaparkan di sini.')+'</p></div>'; return; }
-  var s='<div class="card result"><p>'+T('每 ','Per ','Bagi ')+qfmt(num(G.tank))+T(' 升水加',' L of water, add',' L air, tambah')+'</p><p class="big">'+qfmt(r.perTank)+' '+T('克','g','g')+'</p>'+
-    line(T('有效成分','Active ingredient','Bahan aktif'),qfmt(r.aiMg)+' '+T('毫克','mg','mg'));
-  if (r.perTank<0.5) s+='<p class="warnline">'+T('分量很小，一般厨房秤称不准。可以配大一点的桶，或用 % 低一点的产品。','That is very little; a normal kitchen scale can’t weigh it accurately. Mix a bigger tank, or use a lower-% product.','Itu sangat sedikit; penimbang dapur biasa tidak dapat menimbang dengan tepat. Campur tangki lebih besar, atau guna produk % lebih rendah.')+'</p>';
-  s+='<p class="small">'+T('产品是片剂的话，照标签上每片几克换算。','If the product comes as tablets, use the grams per tablet on the label.','Jika produk dalam bentuk tablet, guna gram setablet pada label.')+'</p></div>';
+  if (!r){ out.innerHTML='<div class="card result empty"><p>'+T('填好产品、产品加多少和多少水（或 ppm）、你要配的水量，就会算出来。','Fill in the product, how much product in how much water (or the ppm), and the water you are mixing, and the amount shows here.','Isi produk, berapa produk dalam berapa air (atau ppm), dan air yang anda campur, dan jumlahnya dipaparkan di sini.')+'</p></div>'; return; }
+  var u=unitP(r.form);
+  var s='<p class="labelcheck"><b>'+labelLine(r.form, r.dens, T('包装上的 % 要和你填的一样。','the % on the packet must match what you filled in.','% pada paket mesti sama dengan yang anda isi.'))+'</b></p>';
+  s+='<div class="card result"><p>'+T('每 ','Per ','Bagi ')+qfmt(num(G.tank))+T(' 升水加',' L of water, add',' L air, tambah')+'</p><p class="big">'+qfmt(r.perTank)+' '+u+'</p><div class="outgrid">'+
+    line(T('浓度（参考）','Strength (for reference)','Kepekatan (rujukan)'),qfmt(r.ppm)+' ppm')+
+    line(T('每升水','Per litre of water','Seliter air'),qfmt(r.perL)+' '+u)+
+    line(T('有效成分','Active ingredient','Bahan aktif'),qfmt(r.aiMg)+' '+T('毫克','mg','mg'))+'</div>';
+  if (r.ppm>15) s+='<p class="warnline">'+T('超过 15 ppm：比上面越南和泰国资料里的 5–15 ppm 浓。','Over 15 ppm: stronger than the 5–15 ppm in the Vietnamese and Thai sources above.','Melebihi 15 ppm: lebih pekat daripada 5–15 ppm dalam sumber Vietnam dan Thailand di atas.')+'</p>';
+  if (r.form==='liquid'){
+    if (r.perTank<1) s+='<p class="warnline">'+T('不到 1 毫升，量杯量不准。可以用小针筒量，或配大一点的水量。','Less than 1 mL can’t be measured well with a measuring cup. Use a small syringe, or mix more water.','Kurang 1 mL tidak dapat disukat dengan baik dengan cawan penyukat. Guna picagari kecil, atau campur lebih banyak air.')+'</p>';
+  } else {
+    if (r.perTank<0.5) s+='<p class="warnline">'+T('分量很小，一般厨房秤称不准。可以配大一点的水量，或用 % 低一点的产品。','That is very little; a normal kitchen scale can’t weigh it accurately. Mix more water, or use a lower-% product.','Itu sangat sedikit; penimbang dapur biasa tidak dapat menimbang dengan tepat. Campur lebih banyak air, atau guna produk % lebih rendah.')+'</p>';
+    if (r.form==='liqw') s+='<p class="small">'+T('称液剂：把空杯放在秤上，按归零，再慢慢倒到这个克数。','To weigh a liquid: put an empty cup on the scale, press zero, then pour slowly up to this weight.','Untuk menimbang cecair: letak cawan kosong di atas penimbang, tekan sifar, kemudian tuang perlahan-lahan hingga berat ini.')+'</p>';
+    else s+='<p class="small">'+T('产品是片剂的话，照标签上每片几克换算。','If the product comes as tablets, use the grams per tablet on the label.','Jika produk dalam bentuk tablet, guna gram setablet pada label.')+'</p>';
+  }
+  s+='</div>';
   out.innerHTML=s;
 }
 
@@ -944,6 +1038,11 @@ function onChip(e){
   var g=b.getAttribute('data-g'), v=b.getAttribute('data-v');
   if (g==='prod'){ if (C.prod===v) return; C.prod=v; save(); keepScroll(renderCalc); return; }
   if (g==='form'){ if (C.form===v) return; C.form=v; save(); keepScroll(renderCalc); return; }
+  if (g==='lu'){ if (C.lu===v) return; C.lu=v; save(); keepScroll(renderCalc); return; }
+  if (g==='mode'){ if (C.mode===v) return; C.mode=v; save(); keepScroll(renderCalc); return; }
+  if (g==='gmode'){ if (G.mode===v) return; G.mode=v; save(); keepScroll(renderCalc); return; }
+  if (g==='gform'){ if ((G.form||'powder')===v) return; G.form=v; save(); keepScroll(renderCalc); return; }
+  if (g==='glu'){ if (G.lu===v) return; G.lu=v; save(); keepScroll(renderCalc); return; }
   if (g==='sprayer'){ if (C.sprayer===v) return; C.sprayer=v; C.tank=''; save(); keepScroll(renderCalc); return; }
   if (g==='pmode'){ P.mode=v; save(); keepScroll(renderSteps); return; }
   if (g==='pvar'){ P.v=v; save(); var els=document.querySelectorAll('.chip[data-g="pvar"]'); for (var i=0;i<els.length;i++) els[i].setAttribute('aria-pressed',els[i].getAttribute('data-v')===v?'true':'false'); planOut(); return; }
