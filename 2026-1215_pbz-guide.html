@@ -945,6 +945,8 @@ function renderCalc(){
     s+='<span class="lbl">'+T('产品是','The product is','Produk ini')+'</span><div class="chips">'+chip('form','powder',T('粉剂','Powder','Serbuk'),C.form==='powder')+chip('form','liquid',T('液剂','Liquid','Cecair'),C.form==='liquid')+'</div>';
     s+=labelInputs('',C,null);
   }
+  s+='<label class="lbl" for="tankIn">'+T('你的药桶装多少升水','How many litres of water your tank holds','Berapa liter air dalam tangki anda')+'</label>';
+  s+=tankBlock('tank',C,'tankIn');
   var pst = PRODS[C.prod] ? {pct:PRODS[C.prod][0], form:PRODS[C.prod][1]} : (C.prod==='other' ? strength(C.form,C.lu,C.pct,C.dens) : null);
   s+=modeChips('',C);
   if (C.mode==='ml') s+=amtInputs('',C,amtUnit(C.amtU,chipForm(C)));
@@ -953,13 +955,11 @@ function renderCalc(){
   PPMS.forEach(function(p){ s+=chip('ppm',p[0],(p[1]?T('补喷 ','Follow-up ','Susulan '):'')+qfmt(p[0]),num(C.ppm)===p[0],' small'); });
   s+='</div>'+numIn('ppmIn',C.ppm,'ppm')+'<p class="small">'+T('泰国和越南：1,000–1,500 ppm；越南官方：金枕、Ri6 用 1,200。补喷（喷后 1–2 周还抽梢）：500–700。','Thailand and Vietnam: 1,000–1,500 ppm; Vietnam’s official figure for Monthong and Ri6 is 1,200. Follow-up (still flushing 1–2 weeks later): 500–700.','Thailand dan Vietnam: 1,000–1,500 ppm; angka rasmi Vietnam untuk Monthong dan Ri6 ialah 1,200. Susulan (masih keluar pucuk 1–2 minggu kemudian): 500–700.')+'</p>'+srcBox([4,7,10]);
   }
-  s+='<label class="lbl" for="tankIn">'+T('你的药桶装多少升水','How many litres of water your tank holds','Berapa liter air dalam tangki anda')+'</label>';
-  s+=tankBlock('tank',C,'tankIn');
+  s+='<label class="lbl" for="treesIn">'+T('几棵树','How many trees','Berapa pokok')+'</label>'+numIn('treesIn',C.trees,T('棵','trees','pokok'));
   s+='<label class="lbl" for="lptIn">'+T('每棵树喷多少升药水','Litres of spray per tree','Liter semburan sepokok')+'</label><div class="chips">';
   LPTS.forEach(function(v){ s+=chip('lpt',v,v+' L',num(C.lpt)===v,' small'); });
   s+='</div>'+numIn('lptIn',C.lpt,T('升 / 棵','L / tree','L / pokok'))+'<p class="small">'+T('越南调查：农户平均每棵 7–9.5 升；越南猫山王试验 10 升；泰国试验约 18–20 升（9 年树）。喷到叶两面湿、刚要滴下为止。','Vietnam survey: farmers averaged 7–9.5 L per tree; a Vietnamese Musang King trial used 10 L; Thai trials about 18–20 L (9-year-old trees). Spray until both leaf sides are wet, just before it drips.','Tinjauan Vietnam: purata petani 7–9.5 L sepokok; ujian Musang King di Vietnam 10 L; ujian Thailand kira-kira 18–20 L (pokok 9 tahun). Sembur sehingga kedua-dua belah daun basah, sebelum menitis.')+'</p>'+srcBox([9,13,3,6]);
   s+=flowInputs();
-  s+='<label class="lbl" for="treesIn">'+T('几棵树','How many trees','Berapa pokok')+'</label>'+numIn('treesIn',C.trees,T('棵','trees','pokok'));
   s+='<label class="lbl" for="canIn">'+T('树冠直径（可不填）','Canopy width (optional)','Lebar kanopi (pilihan)')+'</label>'+numIn('canIn',C.canopy,T('米','m','m'));
   s+=canopyWhy();
   s+='</div><div id="calcOut"></div>';
@@ -969,6 +969,8 @@ function renderCalc(){
   var gf=G.form||'powder';
   s+='<span class="lbl">'+T('产品是','The product is','Produk ini')+'</span><div class="chips">'+chip('gform','powder',T('粉剂或片剂','Powder or tablets','Serbuk atau tablet'),gf==='powder')+chip('gform','liquid',T('液剂','Liquid','Cecair'),gf==='liquid')+'</div>';
   s+=labelInputs('g',{form:gf,lu:G.lu,pct:G.pct,dens:G.dens},[10,20,40,90]);
+  s+='<label class="lbl" for="gtankIn">'+T('你的药桶或喷雾器装多少升水','How many litres of water your tank or sprayer holds','Berapa liter air dalam tangki atau penyembur anda')+'</label>';
+  s+=tankBlock('gtank',G,'gtankIn');
   var gst=strength(gf,G.lu,G.pct,G.dens);
   s+=modeChips('g',G);
   if (G.mode==='ml') s+=amtInputs('g',G,amtUnit(G.amtU,gf));
@@ -978,8 +980,7 @@ function renderCalc(){
     chip('gppm',10,T('10 ppm 推梢','10 ppm flush','10 ppm pucuk'),num(G.ppm)===10,' small')+
     chip('gppm',15,T('15 ppm 推梢','15 ppm flush','15 ppm pucuk'),num(G.ppm)===15,' small')+'</div>'+numIn('gppmIn',G.ppm,'ppm');
   }
-  s+='<label class="lbl" for="gtankIn">'+T('你的药桶或喷雾器装多少升水','How many litres of water your tank or sprayer holds','Berapa liter air dalam tangki atau penyembur anda')+'</label>';
-  s+=tankBlock('gtank',G,'gtankIn')+'</div><div id="gaOut"></div>';
+  s+='</div><div id="gaOut"></div>';
   /* soil drench: information only */
   s+='<details><summary>'+IC.soil+'<span>'+T('为什么这里没有灌根计算','Why there is no soil-drench calculator','Kenapa tiada kalkulator siraman tanah')+'</span></summary><div class="in">'+
     '<p>'+T('泰国研究者说榴莲少用灌根，因为树会衰弱、恢复慢。越南资料说不要把 PBZ 施进土里：土里残留超过两年（约 28 个月），叶面喷的不到一年。','Thai researchers say soil drenching is seldom used on durian because trees decline or recover slowly. Vietnamese sources say not to put PBZ in the soil: residues last over two years (about 28 months) in soil, against under a year for leaf spraying.','Penyelidik Thailand berkata siraman tanah jarang diguna pada durian kerana pokok merosot atau lambat pulih. Sumber Vietnam berkata jangan letak PBZ dalam tanah: sisa kekal lebih dua tahun (kira-kira 28 bulan) dalam tanah, berbanding kurang setahun untuk semburan daun.')+'</p>'+
@@ -1058,13 +1059,16 @@ function calcOut(){
   if (bad){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
   var r=pbzCalc(C);
   var sp = C.prod==='other' ? strengthProblem(C.form, C.lu, C.pct, C.dens) : null;
-  if (!r){ out.innerHTML='<div class="card result empty"><p>'+(sp ? '<b>'+strengthMsg(sp)+'</b>' : (C.mode==='ml' ? T('选 毫升、升 或 克，填一桶放多少产品，再填你的药桶装多少升水，这里就会算出来。','Pick mL, L or g, fill in how much product goes into one tank, then how many litres of water your tank holds, and the result shows here.','Pilih mL, L atau g, isi berapa produk dalam satu tangki, kemudian berapa liter air dalam tangki anda, dan hasilnya dipaparkan di sini.') : T('选好产品（液剂要选标签怎么写浓度）、浓度、药桶装多少水，这里会算出每桶加多少。','Pick the product (for a liquid, also how the label gives the strength), the ppm and how much water your tank holds, and the amount per tank shows here.','Pilih produk (bagi cecair, juga cara label menulis kepekatan), ppm dan berapa air dalam tangki anda, dan jumlah setangki dipaparkan di sini.')))+'</p></div>'; return; }
+  if (!r){ out.innerHTML='<div class="card result empty"><p>'+(sp ? '<b>'+strengthMsg(sp)+'</b>' : (C.mode==='ml' ? T('选你的药桶装多少升水，再选 毫升、升 或 克，填一桶放多少产品，这里就会算出来。','Pick how many litres of water your tank holds, then mL, L or g and how much product goes into one tank, and the result shows here.','Pilih berapa liter air dalam tangki anda, kemudian mL, L atau g dan berapa produk dalam satu tangki, dan hasilnya dipaparkan di sini.') : T('选好产品（液剂要选标签怎么写浓度）、药桶装多少水和浓度，这里会算出每桶加多少。','Pick the product (for a liquid, also how the label gives the strength), how much water your tank holds and the ppm, and the amount per tank shows here.','Pilih produk (bagi cecair, juga cara label menulis kepekatan), berapa air dalam tangki anda dan ppm, dan jumlah setangki dipaparkan di sini.')))+'</p></div>'; return; }
   if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+(r.mode==='ml' ? T('产品比整个药桶的水还多。请检查单位（毫升、升）和药桶的水量。','That is more product than the water in the whole tank. Check the unit (mL or L) and the tank’s litres.','Itu lebih banyak produk daripada air dalam seluruh tangki. Semak unit (mL atau L) dan liter tangki.') : T('按这些数字，单是产品就比整个药桶还多。请检查 % 和浓度。','With these numbers the product alone would be more than the whole tank. Check the % and the strength.','Dengan nombor ini, produk sahaja melebihi isi tangki. Semak % dan kepekatan.'))+'</b></p></div>'; return; }
   var u=r.unit;
   var top = r.why ? whyNoPpm(r, T('选好上面的 PBZ 产品，就能算出 ppm，和泰国、越南的用量比较。','Pick your PBZ product above to see the ppm and compare it with Thai and Vietnamese rates.','Pilih produk PBZ anda di atas untuk melihat ppm dan banding dengan kadar Thailand dan Vietnam.')) : labelCheck(r);
   var s=(r.why ? noCheckLine(top,'pbz') : '<p class="labelcheck"><b>'+top+'</b></p>')+'<div class="card '+(r.alarm?'result stop':'result')+'">';
   s+='<p>'+(r.mode==='ml' ? T('你的 ','In your ','Dalam tangki ')+qfmt(r.tank)+T(' 升药桶里放',' L tank',' L anda') : T('每 ','Per ','Bagi ')+qfmt(r.tank)+T(' 升水加',' L of water, add',' L air, tambah'))+'</p><p class="big">'+amtTxt(r.perTank,u)+'</p>';
   if (r.alarm) s+=alarmBox('pbz', r.alarm, r);
+  if (!r.alarm && r.low) s+='<p class="warnline">'+T('低于 500 ppm：比泰国的补喷（500–700 ppm）还淡，可能不够让树开花。','Under 500 ppm: weaker than even the Thai follow-up spray (500–700 ppm), so it may not be enough to bring on flowers.','Bawah 500 ppm: lebih cair daripada semburan susulan Thailand (500–700 ppm), jadi mungkin tidak cukup untuk berbunga.')+'</p>'+srcBox([4]);
+  if (r.form==='liqw' && u==='g') s+='<p class="small">'+T('称液剂：把空杯放在秤上，按归零，再慢慢倒到这个克数。','To weigh a liquid: put an empty cup on the scale, press zero, then pour slowly up to this weight.','Untuk menimbang cecair: letak cawan kosong di atas penimbang, tekan sifar, kemudian tuang perlahan-lahan hingga berat ini.')+'</p>';
+  s+='<p class="small">'+T('先用一点水把产品搅开，再倒进桶里补满水。加展着剂。混好当天喷完。','Stir the product into a little water first, then pour it into the tank and top up. Add a spreader-sticker. Spray the same day.','Kacau produk dalam sedikit air dahulu, kemudian tuang ke tangki dan penuhkan. Tambah bahan perata-pelekat. Sembur pada hari yang sama.')+'</p>';
   s+='<div class="outgrid">';
   if (r.ppm>0) s+=line(T('浓度（参考）','Strength (for reference)','Kepekatan (rujukan)'),qfmt(r.ppm)+' ppm'+(r.mode==='ml'?'<br><span class="small">'+T('泰国和越南用 1,000–1,500 ppm；补喷 500–700。','Thailand and Vietnam use 1,000–1,500 ppm; a follow-up spray 500–700.','Thailand dan Vietnam guna 1,000–1,500 ppm; semburan susulan 500–700.')+'</span>':''));
   s+=line(T('每升水','Per litre of water','Seliter air'),amtTxt(r.perL,u))+line(T('每 10 升水','Per 10 litres of water','Setiap 10 liter air'),amtTxt(r.perL*10,u));
@@ -1087,9 +1091,6 @@ function calcOut(){
     if (r.aiPerM) s+=line(T('每米树冠的有效成分','Active ingredient per metre of canopy','Bahan aktif semeter kanopi'),qfmt(r.aiPerM)+' '+T('克','g','g')+'<br><span class="small">'+T('越南调查里农户平均 1.5–1.8 克/米，而其中很多人已超过建议浓度，所以这不是目标数字。','In the Vietnamese survey farmers averaged 1.5–1.8 g per metre, and many of them were above the recommended strength, so this is not a target.','Dalam tinjauan Vietnam purata petani 1.5–1.8 g semeter, dan ramai antara mereka melebihi kepekatan disyorkan, jadi ini bukan sasaran.')+'</span>'+srcBox([9]));
   }
   s+='</div>';
-  if (!r.alarm && r.low) s+='<p class="warnline">'+T('低于 500 ppm：比泰国的补喷（500–700 ppm）还淡，可能不够让树开花。','Under 500 ppm: weaker than even the Thai follow-up spray (500–700 ppm), so it may not be enough to bring on flowers.','Bawah 500 ppm: lebih cair daripada semburan susulan Thailand (500–700 ppm), jadi mungkin tidak cukup untuk berbunga.')+'</p>'+srcBox([4]);
-  if (r.form==='liqw' && u==='g') s+='<p class="small">'+T('称液剂：把空杯放在秤上，按归零，再慢慢倒到这个克数。','To weigh a liquid: put an empty cup on the scale, press zero, then pour slowly up to this weight.','Untuk menimbang cecair: letak cawan kosong di atas penimbang, tekan sifar, kemudian tuang perlahan-lahan hingga berat ini.')+'</p>';
-  s+='<p class="small">'+T('先用一点水把产品搅开，再倒进桶里补满水。加展着剂。混好当天喷完。','Stir the product into a little water first, then pour it into the tank and top up. Add a spreader-sticker. Spray the same day.','Kacau produk dalam sedikit air dahulu, kemudian tuang ke tangki dan penuhkan. Tambah bahan perata-pelekat. Sembur pada hari yang sama.')+'</p>';
   s+='</div>';
   if (r.fertKg){
     s+='<div class="card"><h3 style="margin:.1rem 0">'+IC.sack.replace('aria-hidden="true"','aria-hidden="true" style="width:40px;height:40px;vertical-align:middle"')+' '+T('喷完后施 8-24-24 或 9-24-24','After spraying: 8-24-24 or 9-24-24','Selepas sembur: 8-24-24 atau 9-24-24')+'</h3>'+
@@ -1103,15 +1104,12 @@ function gaOut(){
   if (visibleKeys(G,'ga').some(function(k){ return unreadable(G[k]); })){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
   var r=gaCalc(G);
   var gsp = strengthProblem(G.form||'powder', G.lu, G.pct, G.dens);
-  if (!r){ out.innerHTML='<div class="card result empty"><p>'+(gsp ? '<b>'+strengthMsg(gsp)+'</b>' : G.mode==='ml' ? T('选 毫升、升 或 克，填一桶放多少产品，再填药桶装多少升水，就会算出来。','Pick mL, L or g, fill in how much product goes into one tank, then how many litres of water the tank holds, and the result shows here.','Pilih mL, L atau g, isi berapa produk dalam satu tangki, kemudian berapa liter air dalam tangki, dan hasilnya dipaparkan di sini.') : T('填好产品、浓度和药桶装多少升水，就会算出来。','Fill in the product, the ppm and how many litres of water the tank holds, and the amount shows here.','Isi produk, ppm dan berapa liter air dalam tangki, dan jumlahnya dipaparkan di sini.'))+'</p></div>'; return; }
+  if (!r){ out.innerHTML='<div class="card result empty"><p>'+(gsp ? '<b>'+strengthMsg(gsp)+'</b>' : G.mode==='ml' ? T('选药桶装多少升水，再选 毫升、升 或 克，填一桶放多少产品，就会算出来。','Pick how many litres of water the tank holds, then mL, L or g and how much product goes into one tank, and the result shows here.','Pilih berapa liter air dalam tangki, kemudian mL, L atau g dan berapa produk dalam satu tangki, dan hasilnya dipaparkan di sini.') : T('填好产品、药桶装多少升水和浓度，就会算出来。','Fill in the product, how many litres of water the tank holds and the ppm, and the amount shows here.','Isi produk, berapa liter air dalam tangki dan ppm, dan jumlahnya dipaparkan di sini.'))+'</p></div>'; return; }
   if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+T('产品比整个药桶的水还多。请检查单位（毫升、升）和药桶的水量。','That is more product than the water in the whole tank. Check the unit (mL or L) and the tank’s litres.','Itu lebih banyak produk daripada air dalam seluruh tangki. Semak unit (mL atau L) dan liter tangki.')+'</b></p></div>'; return; }
   var u=r.unit;
   var top = r.why ? whyNoPpm(r, T('填好上面标签上的浓度，就能算出 ppm，和上面的 5–15 ppm 比较。','Fill in the strength from the label above to see the ppm and compare it with the 5–15 ppm above.','Isi kepekatan dari label di atas untuk melihat ppm dan banding dengan 5–15 ppm di atas.')) : labelLine(r.form, r.dens, T('包装上的 % 要和你填的一样。','the % on the packet must match what you filled in.','% pada paket mesti sama dengan yang anda isi.'));
   var s=(r.why ? noCheckLine(top,'ga') : '<p class="labelcheck"><b>'+top+'</b></p>');
-  s+='<div class="card '+(r.alarm?'result stop':'result')+'"><p>'+(r.mode==='ml' ? T('你的 ','In your ','Dalam tangki ')+qfmt(num(G.tank))+T(' 升药桶里放',' L tank',' L anda') : T('每 ','Per ','Bagi ')+qfmt(num(G.tank))+T(' 升水加',' L of water, add',' L air, tambah'))+'</p><p class="big">'+amtTxt(r.perTank,u)+'</p>'+(r.alarm?alarmBox('ga', r.alarm, r):'')+'<div class="outgrid">'+
-    (r.ppm>0 ? line(T('浓度（参考）','Strength (for reference)','Kepekatan (rujukan)'),qfmt(r.ppm)+' ppm') : '')+
-    line(T('每升水','Per litre of water','Seliter air'),amtTxt(r.perL,u))+
-    (r.aiMg ? line(T('有效成分','Active ingredient','Bahan aktif'),qfmt(r.aiMg)+' '+T('毫克','mg','mg')) : '')+'</div>';
+  s+='<div class="card '+(r.alarm?'result stop':'result')+'"><p>'+(r.mode==='ml' ? T('你的 ','In your ','Dalam tangki ')+qfmt(num(G.tank))+T(' 升药桶里放',' L tank',' L anda') : T('每 ','Per ','Bagi ')+qfmt(num(G.tank))+T(' 升水加',' L of water, add',' L air, tambah'))+'</p><p class="big">'+amtTxt(r.perTank,u)+'</p>'+(r.alarm?alarmBox('ga', r.alarm, r):'');
   if (u==='ml'){
     if (r.perTank<1) s+='<p class="warnline">'+T('不到 1 毫升，量杯量不准。可以用小针筒量，或配大一点的水量。','Less than 1 mL can’t be measured well with a measuring cup. Use a small syringe, or mix more water.','Kurang 1 mL tidak dapat disukat dengan baik dengan cawan penyukat. Guna picagari kecil, atau campur lebih banyak air.')+'</p>';
   } else {
@@ -1119,6 +1117,10 @@ function gaOut(){
     if (r.form==='liqw' || r.form==='liquid') s+='<p class="small">'+T('称液剂：把空杯放在秤上，按归零，再慢慢倒到这个克数。','To weigh a liquid: put an empty cup on the scale, press zero, then pour slowly up to this weight.','Untuk menimbang cecair: letak cawan kosong di atas penimbang, tekan sifar, kemudian tuang perlahan-lahan hingga berat ini.')+'</p>';
     else s+='<p class="small">'+T('产品是片剂的话，照标签上每片几克换算。','If the product comes as tablets, use the grams per tablet on the label.','Jika produk dalam bentuk tablet, guna gram setablet pada label.')+'</p>';
   }
+  s+='<div class="outgrid">'+
+    (r.ppm>0 ? line(T('浓度（参考）','Strength (for reference)','Kepekatan (rujukan)'),qfmt(r.ppm)+' ppm') : '')+
+    line(T('每升水','Per litre of water','Seliter air'),amtTxt(r.perL,u))+
+    (r.aiMg ? line(T('有效成分','Active ingredient','Bahan aktif'),qfmt(r.aiMg)+' '+T('毫克','mg','mg')) : '')+'</div>';
   s+='</div>';
   out.innerHTML=s;
 }
