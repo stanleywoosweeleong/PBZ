@@ -134,5 +134,28 @@ check('tree test 36 s -> 9 L per tree', ft.lpt, 9); check('tree test flagged', f
 check('tree test: trees per tank', ft.treesPerTank, 200/9, 1e-9); check('tree test: product per tree 36 mL', ft.prodPerTree, 36, 1e-9);
 check('no flow: no seconds', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'800', tank:'200', lpt:'10'}).secPerTree === undefined ? 1 : 0, 1);
 check('tree seconds without flow ignored', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'800', tank:'200', treeSec:'36'}).lpt === undefined ? 1 : 0, 1);
+
+/* strength alarm: above the top sourced rate (PBZ 1,500 ppm Thailand/Vietnam; GA 15 ppm Vietnam) */
+check('alarm none at 1500', ctx.strengthAlarm('pbz',1500), null);
+var al=ctx.strengthAlarm('pbz',1600,20);
+check('alarm 1600 over', al.over, 100);
+check('alarm 1600 pct', al.pct, 6.666667, 1e-4);
+check('alarm 1600 not survey', al.survey, false);
+check('alarm 1600 max per tank', al.maxPerTank, 18.75, 1e-9);
+check('alarm 2000 survey', ctx.strengthAlarm('pbz',2000).survey, true);
+check('alarm 1816 not survey', ctx.strengthAlarm('pbz',1816).survey, false);
+check('GA alarm none at 15', ctx.strengthAlarm('ga',15), null);
+check('GA alarm 20 over', ctx.strengthAlarm('ga',20).over, 5);
+check('GA alarm 20 pct', ctx.strengthAlarm('ga',20).pct, 33.33333, 1e-4);
+var hm=ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'ml', amt:'160', tank:'20'});
+check('mL mode 160 mL in 20 L = 2000 ppm', hm.ppm, 2000, 1e-9);
+check('mL mode alarm present', !!hm.alarm, true);
+check('mL mode alarm max 120 mL', hm.alarm.maxPerTank, 120, 1e-9);
+check('mL mode 120 mL no alarm', ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'ml', amt:'120', tank:'20'}).alarm, null);
+var gm=ctx.gaCalc({mode:'ml', form:'liquid', lu:'gl', pct:'10', amtU:'ml', amt:'5', tank:'20'});
+check('GA mL mode 5 mL of 10 g/L in 20 L', gm && gm.ppm, 2.5, 1e-9);
+check('GA ppm mode 20 ppm alarm', !!ctx.gaCalc({pct:'10', ppm:'20', tank:'20'}).alarm, true);
+check('GA ppm mode 15 ppm no alarm', ctx.gaCalc({pct:'10', ppm:'15', tank:'20'}).alarm, null);
+check('no ppm, no alarm (g of a liquid)', ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'g', amt:'160', tank:'20'}).alarm, undefined);
 console.log((n - fails) + '/' + n + ' checks passed');
 process.exit(fails ? 1 : 0);

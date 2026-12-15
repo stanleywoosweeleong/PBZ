@@ -179,6 +179,8 @@ ol.rl .rn{text-align:right;font-variant-numeric:tabular-nums}
 .outgrid{display:grid;gap:.15rem;margin:.3rem 0}
 .outgrid p{margin:.15rem 0}
 .warnline{font-weight:700;color:var(--stop)}
+.alarm{display:flex;gap:.55rem;align-items:flex-start;margin:.45rem 0;padding:.55rem .6rem;border:3px solid var(--stop);border-radius:10px;background:#fff}.alarm>svg{flex:none;width:38px;height:38px}.alarm p{margin:.15rem 0}.alarm .at{color:var(--stop);font-size:1.12em}
+.wicon{width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:.25rem}
 .labelcheck{margin:.7rem 0 .4rem;padding:.5rem .6rem;border-left:5px solid var(--stop);background:#fff}
 input[type=date]{font-family:inherit;font-weight:600;font-size:1.1rem;color:var(--ink);background:#fff;border:2px solid #8C8472;border-radius:6px;padding:.5rem .6rem;min-height:48px;max-width:100%}
 .stepcard .ich .sn{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:1.1rem}
@@ -602,7 +604,7 @@ function pbzCalc(c){
     r.aiPerTank = r.aiPerL*tank;
     r.impossible = (p.form!=='powder') && (r.perTank >= tank*1000);
   }
-  if (r.ppm>0){ r.high = r.ppm>1500; r.veryHigh = r.ppm>2000; r.low = r.ppm<500; }
+  if (r.ppm>0){ r.alarm = strengthAlarm('pbz', r.ppm, r.perTank); r.high = !!r.alarm; r.veryHigh = !!(r.alarm && r.alarm.survey); r.low = r.ppm<500; }
   var lpt=num(c.lpt), trees=num(c.trees), can=num(c.canopy);
   var flow=flowRate(c.flowL, c.flowS), tsec=num(c.treeSec);
   if (flow>0){ r.flow=flow; r.tankSec=tank/flow; }
@@ -616,6 +618,17 @@ function pbzCalc(c){
   if (can>0){ r.canopy=can; r.fertKg = can/2; if (trees>0) r.fertTotal = r.fertKg*trees; }
   return r;
 }
+/* the highest rate in the app's sourced country guides. PBZ: Thailand and Vietnam both top out at 1,500 ppm (refs 1, 4, 10);
+   1,816 ppm = average of the Tien Giang farmers who overused it (ref 9). GA: 15 ppm = top of Vietnam's 10–15 ppm (ref 8).
+   Returns null when the mix is at or under the top rate. */
+var TOPRATE = { pbz:1500, ga:15 }, PBZ_OVERUSE = 1816;
+function strengthAlarm(kind, ppm, perTank){
+  var top=TOPRATE[kind]; if (!(ppm>top)) return null;
+  var a={ top:top, ppm:ppm, over:ppm-top, pct:(ppm/top-1)*100 };
+  if (kind==='pbz') a.survey = ppm>PBZ_OVERUSE;
+  if (perTank>0) a.maxPerTank = perTank*top/ppm;
+  return a;
+}
 /* GA3: product for a tank at a given strength. form defaults to powder (weighed), as before liquids were offered */
 function gaCalc(c){
   if (!c) return null;
@@ -623,13 +636,15 @@ function gaCalc(c){
   if (c.mode==='ml'){
     if (!st && String(c.pct||'').trim()!=='') return null;   /* a strength was typed but can't be read */
     var r=byAmount(c.amt, amtUnit(c.amtU, st?st.form:f), tank, st); if (!r) return null;
-    if (r.ppm>0) r.aiMg=r.ppm*tank;
+    if (r.ppm>0){ r.aiMg=r.ppm*tank; r.alarm=strengthAlarm('ga', r.ppm, r.perTank); }
     return r;
   }
   if (!st) return null;
   var ppm=num(c.ppm);
   if (!(ppm>0 && tank>0)) return null;
-  return { perTank: ppm*tank/(st.pct*10), aiMg: ppm*tank, perL: ppm/(st.pct*10), ppm:ppm, form:st.form, dens:st.dens||0, mode:'ppm', unit:(st.form==='liquid'?'ml':'g') };
+  var g={ perTank: ppm*tank/(st.pct*10), aiMg: ppm*tank, perL: ppm/(st.pct*10), ppm:ppm, form:st.form, dens:st.dens||0, mode:'ppm', unit:(st.form==='liquid'?'ml':'g') };
+  g.alarm=strengthAlarm('ga', ppm, g.perTank);
+  return g;
 }
 /* season planner, in whole days. Variety: [bud-to-bloom min,max], [bloom-to-harvest min,max].
    Buds: 20–40 days after the dry spell starts (Vietnam handbook); the dry spell is taken to start 7 days before spraying (stop watering 7–10 days before). */
@@ -975,6 +990,28 @@ function flowInputs(){
   return s;
 }
 function line(lbl, val){ return '<p><b>'+lbl+colon()+'</b>'+val+'</p>'; }
+var WARN_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 46 43H2Z" fill="#A3201B"/><rect x="21.5" y="16" width="5" height="15" rx="2" fill="#fff"/><circle cx="24" cy="36.5" r="2.8" fill="#fff"/></svg>';
+function pctTxt(v){ return Math.max(1, Math.round(v)).toLocaleString('en-US')+'%'; }
+/* red box at the result when the mix is stronger than any sourced country rate */
+function alarmBox(kind, a, r){
+  var s='<div class="alarm" role="alert">'+WARN_SVG+'<div>';
+  s+='<p class="at"><b>'+T('太浓了：这桶是 ','Too strong: this tank is ','Terlalu pekat: tangki ini ')+qfmt(a.ppm)+' ppm'+(kind==='ga'?' GA3':'')+'</b></p>';
+  if (kind==='pbz'){
+    s+='<p>'+T('比泰国和越南的最高用量 1,500 ppm 高出 '+qfmt(a.over)+' ppm（多 '+pctTxt(a.pct)+'）。','That is '+qfmt(a.over)+' ppm ('+pctTxt(a.pct)+') above the top rate used in Thailand and Vietnam, 1,500 ppm.','Itu '+qfmt(a.over)+' ppm ('+pctTxt(a.pct)+') lebih tinggi daripada kadar tertinggi di Thailand dan Vietnam, 1,500 ppm.')+'</p>';
+    if (a.survey) s+='<p>'+T('也高过越南前江省用过头的农户平均 1,816 ppm；那些果园土里的残留最高。','It is also above the 1,816 ppm average of the Vietnamese farmers in Tiền Giang who overused PBZ; those orchards had the most residue in the soil.','Ia juga melebihi purata 1,816 ppm petani Vietnam di Tiền Giang yang guna berlebihan; kebun itu ada sisa paling banyak dalam tanah.')+'</p>';
+  } else {
+    s+='<p>'+T('比资料里最高的赤霉素用量 15 ppm（越南，推新叶）高出 '+qfmt(a.over)+' ppm（多 '+pctTxt(a.pct)+'）。泰国治花梗短只用 5 ppm。','That is '+qfmt(a.over)+' ppm ('+pctTxt(a.pct)+') above the highest GA rate in the sources, 15 ppm (Vietnam, to push new leaves). Thailand uses only 5 ppm for short flower stalks.','Itu '+qfmt(a.over)+' ppm ('+pctTxt(a.pct)+') lebih tinggi daripada kadar GA tertinggi dalam sumber, 15 ppm (Vietnam, untuk keluarkan daun baharu). Thailand hanya guna 5 ppm untuk tangkai bunga pendek.')+'</p>';
+  }
+  if (r.mode==='ml' && a.maxPerTank) s+='<p><b>'+T('要降到 '+qfmt(a.top)+' ppm，这桶最多放 ','To bring it down to '+qfmt(a.top)+' ppm, put no more than ','Untuk turunkan ke '+qfmt(a.top)+' ppm, letak tidak lebih daripada ')+amtTxt(a.maxPerTank, r.unit)+T('。',' in this tank.',' dalam tangki ini.')+'</b></p>';
+  else if (r.mode!=='ml') s+='<p><b>'+T('把上面的浓度改成 '+qfmt(a.top)+' ppm 或更低。','Change the ppm above to '+qfmt(a.top)+' or less.','Tukar ppm di atas kepada '+qfmt(a.top)+' atau kurang.')+'</b></p>';
+  return s+'</div></div>'+srcBox(kind==='pbz' ? (a.survey?[1,4,10,9]:[1,4,10]) : [8,4]);
+}
+/* the top line when ppm can't be worked out: say plainly that the strength can't be checked */
+function noCheckLine(reason, kind){
+  return '<p class="labelcheck" role="alert"><b>'+WARN_SVG.replace('<svg ','<svg class="wicon" ')+T('没法检查浓度。','Strength can’t be checked. ','Kepekatan tidak dapat disemak. ')+'</b>'+reason+T('',' ',' ')+
+    (kind==='pbz' ? T('所以软件没法提醒你这桶是不是比泰国、越南的最高用量 1,500 ppm 还浓。','So the app can’t warn you if this tank is stronger than the top rate in Thailand and Vietnam, 1,500 ppm.','Jadi aplikasi tidak dapat memberi amaran jika tangki ini lebih pekat daripada kadar tertinggi Thailand dan Vietnam, 1,500 ppm.')
+                  : T('所以软件没法提醒你这桶是不是比资料里最高的 15 ppm 还浓。','So the app can’t warn you if this tank is stronger than the highest rate in the sources, 15 ppm.','Jadi aplikasi tidak dapat memberi amaran jika tangki ini lebih pekat daripada kadar tertinggi dalam sumber, 15 ppm.'))+'</p>';
+}
 function calcOut(){
   var out=$('#calcOut'); if(!out) return;
   var bad=['pct','dens','amt','ppm','tank','lpt','flowL','flowS','treeSec','trees','canopy'].some(function(k){ return unreadable(C[k]); });
@@ -984,8 +1021,9 @@ function calcOut(){
   if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+(r.mode==='ml' ? T('产品比整个药桶的水还多。请检查单位（毫升、升）和药桶的水量。','That is more product than the water in the whole tank. Check the unit (mL or L) and the tank’s litres.','Itu lebih banyak produk daripada air dalam seluruh tangki. Semak unit (mL atau L) dan liter tangki.') : T('按这些数字，单是产品就比整个药桶还多。请检查 % 和浓度。','With these numbers the product alone would be more than the whole tank. Check the % and the strength.','Dengan nombor ini, produk sahaja melebihi isi tangki. Semak % dan kepekatan.'))+'</b></p></div>'; return; }
   var u=r.unit;
   var top = r.why ? whyNoPpm(r, T('选好上面的 PBZ 产品，就能算出 ppm，和泰国、越南的用量比较。','Pick your PBZ product above to see the ppm and compare it with Thai and Vietnamese rates.','Pilih produk PBZ anda di atas untuk melihat ppm dan banding dengan kadar Thailand dan Vietnam.')) : labelCheck(r);
-  var s='<p class="labelcheck"><b>'+top+'</b></p><div class="card '+(r.veryHigh?'result stop':'result')+'">';
+  var s=(r.why ? noCheckLine(top,'pbz') : '<p class="labelcheck"><b>'+top+'</b></p>')+'<div class="card '+(r.alarm?'result stop':'result')+'">';
   s+='<p>'+(r.mode==='ml' ? T('你的 ','In your ','Dalam tangki ')+qfmt(r.tank)+T(' 升药桶里放',' L tank',' L anda') : T('每 ','Per ','Bagi ')+qfmt(r.tank)+T(' 升水加',' L of water, add',' L air, tambah'))+'</p><p class="big">'+amtTxt(r.perTank,u)+'</p>';
+  if (r.alarm) s+=alarmBox('pbz', r.alarm, r);
   s+='<div class="outgrid">';
   if (r.ppm>0) s+=line(T('浓度（参考）','Strength (for reference)','Kepekatan (rujukan)'),qfmt(r.ppm)+' ppm'+(r.mode==='ml'?'<br><span class="small">'+T('泰国和越南用 1,000–1,500 ppm；补喷 500–700。','Thailand and Vietnam use 1,000–1,500 ppm; a follow-up spray 500–700.','Thailand dan Vietnam guna 1,000–1,500 ppm; semburan susulan 500–700.')+'</span>':''));
   s+=line(T('每升水','Per litre of water','Seliter air'),amtTxt(r.perL,u))+line(T('每 10 升水','Per 10 litres of water','Setiap 10 liter air'),amtTxt(r.perL*10,u));
@@ -1003,9 +1041,7 @@ function calcOut(){
     if (r.aiPerM) s+=line(T('每米树冠的有效成分','Active ingredient per metre of canopy','Bahan aktif semeter kanopi'),qfmt(r.aiPerM)+' '+T('克','g','g')+'<br><span class="small">'+T('越南调查里农户平均 1.5–1.8 克/米，而其中很多人已超过建议浓度，所以这不是目标数字。','In the Vietnamese survey farmers averaged 1.5–1.8 g per metre, and many of them were above the recommended strength, so this is not a target.','Dalam tinjauan Vietnam purata petani 1.5–1.8 g semeter, dan ramai antara mereka melebihi kepekatan disyorkan, jadi ini bukan sasaran.')+'</span>'+srcBox([9]));
   }
   s+='</div>';
-  if (r.veryHigh) s+='<p class="warnline">'+T('超过 2,000 ppm：比泰国和越南做法高很多。越南调查中用过头的果园，土里残留也最高。','Over 2,000 ppm: far above Thai and Vietnamese practice. In the Vietnamese survey, orchards that overused PBZ also had the most residue in the soil.','Melebihi 2,000 ppm: jauh di atas amalan Thailand dan Vietnam. Dalam tinjauan Vietnam, kebun yang guna berlebihan juga ada sisa paling banyak dalam tanah.')+'</p>'+srcBox([9]);
-  else if (r.high) s+='<p class="warnline">'+T('超过 1,500 ppm：高于泰国和越南的建议范围。','Over 1,500 ppm: above the range recommended in Thailand and Vietnam.','Melebihi 1,500 ppm: di atas julat disyorkan di Thailand dan Vietnam.')+'</p>';
-  else if (r.low) s+='<p class="warnline">'+T('低于 500 ppm：比泰国的补喷（500–700 ppm）还淡，可能不够让树开花。','Under 500 ppm: weaker than even the Thai follow-up spray (500–700 ppm), so it may not be enough to bring on flowers.','Bawah 500 ppm: lebih cair daripada semburan susulan Thailand (500–700 ppm), jadi mungkin tidak cukup untuk berbunga.')+'</p>'+srcBox([4]);
+  if (!r.alarm && r.low) s+='<p class="warnline">'+T('低于 500 ppm：比泰国的补喷（500–700 ppm）还淡，可能不够让树开花。','Under 500 ppm: weaker than even the Thai follow-up spray (500–700 ppm), so it may not be enough to bring on flowers.','Bawah 500 ppm: lebih cair daripada semburan susulan Thailand (500–700 ppm), jadi mungkin tidak cukup untuk berbunga.')+'</p>'+srcBox([4]);
   if (r.form==='liqw' && u==='g') s+='<p class="small">'+T('称液剂：把空杯放在秤上，按归零，再慢慢倒到这个克数。','To weigh a liquid: put an empty cup on the scale, press zero, then pour slowly up to this weight.','Untuk menimbang cecair: letak cawan kosong di atas penimbang, tekan sifar, kemudian tuang perlahan-lahan hingga berat ini.')+'</p>';
   s+='<p class="small">'+T('先用一点水把产品搅开，再倒进桶里补满水。加展着剂。混好当天喷完。','Stir the product into a little water first, then pour it into the tank and top up. Add a spreader-sticker. Spray the same day.','Kacau produk dalam sedikit air dahulu, kemudian tuang ke tangki dan penuhkan. Tambah bahan perata-pelekat. Sembur pada hari yang sama.')+'</p>';
   s+='</div>';
@@ -1024,12 +1060,11 @@ function gaOut(){
   if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+T('产品比整个药桶的水还多。请检查单位（毫升、升）和药桶的水量。','That is more product than the water in the whole tank. Check the unit (mL or L) and the tank’s litres.','Itu lebih banyak produk daripada air dalam seluruh tangki. Semak unit (mL atau L) dan liter tangki.')+'</b></p></div>'; return; }
   var u=r.unit;
   var top = r.why ? whyNoPpm(r, T('填好上面标签上的浓度，就能算出 ppm，和上面的 5–15 ppm 比较。','Fill in the strength from the label above to see the ppm and compare it with the 5–15 ppm above.','Isi kepekatan dari label di atas untuk melihat ppm dan banding dengan 5–15 ppm di atas.')) : labelLine(r.form, r.dens, T('包装上的 % 要和你填的一样。','the % on the packet must match what you filled in.','% pada paket mesti sama dengan yang anda isi.'));
-  var s='<p class="labelcheck"><b>'+top+'</b></p>';
-  s+='<div class="card result"><p>'+(r.mode==='ml' ? T('你的 ','In your ','Dalam tangki ')+qfmt(num(G.tank))+T(' 升药桶里放',' L tank',' L anda') : T('每 ','Per ','Bagi ')+qfmt(num(G.tank))+T(' 升水加',' L of water, add',' L air, tambah'))+'</p><p class="big">'+amtTxt(r.perTank,u)+'</p><div class="outgrid">'+
+  var s=(r.why ? noCheckLine(top,'ga') : '<p class="labelcheck"><b>'+top+'</b></p>');
+  s+='<div class="card '+(r.alarm?'result stop':'result')+'"><p>'+(r.mode==='ml' ? T('你的 ','In your ','Dalam tangki ')+qfmt(num(G.tank))+T(' 升药桶里放',' L tank',' L anda') : T('每 ','Per ','Bagi ')+qfmt(num(G.tank))+T(' 升水加',' L of water, add',' L air, tambah'))+'</p><p class="big">'+amtTxt(r.perTank,u)+'</p>'+(r.alarm?alarmBox('ga', r.alarm, r):'')+'<div class="outgrid">'+
     (r.ppm>0 ? line(T('浓度（参考）','Strength (for reference)','Kepekatan (rujukan)'),qfmt(r.ppm)+' ppm') : '')+
     line(T('每升水','Per litre of water','Seliter air'),amtTxt(r.perL,u))+
     (r.aiMg ? line(T('有效成分','Active ingredient','Bahan aktif'),qfmt(r.aiMg)+' '+T('毫克','mg','mg')) : '')+'</div>';
-  if (r.ppm>15) s+='<p class="warnline">'+T('超过 15 ppm：比上面越南和泰国资料里的 5–15 ppm 浓。','Over 15 ppm: stronger than the 5–15 ppm in the Vietnamese and Thai sources above.','Melebihi 15 ppm: lebih pekat daripada 5–15 ppm dalam sumber Vietnam dan Thailand di atas.')+'</p>';
   if (u==='ml'){
     if (r.perTank<1) s+='<p class="warnline">'+T('不到 1 毫升，量杯量不准。可以用小针筒量，或配大一点的水量。','Less than 1 mL can’t be measured well with a measuring cup. Use a small syringe, or mix more water.','Kurang 1 mL tidak dapat disukat dengan baik dengan cawan penyukat. Guna picagari kecil, atau campur lebih banyak air.')+'</p>';
   } else {
