@@ -157,5 +157,24 @@ check('GA mL mode 5 mL of 10 g/L in 20 L', gm && gm.ppm, 2.5, 1e-9);
 check('GA ppm mode 20 ppm alarm', !!ctx.gaCalc({pct:'10', ppm:'20', tank:'20'}).alarm, true);
 check('GA ppm mode 15 ppm no alarm', ctx.gaCalc({pct:'10', ppm:'15', tank:'20'}).alarm, null);
 check('no ppm, no alarm (g of a liquid)', ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'g', amt:'160', tank:'20'}).alarm, undefined);
+
+/* code review fixes */
+check('full-width digits read', ctx.num('\uFF11\uFF16'), 16);
+check('Chinese full stop as decimal', ctx.num('1\u30025'), 1.5);
+check('full-width comma thousands', ctx.num('1\uFF0C000'), 1000);
+check('Other powder, % blank: unit g', ctx.amtUnit('', ctx.chipForm({prod:'other', form:'powder'})), 'g');
+check('Other powder, % typed: same unit', ctx.pbzCalc({prod:'other', form:'powder', pct:'10', mode:'ml', amt:'200', tank:'16'}).unit, 'g');
+check('Other liquid default unit mL', ctx.amtUnit('', ctx.chipForm({prod:'other', form:'liquid'})), 'ml');
+check('strength problem: no label unit', ctx.strengthProblem('liquid', '', '25', ''), 'lu');
+check('strength problem: % over 100', ctx.strengthProblem('liquid', 'ww', '250', '1.1'), 'pct');
+check('strength problem: bad density', ctx.strengthProblem('liquid', 'ww', '25', '5'), 'dens');
+check('strength problem: g/L 250 fine', ctx.strengthProblem('liquid', 'gl', '250', ''), null);
+check('strength problem: powder 120%', ctx.strengthProblem('powder', '', '120', ''), 'pct');
+var tf=ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'20', lpt:'1.1', trees:'200'});
+check('tanks 1.1 L x 200 / 20 L = exactly 11', tf.tanks, 11); check('tanks up 11', tf.tanksUp, 11);
+check('half a tank rounds up to 1', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'20', lpt:'1', trees:'10'}).tanksUp, 1);
+check('more powder (g) than water is impossible', ctx.pbzCalc({prod:'p10', mode:'ml', amtU:'g', amt:'30000', tank:'20'}).impossible, true);
+check('normal powder amount not impossible', ctx.pbzCalc({prod:'p10', mode:'ml', amtU:'g', amt:'200', tank:'20'}).impossible, false);
+check('flow without L per tree still gives tank time', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'20', flowL:'5', flowS:'30'}).tankSec, 120, 1e-9);
 console.log((n - fails) + '/' + n + ' checks passed');
 process.exit(fails ? 1 : 0);
