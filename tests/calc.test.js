@@ -57,14 +57,30 @@ check('w/w with density amount', ctx.pbzCalc({prod:'other', pct:'25', form:'liqu
 check('density out of range', ctx.pbzCalc({prod:'other', pct:'25', form:'liquid', lu:'ww', dens:'5', ppm:'1000', tank:'20'}), null);
 check('density ignored for g/L', ctx.pbzCalc({prod:'other', pct:'250', form:'liquid', lu:'gl', dens:'5', ppm:'1000', tank:'20'}).perTank, 80);
 /* mL and litres: 40 mL of 250 g/L in 10 L = 1,000 ppm; scaled to a 200 L tank = 800 mL */
-var m = ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'40', wat:'10', tank:'200'});
-check('mL mode ppm', m.ppm, 1000); check('mL mode per tank', m.perTank, 800); check('mL mode per L', m.perL, 4);
-check('mL mode 10% powder 250 g in 20 L', ctx.pbzCalc({prod:'p10', mode:'ml', amt:'250', wat:'20', tank:'20'}).ppm, 1250);
-check('mL mode w/w weighed grams', ctx.pbzCalc({prod:'other', form:'liquid', lu:'ww', pct:'25', mode:'ml', amt:'80', wat:'20', tank:'20'}).ppm, 1000);
-check('mL mode low flag', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'10', wat:'10', tank:'20'}).low, true);
-check('mL mode ignores ppm box', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'40', wat:'10', ppm:'5000', tank:'20'}).ppm, 1000);
-check('mL mode needs water', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'40', tank:'20'}), null);
-check('ppm mode ignores mL boxes', ctx.pbzCalc({prod:'sc25', mode:'ppm', amt:'40', wat:'10', ppm:'1200', tank:'20'}).ppm, 1200);
+/* "By mL, L or g": amount per tank in the farmer's unit, water = the tank */
+var m = ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'ml', amt:'800', tank:'200'});
+check('mL mode ppm', m.ppm, 1000); check('mL mode per tank', m.perTank, 800); check('mL mode per L', m.perL, 4); check('mL mode unit', m.unit, 'ml');
+check('mL mode default unit for a liquid is mL', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'80', tank:'20'}).ppm, 1000);
+check('L unit: 0.8 L in 200 L = 1000 ppm', ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'l', amt:'0.8', tank:'200'}).ppm, 1000);
+check('L unit stored as mL', ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'l', amt:'0.8', tank:'200'}).perTank, 800);
+check('g for a powder: 250 g of 10% in 20 L', ctx.pbzCalc({prod:'p10', mode:'ml', amtU:'g', amt:'250', tank:'20'}).ppm, 1250);
+check('powder default unit is g', ctx.pbzCalc({prod:'p10', mode:'ml', amt:'250', tank:'20'}).unit, 'g');
+check('w/w liquid weighed in g', ctx.pbzCalc({prod:'other', form:'liquid', lu:'ww', pct:'25', mode:'ml', amtU:'g', amt:'80', tank:'20'}).ppm, 1000);
+var w = ctx.pbzCalc({prod:'other', form:'liquid', lu:'ww', pct:'25', mode:'ml', amtU:'ml', amt:'80', tank:'20'});
+check('w/w liquid in mL: no ppm', w.ppm, undefined); check('w/w liquid in mL: why', w.why, 'unit'); check('w/w liquid in mL still scales per L', w.perL, 4);
+check('w/w with density in mL', ctx.pbzCalc({prod:'other', form:'liquid', lu:'ww', pct:'25', dens:'1.1', mode:'ml', amtU:'ml', amt:'800', tank:'200'}).ppm, 1100, 1e-9);
+check('g/L liquid weighed in g: no ppm', ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'g', amt:'80', tank:'20'}).why, 'unit');
+check('powder measured in mL: no ppm', ctx.pbzCalc({prod:'p10', mode:'ml', amtU:'ml', amt:'80', tank:'20'}).why, 'unit');
+var np = ctx.pbzCalc({mode:'ml', amt:'800', tank:'200', lpt:'20', trees:'25'});
+check('no product: amounts still scale', np.prodPerTree, 80); check('no product: total', np.totalProd, 2000); check('no product: why', np.why, 'noprod'); check('no product: no a.i.', np.aiPerTree, undefined);
+check('mL mode low flag', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'20', tank:'20'}).low, true);
+check('mL mode ignores ppm box', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'80', ppm:'5000', tank:'20'}).ppm, 1000);
+check('mL mode needs the tank', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'40'}), null);
+check('mL mode needs an amount', ctx.pbzCalc({prod:'sc25', mode:'ml', tank:'20'}), null);
+check('mL mode: more product than water', ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'l', amt:'25', tank:'20'}).impossible, true);
+check('mL mode: unreadable typed strength gives nothing', ctx.pbzCalc({prod:'other', form:'liquid', lu:'gl', pct:'5000', mode:'ml', amt:'80', tank:'20'}), null);
+check('mL mode per tree with product', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'800', tank:'200', lpt:'20'}).aiPerTree, 20);
+check('ppm mode ignores mL boxes', ctx.pbzCalc({prod:'sc25', mode:'ppm', amt:'40', amtU:'g', ppm:'1200', tank:'20'}).ppm, 1200);
 check('strength g/L', ctx.strength('liquid','gl','250').pct, 25);
 check('strength plain % liquid is weighed', ctx.strength('liquid','ww','25').form, 'liqw');
 check('strength liquid no unit', ctx.strength('liquid','','25'), null);
@@ -81,8 +97,13 @@ check('GA3 liquid 40 g/L 10 ppm 20 L mL', ctx.gaCalc({form:'liquid', lu:'gl', pc
 check('GA3 liquid is mL', ctx.gaCalc({form:'liquid', lu:'gl', pct:'40', ppm:'10', tank:'20'}).form, 'liquid');
 check('GA3 liquid plain % weighed', ctx.gaCalc({form:'liquid', lu:'ww', pct:'4', ppm:'10', tank:'20'}).form, 'liqw');
 check('GA3 liquid no unit', ctx.gaCalc({form:'liquid', pct:'4', ppm:'10', tank:'20'}), null);
-check('GA3 mL mode: 2.5 mL of 40 g/L in 10 L = 10 ppm', ctx.gaCalc({form:'liquid', lu:'gl', pct:'40', mode:'ml', amt:'2.5', wat:'10', tank:'20'}).ppm, 10);
-check('GA3 mL mode scaled', ctx.gaCalc({form:'liquid', lu:'gl', pct:'40', mode:'ml', amt:'2.5', wat:'10', tank:'20'}).perTank, 5);
+check('GA3 mL mode: 5 mL of 40 g/L in 20 L = 10 ppm', ctx.gaCalc({form:'liquid', lu:'gl', pct:'40', mode:'ml', amtU:'ml', amt:'5', tank:'20'}).ppm, 10);
+check('GA3 mL mode amount kept', ctx.gaCalc({form:'liquid', lu:'gl', pct:'40', mode:'ml', amtU:'ml', amt:'5', tank:'20'}).perTank, 5);
+check('GA3 g mode: 1 g of 10% powder in 20 L = 5 ppm', ctx.gaCalc({form:'powder', pct:'10', mode:'ml', amtU:'g', amt:'1', tank:'20'}).ppm, 5);
+check('GA3 powder default unit g', ctx.gaCalc({pct:'10', mode:'ml', amt:'1', tank:'20'}).unit, 'g');
+check('GA3 mL mode mg a.i.', ctx.gaCalc({form:'liquid', lu:'gl', pct:'40', mode:'ml', amt:'5', tank:'20'}).aiMg, 200);
+check('GA3 no strength yet: why', ctx.gaCalc({form:'liquid', mode:'ml', amt:'5', tank:'20'}).why, 'noprod');
+check('GA3 liquid in g: why', ctx.gaCalc({form:'liquid', lu:'gl', pct:'40', mode:'ml', amtU:'g', amt:'5', tank:'20'}).why, 'unit');
 /* dates */
 var d = ctx.dayOf('2027-01-10');
 check('iso round trip', ctx.isoOf(d), '2027-01-10');
