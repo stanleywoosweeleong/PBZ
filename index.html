@@ -332,6 +332,7 @@ var U = {
   title: X('榴莲PBZ催花','PBZ Durian Flowering','Pembungaan Durian PBZ'),
   nav: [X('首页','Home','Utama'), X('步骤','Steps','Langkah'), X('计算','Calculator','Kira'), X('各国做法','Countries','Negara'), X('风险','Risks','Risiko')],
   src: X('来源','Sources','Sumber'),
+  src1: X('来源','Source','Sumber'),
   toast: X('新版本已准备好。','A new version is ready.','Versi baharu sudah sedia.'),
   refresh: X('刷新','Refresh','Muat semula'),
   updated: X('本版更新','This version','Versi ini'),
@@ -442,7 +443,7 @@ var COUNTRY = [
   { f:'flagTH', n:X('泰国','Thailand','Thailand'),
     rows:[
       X('<b>主要方法：叶面喷。</b>泰国榴莲几乎都是叶面喷；研究者说灌根少用，因为树会衰弱、恢复慢。','<b>Main method: leaf spray.</b> Thai durian is almost always sprayed; researchers say soil drenching is seldom used because trees decline or recover slowly.','<b>Kaedah utama: semburan daun.</b> Durian Thailand hampir selalu disembur; penyelidik berkata siraman tanah jarang diguna kerana pokok merosot atau lambat pulih.'),
-      X('<b>浓度：</b>1,000–1,500 ppm 有效成分。每 20 升水：10% 产品 200–300 克，15% 产品 130–200 克，25% 产品 80–120。补喷 500–700 ppm。','<b>Strength:</b> 1,000–1,500 ppm active ingredient. Per 20 L of water: 10% product 200–300 g, 15% product 130–200 g, 25% product 80–120. Follow-up spray 500–700 ppm.','<b>Kepekatan:</b> 1,000–1,500 ppm bahan aktif. Bagi 20 L air: produk 10% 200–300 g, produk 15% 130–200 g, produk 25% 80–120. Semburan susulan 500–700 ppm.'),
+      X('<b>浓度：</b>1,000–1,500 ppm 有效成分。每 20 升水：10% 产品 200–300 克，15% 产品 130–200 克，25% 产品 80–120 毫升。补喷 500–700 ppm。','<b>Strength:</b> 1,000–1,500 ppm active ingredient. Per 20 L of water: 10% product 200–300 g, 15% product 130–200 g, 25% product 80–120 mL. Follow-up spray 500–700 ppm.','<b>Kepekatan:</b> 1,000–1,500 ppm bahan aktif. Bagi 20 L air: produk 10% 200–300 g, produk 15% 130–200 g, produk 25% 80–120 mL. Semburan susulan 500–700 ppm.'),
       X('<b>时机：</b>收果后第二批梢半老时；泰国做法用于 8–15 年的树。','<b>Timing:</b> when the 2nd flush after harvest is half-mature; the Thai protocol is for 8–15-year-old trees.','<b>Masa:</b> bila pucuk ke-2 selepas tuai separuh matang; protokol Thailand untuk pokok 8–15 tahun.'),
       X('<b>试验结果：</b>尖竹汶研究中心（Chanee 品种）750–1,500 ppm：提早 14–45 天开花，花多 29–64%。另一试验（Chanee）500–1,000 ppm：没有提早，果梗变短、果挤、畸形、果皮有疤。尖竹汶近年一个试验：喷后一周下了约 50 毫米雨，PBZ 没有催出花。','<b>Trial results:</b> Chanthaburi research centre (Chanee) at 750–1,500 ppm: flowering 14–45 days earlier with 29–64% more flowers. Another trial (Chanee) at 500–1,000 ppm: no earlier flowering, but shorter fruit stalks, crowded and misshapen fruit and scarred skin. A later Chanthaburi trial: about 50 mm of rain fell in the week after spraying and PBZ brought no flowers.','<b>Keputusan ujian:</b> pusat penyelidikan Chanthaburi (Chanee) pada 750–1,500 ppm: berbunga 14–45 hari lebih awal dengan 29–64% lebih banyak bunga. Ujian lain (Chanee) pada 500–1,000 ppm: tidak lebih awal, tetapi tangkai buah lebih pendek, buah bersesak, cacat dan kulit berparut. Ujian Chanthaburi kemudian: kira-kira 50 mm hujan turun seminggu selepas sembur dan PBZ tidak mengeluarkan bunga.')
     ], src:[1,2,3,4] },
@@ -590,7 +591,7 @@ function srcBox(arr){
   if (!arr || !arr.length) return '';
   var a=[]; arr.forEach(function(n){ if (REFS[n] && a.indexOf(n)<0) a.push(n); }); a.sort(function(x,y){ return x-y; });
   if (!a.length) return '';
-  var s='<details class="srcd"><summary>'+L(U.src)+' '+a.join(' · ')+'</summary><ol class="rl">';
+  var s='<details class="srcd"><summary>'+L(a.length>1?U.src:U.src1)+' '+a.join(' · ')+'</summary><ol class="rl">';
   for (var i=0;i<a.length;i++) s+=refLi(a[i]);
   return s+'</ol></details>';
 }
