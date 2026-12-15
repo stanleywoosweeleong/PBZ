@@ -806,7 +806,16 @@ function planOut(){
 }
 
 /* ---------- CALCULATOR ---------- */
-var SPRAYERS = { pump:[100,200,500], knap:[16,20] };
+var TANKS = [16,200,1000];
+/* tank capacity: 16 L, 200 L, 1000 L or Custom (blank box). A stored size that is not a button shows as Custom. */
+function tankCustom(o){ var t=o.tank; return o.tankC==='1' || (t!==undefined && t!==null && String(t).trim()!=='' && TANKS.indexOf(num(t))<0); }
+function tankBlock(g, o, inId){
+  var cust=tankCustom(o), s='<div class="chips">';
+  TANKS.forEach(function(v){ s+=chip(g,v,v+' L',!cust && num(o.tank)===v); });
+  s+=chip(g,'custom',T('自己填','Custom','Isi sendiri'),cust)+'</div>';
+  if (cust) s+=numIn(inId,o.tank,T('升','L','L'));
+  return s;
+}
 var PPMS = [[1000,''],[1200,''],[1500,''],[500,'re'],[700,'re']];
 var LPTS = [7,10,18,20];
 function unitP(form){ return form==='liquid' ? T('毫升','mL','mL') : T('克','g','g'); }
@@ -885,12 +894,8 @@ function renderCalc(){
   PPMS.forEach(function(p){ s+=chip('ppm',p[0],(p[1]?T('补喷 ','Follow-up ','Susulan '):'')+qfmt(p[0]),num(C.ppm)===p[0],' small'); });
   s+='</div>'+numIn('ppmIn',C.ppm,'ppm')+'<p class="small">'+T('泰国和越南：1,000–1,500 ppm；越南官方：金枕、Ri6 用 1,200。补喷（喷后 1–2 周还抽梢）：500–700。','Thailand and Vietnam: 1,000–1,500 ppm; Vietnam’s official figure for Monthong and Ri6 is 1,200. Follow-up (still flushing 1–2 weeks later): 500–700.','Thailand dan Vietnam: 1,000–1,500 ppm; angka rasmi Vietnam untuk Monthong dan Ri6 ialah 1,200. Susulan (masih keluar pucuk 1–2 minggu kemudian): 500–700.')+'</p>'+srcBox([4,7,10]);
   }
-  s+='<span class="lbl">'+T('喷雾器','Sprayer','Penyembur')+'</span><div class="chips">'+
-    chip('sprayer','pump',IC.pump+T('过山泵','Power pump (过山泵)','Pam enjin'),C.sprayer==='pump')+
-    chip('sprayer','knap',IC.knap+T('背负式喷雾器','Knapsack','Penyembur galas'),C.sprayer==='knap')+'</div>';
-  s+='<label class="lbl" for="tankIn">'+T('你的药桶装多少升水','How many litres of water your tank holds','Berapa liter air dalam tangki anda')+'</label><div class="chips">';
-  (SPRAYERS[C.sprayer]||[16,20,100,200,500]).forEach(function(v){ s+=chip('tank',v,v+' L',num(C.tank)===v); });
-  s+='</div>'+numIn('tankIn',C.tank,T('升','L','L'));
+  s+='<label class="lbl" for="tankIn">'+T('你的药桶装多少升水','How many litres of water your tank holds','Berapa liter air dalam tangki anda')+'</label>';
+  s+=tankBlock('tank',C,'tankIn');
   s+='<label class="lbl" for="lptIn">'+T('每棵树喷多少升药水','Litres of spray per tree','Liter semburan sepokok')+'</label><div class="chips">';
   LPTS.forEach(function(v){ s+=chip('lpt',v,v+' L',num(C.lpt)===v,' small'); });
   s+='</div>'+numIn('lptIn',C.lpt,T('升 / 棵','L / tree','L / pokok'))+'<p class="small">'+T('越南调查：农户平均每棵 7–9.5 升；越南猫山王试验 10 升；泰国试验约 18–20 升（9 年树）。喷到叶两面湿、刚要滴下为止。','Vietnam survey: farmers averaged 7–9.5 L per tree; a Vietnamese Musang King trial used 10 L; Thai trials about 18–20 L (9-year-old trees). Spray until both leaf sides are wet, just before it drips.','Tinjauan Vietnam: purata petani 7–9.5 L sepokok; ujian Musang King di Vietnam 10 L; ujian Thailand kira-kira 18–20 L (pokok 9 tahun). Sembur sehingga kedua-dua belah daun basah, sebelum menitis.')+'</p>'+srcBox([9,13,3,6]);
@@ -913,9 +918,8 @@ function renderCalc(){
     chip('gppm',10,T('10 ppm 推梢','10 ppm flush','10 ppm pucuk'),num(G.ppm)===10,' small')+
     chip('gppm',15,T('15 ppm 推梢','15 ppm flush','15 ppm pucuk'),num(G.ppm)===15,' small')+'</div>'+numIn('gppmIn',G.ppm,'ppm');
   }
-  s+='<label class="lbl" for="gtankIn">'+T('你的药桶或喷雾器装多少升水','How many litres of water your tank or sprayer holds','Berapa liter air dalam tangki atau penyembur anda')+'</label><div class="chips">';
-  [16,20,200].forEach(function(v){ s+=chip('gtank',v,v+' L',num(G.tank)===v,' small'); });
-  s+='</div>'+numIn('gtankIn',G.tank,T('升','L','L'))+'</div><div id="gaOut"></div>';
+  s+='<label class="lbl" for="gtankIn">'+T('你的药桶或喷雾器装多少升水','How many litres of water your tank or sprayer holds','Berapa liter air dalam tangki atau penyembur anda')+'</label>';
+  s+=tankBlock('gtank',G,'gtankIn')+'</div><div id="gaOut"></div>';
   /* soil drench: information only */
   s+='<details><summary>'+IC.soil+'<span>'+T('为什么这里没有灌根计算','Why there is no soil-drench calculator','Kenapa tiada kalkulator siraman tanah')+'</span></summary><div class="in">'+
     '<p>'+T('泰国研究者说榴莲少用灌根，因为树会衰弱、恢复慢。越南资料说不要把 PBZ 施进土里：土里残留超过两年（约 28 个月），叶面喷的不到一年。','Thai researchers say soil drenching is seldom used on durian because trees decline or recover slowly. Vietnamese sources say not to put PBZ in the soil: residues last over two years (about 28 months) in soil, against under a year for leaf spraying.','Penyelidik Thailand berkata siraman tanah jarang diguna pada durian kerana pokok merosot atau lambat pulih. Sumber Vietnam berkata jangan letak PBZ dalam tanah: sisa kekal lebih dua tahun (kira-kira 28 bulan) dalam tanah, berbanding kurang setahun untuk semburan daun.')+'</p>'+
@@ -925,8 +929,8 @@ function renderCalc(){
   bindIns({pctIn:[C,'pct'],densIn:[C,'dens'],amtIn:[C,'amt'],ppmIn:[C,'ppm'],tankIn:[C,'tank'],lptIn:[C,'lpt'],flowLIn:[C,'flowL'],flowSIn:[C,'flowS'],tsecIn:[C,'treeSec'],treesIn:[C,'trees'],canIn:[C,'canopy'],gpctIn:[G,'pct'],gdensIn:[G,'dens'],gamtIn:[G,'amt'],gppmIn:[G,'ppm'],gtankIn:[G,'tank']});
   calcOut(); gaOut();
 }
-var CHIPKEY = { ppm:[C,'ppm'], tank:[C,'tank'], lpt:[C,'lpt'], gpct:[G,'pct'], gppm:[G,'ppm'], gtank:[G,'tank'] };
-var INOF = { ppm:'ppmIn', tank:'tankIn', lpt:'lptIn', gpct:'gpctIn', gppm:'gppmIn', gtank:'gtankIn' };
+var CHIPKEY = { ppm:[C,'ppm'], lpt:[C,'lpt'], gpct:[G,'pct'], gppm:[G,'ppm'] };
+var INOF = { ppm:'ppmIn', lpt:'lptIn', gpct:'gpctIn', gppm:'gppmIn' };
 function bindIns(m){
   Object.keys(m).forEach(function(id){ var el=document.getElementById(id); if(!el) return;
     el.oninput=function(){ m[id][0][m[id][1]]=el.value; save(); syncAll(); calcOut(); gaOut(); }; });
@@ -1137,7 +1141,10 @@ function onChip(e){
   if (g==='gmode'){ if (G.mode===v) return; G.mode=v; save(); keepScroll(renderCalc); return; }
   if (g==='gform'){ if ((G.form||'powder')===v) return; G.form=v; save(); keepScroll(renderCalc); return; }
   if (g==='glu'){ if (G.lu===v) return; G.lu=v; save(); keepScroll(renderCalc); return; }
-  if (g==='sprayer'){ if (C.sprayer===v) return; C.sprayer=v; C.tank=''; save(); keepScroll(renderCalc); return; }
+  if (g==='tank'||g==='gtank'){ var to=g==='tank'?C:G;
+    if (v==='custom'){ if (tankCustom(to)) return; to.tankC='1'; to.tank=''; }
+    else { if (!tankCustom(to) && num(to.tank)===num(v)) return; to.tankC=''; to.tank=v; }
+    save(); keepScroll(renderCalc); if (v==='custom'){ var ti=document.getElementById(g==='tank'?'tankIn':'gtankIn'); if (ti) ti.focus({preventScroll:true}); } return; }
   if (g==='pmode'){ P.mode=v; save(); keepScroll(renderSteps); return; }
   if (g==='pvar'){ P.v=v; save(); var els=document.querySelectorAll('.chip[data-g="pvar"]'); for (var i=0;i<els.length;i++) els[i].setAttribute('aria-pressed',els[i].getAttribute('data-v')===v?'true':'false'); planOut(); return; }
   if (CHIPKEY[g]){ CHIPKEY[g][0][CHIPKEY[g][1]]=v; save(); var inp=document.getElementById(INOF[g]); if (inp) inp.value=v; syncAll(); calcOut(); gaOut(); }
