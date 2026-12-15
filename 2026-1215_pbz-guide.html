@@ -384,10 +384,10 @@ var STEPS = [
          'Thailand: 8-24-24 atau 9-24-24, kg sepokok = separuh diameter kanopi dalam meter, jadi kanopi 8 m dapat 4 kg (halaman Kira mengiranya). Angka rasmi Vietnam: 100 g N, 300 g P₂O₅ dan 200 g K₂O sepokok (1:3:2). Dua minggu kemudian amalan Thailand menyembur 10-52-17, 0-42-56 atau 9-27-34 pada daun, ikut kadar label.'),
     src:[4,10] },
   { ic:'flushYoung',
-    t: X('喷后 1–2 周：还在抽新梢就补喷一次 500–700 ppm','1–2 weeks after spraying: if new leaves still flush, spray once more at 500–700 ppm','1–2 minggu selepas sembur: jika daun baharu masih keluar, sembur sekali lagi 500–700 ppm'),
-    d: X('这是泰国尖竹汶的做法。补喷用较低浓度，不要再用全量。',
-         'This is the Chanthaburi (Thailand) practice. Use the lower strength for the follow-up, not the full rate again.',
-         'Ini amalan Chanthaburi (Thailand). Guna kepekatan rendah untuk semburan susulan, bukan kadar penuh lagi.'),
+    t: X('喷后 1–2 周：枝头还冒新叶，就再喷一次 PBZ，浓度减到 500–700 ppm；没冒新叶就不用再喷','1–2 weeks after spraying: if the branch tips still push out new leaves, spray PBZ once more at a lower 500–700 ppm; if not, don’t spray again','1–2 minggu selepas sembur: jika hujung dahan masih keluar daun baharu, sembur PBZ sekali lagi pada kadar lebih rendah 500–700 ppm; jika tidak, jangan sembur lagi'),
+    d: X('PBZ 起作用的话，树会停止长新叶。喷后 1–2 周枝头还在冒出新的嫩叶，说明第一次的浓度可能不合这棵树的长势，或没喷均匀。这时再喷一次 PBZ，用较低的 500–700 ppm，不要再用全量。枝头没有新叶就不用补喷，照下一步走。这是泰国尖竹汶的做法。另一份泰国资料的做法是：喷后 20–30 天还在抽叶才再喷。',
+         'When PBZ works, the tree stops growing new leaves. If new young leaves still come out at the branch tips 1–2 weeks after spraying, the first strength may not have suited the tree’s vigour, or the spray didn’t cover well. Then spray PBZ once more at the lower 500–700 ppm, not the full rate again. If there are no new leaves at the tips, skip this and go on to the next step. This is the Chanthaburi (Thailand) practice. Another Thai source waits until leaves are still flushing 20–30 days after spraying before spraying again.',
+         'Bila PBZ berkesan, pokok berhenti mengeluarkan daun baharu. Jika daun muda baharu masih keluar di hujung dahan 1–2 minggu selepas sembur, kepekatan pertama mungkin tidak sesuai dengan kesuburan pokok, atau semburan tidak rata. Sembur PBZ sekali lagi pada kadar lebih rendah 500–700 ppm, bukan kadar penuh lagi. Jika tiada daun baharu di hujung dahan, langkau langkah ini dan teruskan ke langkah seterusnya. Ini amalan Chanthaburi (Thailand). Satu lagi sumber Thailand menunggu sehingga daun masih keluar 20–30 hari selepas sembur sebelum menyembur semula.'),
     src:[4] },
   { ic:'buds',
     t: X('干旱开始后 20–40 天出花芽：喷硝酸钾 1–1.5%，花芽约 0.5 厘米时拿掉塑料布，慢慢恢复浇水','20–40 days after the dry spell starts, flower buds appear: spray potassium nitrate 1–1.5%; remove the plastic when buds are about 0.5 cm and bring water back slowly','20–40 hari selepas musim kering bermula, kudup bunga keluar: sembur kalium nitrat 1–1.5%; buang plastik bila kudup kira-kira 0.5 cm dan siram semula perlahan-lahan'),
@@ -687,15 +687,15 @@ function readyOut(){
 }
 var EVT = [
   ['stopWater','dry',X('停水、排沟、清走覆盖物','Stop watering, drain ditches, clear the mulch','Henti siram, keringkan parit, buang sungkupan'),[8,10]],
-  ['mkp','jug',X('叶面喷 MKP 0.5%','Spray MKP 0.5% on the leaves','Sembur MKP 0.5% pada daun'),[11]],
+  ['mkp','jug',X('叶面喷 MKP（0-52-34）0.5%：每 20 升水 100 克','Spray MKP (0-52-34) at 0.5% on the leaves: 100 g per 20 L of water','Sembur MKP (0-52-34) 0.5% pada daun: 100 g bagi 20 L air'),[11]],
   ['plastic','dry',X('土干了就盖塑料布','Cover the root zone with plastic once the soil is dry','Tutup kawasan akar dengan plastik bila tanah kering'),[10]],
-  ['spray','spray',X('喷 PBZ（看“计算”页）','Spray PBZ (see the Calculator page)','Sembur PBZ (lihat halaman Kira)'),[4,10]],
-  ['feed','sack',X('施 8-24-24 或 9-24-24','Apply 8-24-24 or 9-24-24','Beri 8-24-24 atau 9-24-24'),[4]],
-  ['check','flushYoung',X('看有没有新梢；有就补喷 500–700 ppm','Check for new flush; if any, spray again at 500–700 ppm','Periksa pucuk baharu; jika ada, sembur semula 500–700 ppm'),[4]],
-  ['foliar','jug',X('叶面喷 10-52-17、0-42-56 或 9-27-34','Spray 10-52-17, 0-42-56 or 9-27-34 on the leaves','Sembur 10-52-17, 0-42-56 atau 9-27-34 pada daun'),[4]],
-  ['buds','buds',X('出花芽：喷硝酸钾 1–1.5%；花芽约 0.5 厘米拿掉塑料布','Buds: spray potassium nitrate 1–1.5%; remove the plastic at about 0.5 cm','Kudup: sembur kalium nitrat 1–1.5%; buang plastik pada kira-kira 0.5 cm'),[10,7]],
-  ['bloom','bloom',X('开花：前后喷钙硼','Bloom: calcium and boron before and after','Berbunga: kalsium dan boron sebelum dan selepas'),[7,25]],
-  ['feed2','sack',X('开花后约 14 天：NPK 2:1:1','About 14 days after bloom: NPK 2:1:1','Kira-kira 14 hari selepas berbunga: NPK 2:1:1'),[10]],
+  ['spray','spray',X('喷 PBZ 1,000–1,500 ppm，叶两面喷湿（每桶加多少看“计算”页）','Spray PBZ at 1,000–1,500 ppm, wetting both sides of the leaves (the Calculator page gives the amount per tank)','Sembur PBZ 1,000–1,500 ppm, basahkan kedua-dua belah daun (halaman Kira memberi jumlah setangki)'),[4,10]],
+  ['feed','sack',X('树下撒 8-24-24 或 9-24-24：每棵公斤数 = 树冠直径（米）的一半（“计算”页会算）','Spread 8-24-24 or 9-24-24 under the tree: kg per tree = half the canopy diameter in metres (the Calculator works it out)','Tabur 8-24-24 atau 9-24-24 di bawah pokok: kg sepokok = separuh diameter kanopi dalam meter (halaman Kira mengiranya)'),[4]],
+  ['check','flushYoung',X('看枝头有没有冒出新的嫩叶。有：再喷一次 PBZ，浓度减到 500–700 ppm（“计算”页按“补喷”）。没有：不用再喷。','Look at the branch tips for new young leaves. If there are some, spray PBZ once more at a lower 500–700 ppm (tap “Follow-up” on the Calculator page). If there are none, don’t spray again.','Lihat hujung dahan sama ada daun muda baharu keluar. Jika ada, sembur PBZ sekali lagi pada kadar lebih rendah 500–700 ppm (tekan “Susulan” di halaman Kira). Jika tiada, jangan sembur lagi.'),[4]],
+  ['foliar','jug',X('叶面喷高磷高钾肥：10-52-17、0-42-56 或 9-27-34 选一种，用量照标签','Spray a high-phosphorus, high-potassium foliar feed: one of 10-52-17, 0-42-56 or 9-27-34, at the label rate','Sembur baja daun tinggi fosforus dan kalium: salah satu 10-52-17, 0-42-56 atau 9-27-34, ikut kadar label'),[4]],
+  ['buds','buds',X('花芽出来时叶面喷硝酸钾（13-0-46）1–1.5%：每 20 升水 200–300 克。花芽约 0.5 厘米时拿掉塑料布，慢慢恢复浇水。','When flower buds appear, spray potassium nitrate (13-0-46) at 1–1.5%: 200–300 g per 20 L of water. When the buds are about 0.5 cm, remove the plastic and bring water back slowly.','Bila kudup bunga keluar, sembur kalium nitrat (13-0-46) 1–1.5%: 200–300 g bagi 20 L air. Bila kudup kira-kira 0.5 cm, buang plastik dan siram semula perlahan-lahan.'),[10,7]],
+  ['bloom','bloom',X('开花：开花前后叶面喷钙加硼，用量照标签','Bloom: spray calcium plus boron on the leaves before and after flowering, at the label rate','Berbunga: sembur kalsium dan boron pada daun sebelum dan selepas berbunga, ikut kadar label'),[7,25]],
+  ['feed2','sack',X('开花后约 14 天施肥：每棵氮 200 克、磷 100 克、钾 100 克（N:P:K 2:1:1）','About 14 days after bloom, fertilise: 200 g N, 100 g P₂O₅ and 100 g K₂O per tree (N:P:K 2:1:1)','Kira-kira 14 hari selepas berbunga, beri baja: 200 g N, 100 g P₂O₅ dan 100 g K₂O sepokok (N:P:K 2:1:1)'),[10]],
   ['harvest','basket',X('采收','Harvest','Tuai'),[]]
 ];
 function planOut(){
