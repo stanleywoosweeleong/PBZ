@@ -214,5 +214,26 @@ check('no fixed "under 2%" claim', html.indexOf('under 2%'), -1);
 check('no bare "Ready to spray"', html.indexOf("'Ready to spray'"), -1);
 check('GA3 mixer has the no-red-warning note', /noAlarmNote\('ga'\)/.test(html), true);
 
+/* round I: results that overflow are refused, nested values too; slow flow; exact counts */
+var BIG=new Array(301).join('9'), TINY='0.'+new Array(301).join('0')+'1';
+var ovc={prod:'other', form:'liquid', lu:'wv', pct:TINY, ppm:BIG, tank:'20'};
+check('overflow: raw result really has Infinity', ctx.pbzRaw(ovc).perL === Infinity, true);
+check('overflow: PBZ result refused', ctx.pbzCalc(ovc), null);
+check('overflow: GA3 result refused', ctx.gaCalc({form:'powder', lu:'pct', pct:TINY, ppm:BIG, tank:'20'}), null);
+check('finiteResult sees a nested Infinity', ctx.finiteResult({a:1, alarm:{maxPerTank:Infinity}}), false);
+check('finiteResult sees a nested NaN', ctx.finiteResult({a:1, alarm:{x:NaN}}), false);
+check('finiteResult passes normal numbers', ctx.finiteResult({a:1, alarm:{x:2}}), true);
+check('normal mix still works after the check', ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'20'}).perTank, 200);
+check('flow under 0.1 L a minute refused', ctx.testProblem({flowL:'1', flowS:'1000'}).k, 'flowLow');
+check('flow under 0.1 L a minute: no result', ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'20', flowL:'1', flowS:'1000'}), null);
+check('flow of 0.5 L a minute allowed', ctx.testProblem({flowL:'1', flowS:'120'}), null);
+check('intFmt 12345 exact', ctx.intFmt(12345), '12,345');
+check('intFmt 99999 exact', ctx.intFmt(99999), '99,999');
+check('cntFmt whole tanks exact', ctx.cntFmt(12345), '12,345');
+check('cntFmt part tanks', ctx.cntFmt(2.5), '2.5');
+check('trees shown with intFmt', /intFmt\(r\.trees\)/.test(html), true);
+check('1,816 described as a survey average', html.indexOf('It is a survey average, not a second danger line.') > 0, true);
+check('app-id marker in index.html', html.indexOf('<meta name="app-id" content="woo-pbz-guide">') > 0, true);
+
 console.log((n - fails) + '/' + n + ' checks passed');
 process.exit(fails ? 1 : 0);

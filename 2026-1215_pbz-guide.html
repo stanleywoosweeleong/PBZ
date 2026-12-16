@@ -2,6 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
+<meta name="app-id" content="woo-pbz-guide">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>榴莲PBZ催花 · PBZ Durian Flowering · Pembungaan Durian PBZ</title>
@@ -58,7 +59,7 @@ p{margin:.35rem 0}
 .icard .icb>p{margin:.4rem 0}.icard .icb>p:first-child{margin-top:0}.icard .icb>p:last-child{margin-bottom:0}
 .icard details.srcd{margin-top:.5rem}
 .lead{font-size:1.05rem}
-.src{font-size:.92em;color:var(--ink2);font-weight:600}
+.src{font-size:1em;color:var(--ink2);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .5rem}
 .chip{border:2px solid var(--sea);background:#fff;color:var(--sea2);font-family:inherit;font-weight:600;font-size:.95rem;line-height:1.25;padding:.55rem .75rem;border-radius:6px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;max-width:100%;text-align:left}
 .chip[aria-pressed="true"]{background:var(--sea);color:#fff}
@@ -664,6 +665,10 @@ function num(v){
   var n=Number(v); return isFinite(n)?n:NaN;
 }
 /* amounts: 4 significant figures, commas from 1,000 up, '<0.001' below 0.001, '–' if not a number */
+/* whole numbers (trees, tanks) shown exactly, with commas: 12,345 stays 12,345 */
+function intFmt(n){ return Number.isSafeInteger(n) ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '–'; }
+/* a count that may be whole (exact) or a fraction (4 significant figures) */
+function cntFmt(n){ return Number.isSafeInteger(n) ? intFmt(n) : qfmt(n); }
 function qfmt(n){ if(!isFinite(n)) return '–'; if (n===0) return '0'; if (Math.abs(n)<0.001) return '<0.001'; var v=Number(n.toPrecision(4)); if (Math.abs(v)>=1000) return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return String(v); }
 /* PBZ products: % active ingredient and whether it is weighed (powder or liqw, g) or measured (liquid, mL; only for a label in g/L or % w/v).
    25% SC holds 250 g of PBZ per litre, so 1 mL carries 0.25 g. */
@@ -726,12 +731,13 @@ function rangeProblem(o, keys){
 }
 /* spray gun output from a bucket test: litres caught in a number of seconds -> litres per second */
 function flowRate(l, s){ l=num(l); s=num(s); return (l>0&&s>0) ? l/s : 0; }
-/* What the bucket test works out to is checked as well as what was typed: more than 2 L a second (120 L a minute) is a slip,
+/* What the bucket test works out to is checked as well as what was typed: more than 2 L a second (120 L a minute), or less than 0.1 L a minute, is a slip,
    no spray gun puts out that much; and litres per tree worked out from the timing get the same 200 L limit as litres typed in. */
-var FLOWMAX = 2;
+var FLOWMAX = 2, FLOWMIN = 0.1/60;   /* less than 0.1 L a minute is also a slip: even a fine knapsack nozzle gives more */
 function testProblem(c){
   var flow=flowRate(c.flowL, c.flowS), tsec=num(c.treeSec);
   if (flow>FLOWMAX) return { k:'flow', max:FLOWMAX };
+  if (flow>0 && flow<FLOWMIN) return { k:'flowLow', min:FLOWMIN };
   if (!(num(c.lpt)>0) && flow>0 && tsec>0 && flow*tsec>LIMITS.lpt) return { k:'lptTest', max:LIMITS.lpt, v:flow*tsec };
   return null;
 }
@@ -740,7 +746,18 @@ function prodOf(c){
   if (c.prod==='other'){ var st=strength(c.form, c.lu, c.pct, c.dens); return st ? { pct:st.pct, form:st.form, dens:st.dens||0 } : null; }
   return null;
 }
-function pbzCalc(c){
+/* every number in a result, and in anything inside it (the alarm), must be a real finite number;
+   typed numbers are finite, but multiplying or dividing very big and very small ones can still give Infinity or NaN */
+function finiteResult(r){
+  if (!r || typeof r!=='object') return false;
+  for (var k in r){ if (!Object.prototype.hasOwnProperty.call(r,k)) continue; var v=r[k];
+    if (typeof v==='number' && !isFinite(v)) return false;
+    if (v && typeof v==='object' && !finiteResult(v)) return false; }
+  return true;
+}
+function pbzCalc(c){ var r=pbzRaw(c); return (r && finiteResult(r)) ? r : null; }
+function gaCalc(c){ var r=gaRaw(c); return (r && finiteResult(r)) ? r : null; }
+function pbzRaw(c){
   if (!c || rangeProblem(c, ['tank','trees','lpt','flowL','flowS','treeSec','canopy']) || testProblem(c)) return null;
   var p=prodOf(c), tank=num(c.tank), r;
   if (c.mode==='ml'){
@@ -773,7 +790,7 @@ function pbzCalc(c){
   return r;
 }
 /* the highest rate in the app's sourced country guides. PBZ: Thailand and Vietnam both top out at 1,500 ppm (refs 1, 4, 10);
-   1,816 ppm = average of the Tien Giang farmers who overused it (ref 9). GA3: 15 ppm = top of Vietnam's 10–15 ppm gibberellin (ref 8; source doesn't name the type, GA3 is the usual product, ref 54).
+   1,816 ppm = the average strength a survey of Tien Giang farmers reported (ref 9); shown only as a comparison, not as a danger line. GA3: 15 ppm = top of Vietnam's 10–15 ppm gibberellin (ref 8; source doesn't name the type, GA3 is the usual product, ref 54).
    Returns null when the mix is at or under the top rate. */
 var TOPRATE = { pbz:1500, ga:15 }, PBZ_OVERUSE = 1816;
 function strengthAlarm(kind, ppm, perTank){
@@ -784,7 +801,7 @@ function strengthAlarm(kind, ppm, perTank){
   return a;
 }
 /* GA3: product for a tank at a given strength. form defaults to powder (weighed), as before liquids were offered */
-function gaCalc(c){
+function gaRaw(c){
   if (!c || rangeProblem(c, ['tank'])) return null;
   var f=c.form||'powder', st=strength(f, c.lu, c.pct, c.dens), tank=num(c.tank);
   if (c.mode==='ml'){
@@ -845,6 +862,10 @@ if (FIRST_LAUNCH) LANG = 'zh';
    Numbers, units, ppm, mL/L and citations are kept as in English. */
 var XL = {
 vi: {
+"These numbers are too big or too small to work out. Check each box for an extra zero or a missing one.": "Các số này quá lớn hoặc quá nhỏ để tính. Hãy kiểm tra từng ô xem có gõ thừa hay thiếu số 0 không.",
+"Your bucket test works out to less than {0} L a minute, far less than a sprayer puts out. Check the litres and the seconds.": "Theo phép thử hứng nước của bạn, súng phun ra chưa tới {0} L mỗi phút, ít hơn hẳn mức một bình phun có thể ra. Kiểm tra lại số lít và số giây.",
+"With these numbers the product alone would weigh more than all the water in the tank. Check the % and the strength.": "Với các số này, riêng sản phẩm đã nặng hơn cả lượng nước trong bình. Kiểm tra lại % và nồng độ.",
+"For comparison, it is also above 1,816 ppm. That is the average strength a survey of farmers in Tiền Giang, Vietnam, reported, where 65% used more than the recommended strength. It is a survey average, not a second danger line.": "Để so sánh, mức này cũng cao hơn 1,816 ppm. Đó là nồng độ trung bình mà một khảo sát nông dân ở Tiền Giang, Việt Nam, ghi nhận, trong đó 65% dùng cao hơn nồng độ khuyến cáo. Đây là số trung bình của khảo sát, không phải một ngưỡng nguy hiểm thứ hai.",
 "With this % and density the product would hold more than 1,000 g per litre, which isn’t possible. Please check the label again.": "Với % và tỷ trọng này, sản phẩm sẽ chứa hơn 1,000 g mỗi lít, điều này không thể có. Vui lòng xem lại nhãn.",
 "That weighs more than all the water in the tank. Check the grams and the tank’s litres.": "Lượng thuốc này nặng hơn cả lượng nước trong bình. Kiểm tra lại số gam và số lít của bình.",
 "Your bucket test works out to more than {0} L a minute, far more than a spray gun puts out. Check the litres and the seconds.": "Theo phép thử hứng nước của bạn, súng phun ra hơn {0} L mỗi phút, nhiều hơn hẳn mức một súng phun có thể ra. Kiểm tra lại số lít và số giây.",
@@ -1062,7 +1083,6 @@ vi: {
 "Install on this computer": "Cài đặt trên máy tính này",
 "Install this app": "Cài đặt ứng dụng này",
 "It breaks down slowly in soil. A half-life is how long it takes for half the PBZ in the soil to go. Reported half-lives differ a lot because they were measured in different ways:": "Thuốc phân hủy chậm trong đất. Thời gian bán phân hủy là thời gian để một nửa lượng PBZ trong đất mất đi. Các con số được báo cáo chênh lệch nhiều vì được đo theo những cách khác nhau:",
-"It is also above the 1,816 ppm average of the Vietnamese farmers in Tiền Giang who overused PBZ; those orchards had the most residue in the soil.": "Mức này cũng cao hơn mức trung bình 1,816 ppm của các nhà vườn ở Tiền Giang đã dùng PBZ quá liều; những vườn đó có dư lượng trong đất cao nhất.",
 "It moves upward with the water in the wood (xylem). It is taken up mainly by the roots and much less by shoots and leaves. That is why PBZ in the soil acts more strongly and for longer, and is harder to undo.": "Thuốc di chuyển lên trên theo dòng nước trong gỗ (mạch gỗ, xylem). Thuốc được hấp thu chủ yếu qua rễ, còn qua đọt và lá thì ít hơn nhiều. Vì vậy PBZ trong đất tác động mạnh hơn, lâu hơn và khó khắc phục hơn.",
 "Keep PBZ out of ponds and streams": "Giữ PBZ tránh xa ao hồ và sông suối",
 "Key numbers": "Các con số chính",
@@ -1273,6 +1293,10 @@ vi: {
 "Đắk Lắk (Vietnam) reported products labelled “organic” or “biological” that listed no ingredients but contained Paclo. Farmers used them without knowing, on top of their normal PBZ spray, and overdosed. Buy only products whose label states the ingredients and amounts.": "Đắk Lắk (Việt Nam) ghi nhận có sản phẩm dán nhãn “hữu cơ” hoặc “sinh học” không ghi thành phần nhưng lại chứa Paclo. Bà con dùng mà không biết, cộng thêm lần phun PBZ bình thường, nên bị quá liều. Chỉ mua sản phẩm có nhãn ghi rõ thành phần và hàm lượng."
 },
 km: {
+"These numbers are too big or too small to work out. Check each box for an extra zero or a missing one.": "លេខទាំងនេះធំពេក ឬតូចពេក មិនអាចគណនាបាន។ សូមពិនិត្យប្រអប់នីមួយៗ ថាតើមានលេខ 0 លើស ឬខ្វះទេ។",
+"Your bucket test works out to less than {0} L a minute, far less than a sprayer puts out. Check the litres and the seconds.": "តាមការសាកល្បងដោយធុងទឹករបស់អ្នក កាំភ្លើងបាញ់ចេញតិចជាង {0} L ក្នុងមួយនាទី ដែលតិចជាងម៉ាស៊ីនបាញ់បញ្ចេញឆ្ងាយណាស់។ សូមពិនិត្យចំនួនលីត្រ និងវិនាទី។",
+"With these numbers the product alone would weigh more than all the water in the tank. Check the % and the strength.": "តាមលេខទាំងនេះ ផលិតផលតែមួយមុខធ្ងន់ជាងទឹកទាំងអស់ក្នុងធុង។ សូមពិនិត្យ % និងកំហាប់។",
+"For comparison, it is also above 1,816 ppm. That is the average strength a survey of farmers in Tiền Giang, Vietnam, reported, where 65% used more than the recommended strength. It is a survey average, not a second danger line.": "ដើម្បីប្រៀបធៀប វាក៏លើសពី 1,816 ppm ដែរ។ នោះជាកំហាប់មធ្យមដែលការស្ទង់មតិកសិករនៅខេត្ត Tiền Giang ប្រទេសវៀតណាម បានរាយការណ៍ ដែលក្នុងនោះ 65% ប្រើលើសកំហាប់ដែលណែនាំ។ វាជាតួលេខមធ្យមនៃការស្ទង់មតិ មិនមែនជាខ្សែគ្រោះថ្នាក់ទីពីរទេ។",
 "With this % and density the product would hold more than 1,000 g per litre, which isn’t possible. Please check the label again.": "ជាមួយ % និងដង់ស៊ីតេនេះ ផលិតផលនឹងមានលើសពី 1,000 g ក្នុងមួយលីត្រ ដែលមិនអាចទៅរួចទេ។ សូមពិនិត្យស្លាកម្តងទៀត។",
 "That weighs more than all the water in the tank. Check the grams and the tank’s litres.": "នោះធ្ងន់ជាងទឹកទាំងអស់ក្នុងធុង។ សូមពិនិត្យចំនួនក្រាម និងចំនួនលីត្ររបស់ធុង។",
 "Your bucket test works out to more than {0} L a minute, far more than a spray gun puts out. Check the litres and the seconds.": "តាមការសាកល្បងដោយធុងទឹករបស់អ្នក កាំភ្លើងបាញ់ចេញលើសពី {0} L ក្នុងមួយនាទី ដែលច្រើនជាងកាំភ្លើងបាញ់អាចបញ្ចេញបានឆ្ងាយណាស់។ សូមពិនិត្យចំនួនលីត្រ និងវិនាទី។",
@@ -1488,7 +1512,6 @@ km: {
 "Install on this computer": "ដំឡើងលើកុំព្យូទ័រនេះ",
 "Install this app": "ដំឡើងកម្មវិធីនេះ",
 "It breaks down slowly in soil. A half-life is how long it takes for half the PBZ in the soil to go. Reported half-lives differ a lot because they were measured in different ways:": "វាបំបែកយឺតៗក្នុងដី។ ពាក់កណ្តាលជីវិត គឺរយៈពេលដែល PBZ ពាក់កណ្តាលក្នុងដីបាត់ទៅ។ ពាក់កណ្តាលជីវិតដែលគេរាយការណ៍ខុសគ្នាច្រើន ព្រោះគេវាស់តាមវិធីខុសៗគ្នា៖",
-"It is also above the 1,816 ppm average of the Vietnamese farmers in Tiền Giang who overused PBZ; those orchards had the most residue in the soil.": "វាក៏លើសពីកម្រិតមធ្យម 1,816 ppm របស់កសិករវៀតណាមនៅ Tiền Giang ដែលបានប្រើ PBZ ហួសកម្រិតដែរ ចំការទាំងនោះមានសំណល់ក្នុងដីច្រើនជាងគេ។",
 "It moves upward with the water in the wood (xylem). It is taken up mainly by the roots and much less by shoots and leaves. That is why PBZ in the soil acts more strongly and for longer, and is harder to undo.": "វាផ្លាស់ទីឡើងលើតាមទឹកក្នុងសាច់ឈើ (xylem)។ វាត្រូវបានស្រូបចូលភាគច្រើនតាមឫស ហើយតិចជាងនេះច្រើនតាមត្រួយ និងស្លឹក។ នោះហើយជាមូលហេតុដែល PBZ ក្នុងដីមានឥទ្ធិពលខ្លាំងជាង និងយូរជាង ហើយពិបាកដោះស្រាយវិញជាង។",
 "Keep PBZ out of ponds and streams": "កុំឱ្យ PBZ ចូលស្រះ និងអូរ",
 "Key numbers": "តួលេខសំខាន់ៗ",
@@ -1752,10 +1775,13 @@ function rangeMsg(p){
   return TF('“{0}”最多 {1}。请检查有没有多打了 0。','“{0}” can be at most {1}. Check for an extra zero.','“{0}” paling banyak {1}. Semak jika ada sifar berlebihan.',[n, qfmt(p.max)+sp()+fieldUnit(p.k)]);
 }
 function impossibleMsg(r){
+  if (r.mode!=='ml' && r.unit==='g') return T('按这些数字，单是产品就比整桶水还重。请检查 % 和浓度。','With these numbers the product alone would weigh more than all the water in the tank. Check the % and the strength.','Dengan nombor ini, produk sahaja lebih berat daripada semua air dalam tangki. Semak % dan kepekatan.');
   if (r.mode!=='ml') return T('按这些数字，单是产品就比整个药桶还多。请检查 % 和浓度。','With these numbers the product alone would be more than the whole tank. Check the % and the strength.','Dengan nombor ini, produk sahaja melebihi isi tangki. Semak % dan kepekatan.');
   return r.unit==='g' ? T('产品比整桶水还重。请检查克数和药桶的水量。','That weighs more than all the water in the tank. Check the grams and the tank’s litres.','Itu lebih berat daripada semua air dalam tangki. Semak gram dan liter tangki.') : T('产品比整个药桶的水还多。请检查单位（毫升、升）和药桶的水量。','That is more product than the water in the whole tank. Check the unit (mL or L) and the tank’s litres.','Itu lebih banyak produk daripada air dalam seluruh tangki. Semak unit (mL atau L) dan liter tangki.');
 }
+function overflowMsg(){ return T('这些数字太大或太小，算不出来。请检查每一格有没有多打或少打了 0。','These numbers are too big or too small to work out. Check each box for an extra zero or a missing one.','Nombor ini terlalu besar atau terlalu kecil untuk dikira. Semak setiap kotak jika ada sifar berlebihan atau kurang.'); }
 function testMsg(p){
+  if (p.k==='flowLow') return TF('按你的接水测试，喷枪每分钟出水不到 {0} 升，喷枪不会这么少。请检查升数和秒数。','Your bucket test works out to less than {0} L a minute, far less than a sprayer puts out. Check the litres and the seconds.','Ujian baldi anda memberi kurang daripada {0} L seminit, jauh lebih sedikit daripada keluaran penyembur. Semak liter dan saat.',[qfmt(p.min*60)]);
   return p.k==='flow' ? TF('按你的接水测试，喷枪每分钟出水超过 {0} 升，喷枪出不了这么多。请检查升数和秒数。','Your bucket test works out to more than {0} L a minute, far more than a spray gun puts out. Check the litres and the seconds.','Ujian baldi anda memberi lebih {0} L seminit, jauh lebih banyak daripada keluaran pistol semburan. Semak liter dan saat.',[qfmt(p.max*60)]) : TF('按你的计时，每棵树要喷 {0} 升药水，超过 {1} 升。请检查接水测试和喷一棵树的秒数。','Your timing works out to {0} L of spray per tree, more than {1} L. Check the bucket test and the seconds to spray one tree.','Ujian masa anda memberi {0} L semburan sepokok, lebih daripada {1} L. Semak ujian baldi dan saat untuk sembur sepokok.',[qfmt(p.v), qfmt(p.max)]);
 }
 /* said under every result that has a ppm and no red warning, in both mixers */
@@ -2035,7 +2061,7 @@ function syncAll(){
     var els=document.querySelectorAll('#tab-calc .chip[data-g="'+g+'"]');
     for (var i=0;i<els.length;i++) els[i].setAttribute('aria-pressed', num(els[i].getAttribute('data-v'))===num(o[k])?'true':'false'); });
 }
-function secTxt(sec){ sec=Math.round(sec); if (sec<90) return sec+T(' 秒',' seconds',' saat'); var m=Math.floor(sec/60), r=sec%60; return m+T(' 分',' min',' minit')+(r?' '+r+T(' 秒',' s',' saat'):''); }
+function secTxt(sec){ if (!isFinite(sec) || sec<0) return '–'; sec=Math.round(sec); if (sec<90) return sec+T(' 秒',' seconds',' saat'); var m=Math.floor(sec/60), r=sec%60; return m+T(' 分',' min',' minit')+(r?' '+r+T(' 秒',' s',' saat'):''); }
 function flowInputs(){
   var s='<span class="lbl">'+T('喷枪出水量（用水桶计时测）','Spray gun output (bucket and stopwatch test)','Keluaran pistol semburan (ujian baldi dan jam randik)')+'</span>';
   s+='<label class="lbl" for="flowLIn" style="font-weight:600">'+T('桶里接到多少升水','Litres caught in the bucket','Liter air ditadah dalam baldi')+'</label>'+numIn('flowLIn',C.flowL,T('升','L','L'));
@@ -2073,7 +2099,7 @@ function alarmBox(kind, a, r){
   s+='<p class="at"><b>'+T('太浓了：这桶是 ','Too strong: this tank is ','Terlalu pekat: tangki ini ')+qfmt(a.ppm)+' ppm'+(kind==='ga'?' GA3':'')+'</b></p>';
   if (kind==='pbz'){
     s+='<p>'+TF('比泰国和越南的最高用量 1,500 ppm 高出 {0} ppm（多 {1}）。','That is {0} ppm ({1}) above the top rate used in Thailand and Vietnam, 1,500 ppm.','Itu {0} ppm ({1}) lebih tinggi daripada kadar tertinggi di Thailand dan Vietnam, 1,500 ppm.',[qfmt(a.over),pctTxt(a.pct)])+'</p>';
-    if (a.survey) s+='<p>'+T('也高过越南前江省用过头的农户平均 1,816 ppm；那些果园土里的残留最高。','It is also above the 1,816 ppm average of the Vietnamese farmers in Tiền Giang who overused PBZ; those orchards had the most residue in the soil.','Ia juga melebihi purata 1,816 ppm petani Vietnam di Tiền Giang yang guna berlebihan; kebun itu ada sisa paling banyak dalam tanah.')+'</p>';
+    if (a.survey) s+='<p>'+T('作个比较：它也高过 1,816 ppm。这是越南前江省一项农户调查报告的平均用量，那次调查里 65% 的农户超过建议浓度。这只是调查的平均数，不是另一条危险线。','For comparison, it is also above 1,816 ppm. That is the average strength a survey of farmers in Tiền Giang, Vietnam, reported, where 65% used more than the recommended strength. It is a survey average, not a second danger line.','Sebagai perbandingan, ia juga melebihi 1,816 ppm. Itu purata kepekatan yang dilaporkan oleh tinjauan petani di Tiền Giang, Vietnam, di mana 65% guna lebih daripada kepekatan disyorkan. Ia purata tinjauan, bukan garis bahaya kedua.')+'</p>';
   } else {
     s+='<p>'+TF('比资料里最高的赤霉素用量 15 ppm（越南，推新叶）高出 {0} ppm（多 {1}）。泰国治花梗短只用 5 ppm。','That is {0} ppm ({1}) above the highest gibberellin rate in the sources, 15 ppm (Vietnam, to push new leaves). Thailand uses only 5 ppm for short flower stalks.','Itu {0} ppm ({1}) lebih tinggi daripada kadar giberelin tertinggi dalam sumber, 15 ppm (Vietnam, untuk keluarkan daun baharu). Thailand hanya guna 5 ppm untuk tangkai bunga pendek.',[qfmt(a.over),pctTxt(a.pct)])+'</p>';
   }
@@ -2095,6 +2121,8 @@ function calcOut(){
   if (rp){ out.innerHTML='<div class="card result stop"><p><b>'+rangeMsg(rp)+'</b></p></div>'; return; }
   var tp=testProblem(C);
   if (tp){ out.innerHTML='<div class="card result stop"><p><b>'+testMsg(tp)+'</b></p></div>'; return; }
+  var raw=pbzRaw(C);
+  if (raw && !finiteResult(raw)){ out.innerHTML='<div class="card result stop"><p><b>'+overflowMsg()+'</b></p></div>'; return; }
   var r=pbzCalc(C);
   var sp = C.prod==='other' ? strengthProblem(C.form, C.lu, C.pct, C.dens) : null;
   if (!r){ out.innerHTML='<div class="card result empty"><p>'+(sp ? '<b>'+strengthMsg(sp)+'</b>' : (C.mode==='ml' ? T('选你的药桶装多少升水，再选 毫升、升 或 克，填一桶放多少产品，这里就会算出来。','Pick how many litres of water your tank holds, then mL, L or g and how much product goes into one tank, and the result shows here.','Pilih berapa liter air dalam tangki anda, kemudian mL, L atau g dan berapa produk dalam satu tangki, dan hasilnya dipaparkan di sini.') : T('选好产品（液剂要选标签怎么写浓度）、药桶装多少水和浓度，这里会算出每桶加多少。','Pick the product (for a liquid, also how the label gives the strength), how much water your tank holds and the ppm, and the amount per tank shows here.','Pilih produk (bagi cecair, juga cara label menulis kepekatan), berapa air dalam tangki anda dan ppm, dan jumlah setangki dipaparkan di sini.')))+'</p></div>'; return; }
@@ -2124,8 +2152,8 @@ function calcOut(){
     s+=line(T('一桶喷几棵','Trees per tank','Pokok setangki'),qfmt(r.treesPerTank));
     if (r.tankSec) s+=line(T('一桶喷完要','One tank lasts','Satu tangki habis dalam'),secTxt(r.tankSec));
     if (r.trees){
-      s+=line(TF('{0} 棵树共要','{0} trees need','{0} pokok perlu',[qfmt(r.trees)]),'<b>'+amtTxt(r.totalProd,u)+'</b>'+T('，药水 ',' of product in ',' produk dalam ')+qfmt(r.totalL)+T(' 升',' L of spray',' L semburan'));
-      s+=line(T('要配几桶','Tanks to mix','Tangki untuk dicampur'),qfmt(r.tanks)+(r.tanks!==r.tanksUp?(r.tanksUp===1?T('（1 桶，不用满）',' (1 tank, not full)',' (1 tangki, tidak penuh)'):TF('（即 {0} 桶，最后一桶不用满）',' (so {0} tanks, the last one not full)',' (jadi {0} tangki, yang terakhir tidak penuh)',[r.tanksUp])):''));
+      s+=line(TF('{0} 棵树共要','{0} trees need','{0} pokok perlu',[intFmt(r.trees)]),'<b>'+amtTxt(r.totalProd,u)+'</b>'+T('，药水 ',' of product in ',' produk dalam ')+qfmt(r.totalL)+T(' 升',' L of spray',' L semburan'));
+      s+=line(T('要配几桶','Tanks to mix','Tangki untuk dicampur'),cntFmt(r.tanks)+(r.tanks!==r.tanksUp?(r.tanksUp===1?T('（1 桶，不用满）',' (1 tank, not full)',' (1 tangki, tidak penuh)'):TF('（即 {0} 桶，最后一桶不用满）',' (so {0} tanks, the last one not full)',' (jadi {0} tangki, yang terakhir tidak penuh)',[intFmt(r.tanksUp)])):''));
     }
     if (r.aiPerM) s+=line(T('每米树冠的有效成分','Active ingredient per metre of canopy','Bahan aktif semeter kanopi'),qfmt(r.aiPerM)+' '+T('克','g','g')+'<br><span class="small">'+T('越南调查里农户平均 1.5–1.8 克/米，而其中很多人已超过建议浓度，所以这不是目标数字。','In the Vietnamese survey farmers averaged 1.5–1.8 g per metre, and many of them were above the recommended strength, so this is not a target.','Dalam tinjauan Vietnam purata petani 1.5–1.8 g semeter, dan ramai antara mereka melebihi kepekatan disyorkan, jadi ini bukan sasaran.')+'</span>'+srcBox([9]));
   }
@@ -2143,6 +2171,8 @@ function gaOut(){
   if (visibleKeys(G,'ga').some(function(k){ return unreadable(G[k]); })){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
   var grp=rangeProblem(G, ['tank']);
   if (grp){ out.innerHTML='<div class="card result stop"><p><b>'+rangeMsg(grp)+'</b></p></div>'; return; }
+  var graw=gaRaw(G);
+  if (graw && !finiteResult(graw)){ out.innerHTML='<div class="card result stop"><p><b>'+overflowMsg()+'</b></p></div>'; return; }
   var r=gaCalc(G);
   var gsp = strengthProblem(G.form||'powder', G.lu, G.pct, G.dens);
   if (!r){ out.innerHTML='<div class="card result empty"><p>'+(gsp ? '<b>'+strengthMsg(gsp)+'</b>' : G.mode==='ml' ? T('选药桶装多少升水，再选 毫升、升 或 克，填一桶放多少产品，就会算出来。','Pick how many litres of water the tank holds, then mL, L or g and how much product goes into one tank, and the result shows here.','Pilih berapa liter air dalam tangki, kemudian mL, L atau g dan berapa produk dalam satu tangki, dan hasilnya dipaparkan di sini.') : T('填好产品、药桶装多少升水和浓度，就会算出来。','Fill in the product, how many litres of water the tank holds and the ppm, and the amount shows here.','Isi produk, berapa liter air dalam tangki dan ppm, dan jumlahnya dipaparkan di sini.'))+'</p></div>'; return; }

@@ -1,11 +1,10 @@
-/* Self-updating service worker — template.
+/* Self-updating service worker.
 
    No version number to bump. The app opens instantly from the cache, then the
-   page sends "check": every shell file is re-fetched, the cache is refreshed,
-   and if index.html came back different every open window is sent "updated"
-   so it can show its "new version" toast.
-
-   Adapt three things: CACHE_PREFIX, CACHE and SHELL. */
+   page sends "check": index.html is re-fetched, and if it came back different
+   every shell file is downloaded and checked first, and only then are they all
+   saved together, so the saved app is never half old and half new. Every open
+   window is then sent "updated" so it can show its "new version" toast. */
 "use strict";
 
 var CACHE_PREFIX = "pbzguide-";        /* unique to THIS app — see activate */
@@ -25,6 +24,9 @@ var SHELL = [
 /* Only this app's own folder and own cache: several apps share the
    stanleywoosweeleong.github.io origin, and a plain cache lookup would search all of them. */
 var SCOPE = self.registration.scope;
+function abs(u){ return new URL(u, SCOPE).href; }
+var INDEX_URL = abs(INDEX);
+var SHELL_URLS = SHELL.map(abs);
 function fromCache(req){ return caches.open(CACHE).then(function(c){ return c.match(req); }); }
 
 function sameBytes(a, b){
@@ -34,71 +36,80 @@ function sameBytes(a, b){
   return true;
 }
 
-/* A good index.html names the app and ends with </html>. A cut-off download,
-   or a 200 page from a hotspot or Wi-Fi login screen, does neither, so it is
-   never stored in place of the app. (If the app title ever changes, change
-   APP_MARK too.) */
-var APP_MARK = "榴莲PBZ催花";
+/* A good index.html carries the app's permanent marker (or, in copies made
+   before the marker existed, the app's title) and ends with </html>. A cut-off
+   download, or a 200 page from a hotspot or Wi-Fi login screen, does neither,
+   so it is never saved in place of the app. The marker never changes, so the
+   title can. */
+var APP_ID = '<meta name="app-id" content="woo-pbz-guide">';
+var APP_TITLE = "榴莲PBZ催花";
 function looksLikeApp(buf){
   try {
     var t = new TextDecoder("utf-8").decode(buf);
-    return t.indexOf(APP_MARK) >= 0 && /<\/html>\s*$/i.test(t);
+    return (t.indexOf(APP_ID) >= 0 || t.indexOf(APP_TITLE) >= 0) && /<\/html>\s*$/i.test(t);
   } catch (err) { return false; }
 }
 
-/* Fetch one file past the HTTP cache and store it. Resolves "changed" when a
-   copy was already cached and the new one differs, "same" when it was stored,
-   "fail" on any error. Errors and non-200 responses leave the cache alone, so
-   a 404/503 can never replace the app. */
-/* On a weak orchard signal a download can hang. After 60 seconds it is
-   given up as "fail" (the cached app stays as it is), so a stuck request
-   doesn't hold up the next update check. Browsers without AbortController
-   just wait, as before. */
+/* Download one file past the HTTP cache. Resolves {url, buf, type}, or null on
+   any error, a non-200 answer, or (for index.html) a page that isn't the app.
+   Nothing is saved here. On a weak orchard signal a download can hang: after
+   TIMEOUT_MS it is given up (browsers without AbortController just wait). */
 var TIMEOUT_MS = 60000;
-function refresh(url){
+function download(url){
   var ctl = (typeof AbortController === "function") ? new AbortController() : null;
   var timer = ctl ? setTimeout(function(){ ctl.abort(); }, TIMEOUT_MS) : 0;
-  return fetchFresh(url, ctl).then(function(st){ clearTimeout(timer); return st; });
-}
-function fetchFresh(url, ctl){
-  return fetch(url, ctl ? { cache: "no-cache", signal: ctl.signal } : { cache: "no-cache" }).then(function(res){
-    if (!res || !res.ok) return "fail";
-    return caches.open(CACHE).then(function(c){
-      return c.match(url).then(function(old){
-        return Promise.all([
-          old ? old.arrayBuffer() : null,
-          res.clone().arrayBuffer()
-        ]).then(function(b){
-          if (url === INDEX && !looksLikeApp(b[1])) return "fail";
-          var changed = !!b[0] && !sameBytes(b[0], b[1]);
-          return c.put(url, res).then(function(){ return changed ? "changed" : "same"; });
-        });
-      });
+  var opts = ctl ? { cache: "no-cache", signal: ctl.signal } : { cache: "no-cache" };
+  return fetch(url, opts).then(function(res){
+    if (!res || res.status !== 200) return null;
+    return res.arrayBuffer().then(function(buf){
+      if (abs(url) === INDEX_URL && !looksLikeApp(buf)) return null;
+      return { url: abs(url), buf: buf, type: res.headers.get("Content-Type") || "" };
     });
-  }).catch(function(){ return "fail"; });
+  }).catch(function(){ return null; }).then(function(x){ clearTimeout(timer); return x; });
+}
+/* Download every file; resolves the list only if all of them came back good. */
+function downloadAll(urls){
+  return Promise.all(urls.map(download)).then(function(list){
+    return list.every(Boolean) ? list : null;
+  });
+}
+/* The one way any app shell file is written to the cache. index.html is
+   checked again here, so no path (install, update, first visit) can save a bad one. */
+function save(items){
+  for (var i = 0; i < items.length; i++)
+    if (items[i].url === INDEX_URL && !looksLikeApp(items[i].buf)) return Promise.resolve(false);
+  return caches.open(CACHE).then(function(c){
+    return Promise.all(items.map(function(it){
+      return c.put(it.url, new Response(it.buf, { status: 200, headers: it.type ? { "Content-Type": it.type } : {} }));
+    }));
+  }).then(function(){ return true; }, function(){ return false; });
+}
+function cachedBuf(url){
+  return fromCache(url).then(function(r){ return r ? r.arrayBuffer() : null; }).catch(function(){ return null; });
 }
 
-var OTHERS = SHELL.filter(function(u){ return u !== INDEX; });
-/* refresh every other shell file; resolves true only if none failed */
-function refreshOthers(){
-  return Promise.all(OTHERS.map(refresh)).then(function(st){ return st.indexOf("fail") < 0; });
-}
+var OTHERS = SHELL_URLS.filter(function(u){ return u !== INDEX_URL; });
 
 /* When the other files were last all re-checked, kept as a tiny entry in our
    own cache (a service worker has no localStorage). Icons, the manifest and
    og.png can change without index.html changing, so they are re-checked about
    once a day as well. */
 var DAY = 24 * 60 * 60 * 1000;
-var STAMP = new URL("./__last-full-check", self.registration.scope).href;
+var STAMP = abs("./__last-full-check");
 function lastFull(){
-  return caches.open(CACHE).then(function(c){ return c.match(STAMP); })
-    .then(function(r){ return r ? r.text().then(Number) : 0; }).catch(function(){ return 0; });
+  return fromCache(STAMP).then(function(r){ return r ? r.text().then(Number) : 0; }).catch(function(){ return 0; });
 }
+function markFull(ok){
+  return caches.open(CACHE).then(function(c){
+    return ok ? c.put(STAMP, new Response(String(Date.now()))) : c.delete(STAMP);
+  }).catch(function(){});
+}
+
 /* An install that brought a new index.html leaves this marker, so that once
    the new worker is active it can still tell open windows to offer a reload
    (the worker may be stopped between install and activate, so it is kept in
    the cache, not in a variable). */
-var PENDING = new URL("./__pending-update", self.registration.scope).href;
+var PENDING = abs("./__pending-update");
 function setPending(){
   return caches.open(CACHE).then(function(c){ return c.put(PENDING, new Response("1")); }).catch(function(){});
 }
@@ -112,17 +123,64 @@ function tellWindows(){
     list.forEach(function(c){ c.postMessage("updated"); });
   });
 }
-/* store a copy in our cache and keep the event alive until it is written */
-function keep(e, key, res){
-  e.waitUntil(caches.open(CACHE).then(function(c){ return c.put(key, res); }).catch(function(){}));
+
+/* Bring the saved app up to date, all or nothing.
+   Resolves "changed" (a new version was saved), "same" (no new version) or
+   "fail" (nothing new could be saved; the saved copy stays as it was).
+   If index.html changed but any other shell file failed, nothing is saved and
+   the next check tries again, so the saved app is always one whole version.
+   With no saved app at all, a good index.html is saved on its own so the app
+   still opens offline. */
+function update(){
+  return download(INDEX).then(function(ix){
+    if (!ix) return "fail";
+    return cachedBuf(INDEX_URL).then(function(old){
+      var changed = !!old && !sameBytes(old, ix.buf);
+      if (old && !changed){
+        return lastFull().then(function(t){
+          if (Date.now() - t <= DAY) return fillMissing().then(function(){ return "same"; });
+          return downloadAll(OTHERS).then(function(o){
+            if (!o) return markFull(false).then(function(){ return "same"; });
+            return save(o).then(markFull).then(function(){ return "same"; });
+          });
+        });
+      }
+      return downloadAll(OTHERS).then(function(o){
+        if (o) return save([ix].concat(o)).then(function(ok){
+          return markFull(ok).then(function(){ return ok ? (changed ? "changed" : "same") : "fail"; });
+        });
+        if (old) return markFull(false).then(function(){ return "fail"; });
+        return save([ix]).then(function(ok){ return markFull(false).then(function(){ return ok ? "same" : "fail"; }); });
+      });
+    });
+  });
+}
+/* only shell files missing from the cache (e.g. after an install that lost one) */
+function fillMissing(){
+  return caches.open(CACHE).then(function(c){
+    return Promise.all(OTHERS.map(function(u){
+      return c.match(u).then(function(hit){ return hit ? null : download(u).then(function(x){ return x ? save([x]) : null; }); });
+    }));
+  });
 }
 
-/* after a full re-check: record the time if every file came back; if any
-   failed, forget the time so the next check tries them all again */
-function markFull(ok){
-  return caches.open(CACHE).then(function(c){
-    return ok ? c.put(STAMP, new Response(String(Date.now()))) : c.delete(STAMP);
-  }).catch(function(){});
+/* Other pages and files fetched at run time are kept too, but only the newest
+   RUNTIME_MAX of them, so the cache can't grow without end (every ?query is a
+   separate entry). */
+var RUNTIME_MAX = 20;
+var KEEP = SHELL_URLS.concat([STAMP, PENDING]);
+function trim(c){
+  return c.keys().then(function(keys){
+    var extra = keys.filter(function(k){ return KEEP.indexOf(k.url) < 0; });
+    var drop = extra.slice(0, Math.max(0, extra.length - RUNTIME_MAX));
+    return Promise.all(drop.map(function(k){ return c.delete(k); }));
+  });
+}
+/* store a run-time copy and keep the event alive until it is written */
+function keep(e, key, res){
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    return c.put(key, res).then(function(){ return trim(c); });
+  }).catch(function(){}));
 }
 
 /* Small page shown when another page of this folder is opened offline and
@@ -136,23 +194,17 @@ function offlinePage(){
     '<p><a href="./" style="color:#3D6B1F">榴莲PBZ催花 · PBZ Durian Flowering · Pembungaan Durian PBZ</a></p></body></html>';
   return new Response(html, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
-/* only files not yet in the cache (e.g. after an install that lost one) */
-function fillMissing(){
-  return caches.open(CACHE).then(function(c){
-    return Promise.all(OTHERS.map(function(u){ return c.match(u).then(function(hit){ return hit ? null : refresh(u); }); }));
-  });
-}
 
 /* install: the app itself must be in the cache before this worker is allowed
-   to take over; if index.html can't be fetched, installing fails and the
-   browser simply tries again on the next visit. Safe to take over at once
-   because the cache name is stable. */
+   to take over; if index.html can't be fetched and none is saved, installing
+   fails and the browser simply tries again on the next visit. Safe to take over
+   at once because the cache name is stable. */
 self.addEventListener("install", function(e){
   e.waitUntil(
-    refresh(INDEX).then(function(st){
+    update().then(function(st){
       if (st === "changed") return setPending();
-      if (st === "fail") return fromCache(INDEX).then(function(hit){ if (!hit) throw new Error("index.html not cached"); });
-    }).then(refreshOthers).then(markFull).then(function(){ return self.skipWaiting(); })
+      return fromCache(INDEX_URL).then(function(hit){ if (!hit) throw new Error("index.html not cached"); });
+    }).then(function(){ return self.skipWaiting(); })
   );
 });
 
@@ -171,74 +223,63 @@ self.addEventListener("activate", function(e){
 });
 
 /* fetch:
-   - navigations  → the cached app, instantly; network only if nothing is cached
-   - same-origin  → cache first, then network, and cache what comes back
+   - the app's own page → the cached app, instantly; network only if nothing is
+     cached, and then saved only through save(), which checks it is the app
+   - other pages in this folder → network, then a saved copy, then an offline note
+   - other same-origin files → cache first, then network (newest 20 kept)
    - cross-origin → left alone (API calls etc. are the page's business)
    Freshness is handled by the "check" message, not here. */
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET") return;
-
-  var url;
-  try { url = new URL(req.url); } catch (err) { return; }
+  var url; try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
   if (req.url.indexOf(SCOPE) !== 0) return;
+  var bare = req.url.split(/[?#]/)[0];
+  var appPage = (bare === SCOPE || bare === INDEX_URL);
 
-  /* the app itself: the root of this folder and index.html */
-  var appPage = (req.url.split(/[?#]/)[0] === SCOPE || req.url.split(/[?#]/)[0] === SCOPE + "index.html");
   if (req.mode === "navigate" && !appPage){
-    /* any other page in this folder (e.g. the dated copy): network (saving a
-       good copy), then its own saved copy, then a short offline message */
     e.respondWith(
       fetch(req).then(function(res){
-        if (res && res.ok && res.type === "basic") keep(e, req.url.split(/[?#]/)[0], res.clone());
+        if (res && res.ok && res.type === "basic") keep(e, bare, res.clone());
         return res;
       }).catch(function(){
-        return fromCache(req.url.split(/[?#]/)[0]).then(function(hit){ return hit || offlinePage(); });
+        return fromCache(bare).then(function(hit){ return hit || offlinePage(); });
       })
     );
     return;
   }
   if (req.mode === "navigate"){
     e.respondWith(
-      fromCache(INDEX).then(function(hit){
+      fromCache(INDEX_URL).then(function(hit){
         if (hit) return hit;
         return fetch(req).then(function(res){
-          if (res.ok) keep(e, INDEX, res.clone());
+          if (res && res.status === 200)
+            e.waitUntil(res.clone().arrayBuffer().then(function(buf){
+              return save([{ url: INDEX_URL, buf: buf, type: res.headers.get("Content-Type") || "" }]);
+            }).catch(function(){}));
           return res;
         }).catch(offlinePage);
       })
     );
     return;
   }
-
   e.respondWith(
     fromCache(req).then(function(hit){
       if (hit) return hit;
       return fetch(req).then(function(res){
-        if (res && res.status === 200 && res.type === "basic") keep(e, req, res.clone());
+        if (res && res.status === 200 && res.type === "basic" && SHELL_URLS.indexOf(bare) < 0) keep(e, req, res.clone());
         return res;
       });
     })
   );
 });
 
-/* "check" from a page: fetch only index.html. If it changed, refresh the
-   other shell files too (a new deploy) and tell every open window so each can
-   offer a reload. Otherwise re-check the other files if that hasn't been done
-   for a day, or else just fill in any file missing from the cache.
-   Several open windows can ask at once; they all share one run. */
+/* "check" from a page: see update(). Several open windows can ask at once;
+   they all share one run. */
 var running = null;
 function check(){
-  return refresh(INDEX).then(function(st){
-    if (st === "changed"){
-      return refreshOthers().then(markFull).then(tellWindows);
-    }
-    return lastFull().then(function(t){
-      if (Date.now() - t > DAY) return refreshOthers().then(markFull);
-      return fillMissing();
-    });
-  });
+  return update().then(function(st){ if (st === "changed") return tellWindows(); });
 }
 self.addEventListener("message", function(e){
   if (e.data !== "check") return;

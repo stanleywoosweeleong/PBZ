@@ -6,11 +6,15 @@ Live: https://stanleywoosweeleong.github.io/PBZ/
 
 ## Files
 - `index.html` – the whole app (text, drawings, logic)
-- `sw.js` – offline copy that updates itself (a new `index.html` is only saved if it names the app and ends with `</html>`, so a cut-off download or a Wi-Fi login page can't replace it; a download that hangs is given up after 60 seconds and the saved app stays); looks only in its own cache (`pbzguide-shell`) and its own folder, so it never touches the other apps on this address
+- `sw.js` – offline copy that updates itself. A new `index.html` is only saved if it carries the app's permanent marker `<meta name="app-id" content="woo-pbz-guide">` (older copies: the title) and ends with `</html>`, so a cut-off download or a Wi-Fi login page can't replace it; every path that saves `index.html` goes through the same check. An update downloads and checks every shell file first and saves them all together, or none, so the saved app is never half old and half new. A download that hangs is given up after 60 seconds. Other files saved at run time are capped at the newest 20. It looks only in its own cache (`pbzguide-shell`) and its own folder, so it never touches the other apps on this address
 - `manifest.webmanifest` (own id `/PBZ/`), `icons/pbz-*`, `og.png` – install icons and WhatsApp preview picture
 - `2026-1215_pbz-guide.html` – dated copy of this version
-- `tests/calc.test.js` – calculator and planner checks, not part of the app; run `node tests/calc.test.js` before pushing a change to the calculator
-- `tests/i18n.test.js` – checks that every English sentence has a Vietnamese and a Khmer entry (an edited English sentence otherwise shows in English); run `node tests/i18n.test.js` after changing any text
-
+- `tests/` – checks, not part of the app (`npm install`, then `npm test`):
+  - `calc.test.js` – calculator and planner answers, limits, and numbers too big or small to work out
+  - `i18n.test.js` – every English sentence has a Vietnamese and a Khmer entry (an edited English sentence otherwise shows in English); run after changing any text
+  - `sw.test.js` – the offline copy: install, opening offline, all-or-nothing updates, login pages and cut-off downloads refused, time limit, cache cap
+  - `ui.test.js` – the page in a simulated browser: language switch, calculator warnings, broken saved data, update bar and opening offline with the real `sw.js`
+  - `e2e.js` – the same kind of checks in real headless Chromium (`npm run test:browser` after `npx playwright install chromium`)
+- `.github/workflows/test.yml` – runs all of the above on GitHub on every push
 ## After every change
 Just push. There is no version number to bump. GitHub Pages takes a minute or two to publish; installed copies open instantly from the saved version and show a "new version is ready" bar with a Refresh button once the new `index.html` has been downloaded.
