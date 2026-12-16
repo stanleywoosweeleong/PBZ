@@ -22,6 +22,8 @@
 :root{--paper:#FBF8F1;--card:#FFFDF8;--ink:#161616;--ink2:#2E2E2E;--line:#CFC6B4;--sea:#3D6B1F;--sea2:#2C5115;--kelp:#7A5320;--go:#1B6E2A;--gobg:#E3F2E1;--warn:#8A5A00;--warnbg:#FFF1CC;--stop:#A3201B;--stopbg:#FBE1DE;--skip:#3B3B3B;--skipbg:#ECE8E0;--fs:18px}
 html.fs1{--fs:20px}html.fs2{--fs:22px}
 html{font-size:var(--fs)}
+/* stop iPhone double-tap zoom on quick taps; pinch-zoom still works */
+html,body,button,a,summary,label,input,textarea,nav,header,[role=button]{touch-action:manipulation}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
 body{font:500 1rem/1.45 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
