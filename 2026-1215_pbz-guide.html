@@ -122,6 +122,18 @@ nav button[aria-current="page"]{color:var(--sea2);background:#E6F0DC}
 #langpick[hidden]{display:none}
 /* Khmer: script fonts first (from the Tiger Stripe app); Khmer letters are tall, so a little more line spacing */
 html[lang=km] body{font-family:"Khmer UI","Leelawadee UI","Noto Sans Khmer","Khmer OS System","Khmer OS","Khmer Sangam MN",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+/* Khmer reading tune: Khmer letters look small at the same px and stack marks above and below, so text is 10% larger with taller lines; header and nav keep their old pixel size so they stay on one line */
+html[lang=km]{font-size:calc(var(--fs)*1.1)}
+html[lang=km] body{line-height:1.75}
+html[lang=km] h1,html[lang=km] h2,html[lang=km] h3,html[lang=km] .chip,html[lang=km] button,html[lang=km] .big,html[lang=km] .keys b,html[lang=km] input,html[lang=km] textarea{line-height:1.55}
+html[lang=km] h2,html[lang=km] h3{font-weight:600}
+html[lang=km] header h1{font-size:1rem;line-height:1.5}
+html[lang=km] nav button{font-size:.865rem;line-height:1.5}
+/* Vietnamese reading tune: stacked accents (ệ, ở, ữ) need room, so taller lines and a Latin-first font list */
+html[lang=vi] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;line-height:1.6}
+html[lang=vi] h1,html[lang=vi] h2,html[lang=vi] h3,html[lang=vi] .chip,html[lang=vi] button,html[lang=vi] .big,html[lang=vi] .keys b,html[lang=vi] input,html[lang=vi] textarea{line-height:1.4}
+html[lang=vi] nav button{line-height:1.35}
+#langpick [lang=vi]{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
 #langpick [lang=km]{font-family:"Khmer UI","Leelawadee UI","Noto Sans Khmer","Khmer OS System","Khmer OS","Khmer Sangam MN",sans-serif}
 #langpick:focus{outline:0}
 #langpick img{width:96px;height:96px;border-radius:18px;flex:none}
