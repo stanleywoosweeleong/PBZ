@@ -50,6 +50,8 @@ var fails = 0, n = 0;
 /* Khmer text in this app uses the same digits as the rest of the app (0–9) */
 var kd = Object.keys(XL.km).filter(function(k){ return /[០-៩]/.test(XL.km[k]); });
 n++; if (kd.length){ fails++; console.log('FAIL km entries with Khmer digits: ' + kd.length); }
+/* Stanley: the trade name is spelled "Cultar" only */
+n++; if (/cutlar/i.test(html)){ fails++; console.log('FAIL the misspelling Cutlar is in index.html'); }
 /* keys that no English string uses any more: usually an English sentence that was edited (warning only) */
 ['vi', 'km'].forEach(function(lang){
   var stale = Object.keys(XL[lang]).filter(function(k){ return !en.has(k); });
