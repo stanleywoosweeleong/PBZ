@@ -12,7 +12,8 @@
     12 the larger-text button (no sideways scrolling on any page)
    What still needs a real phone: the app installed on the home screen in airplane mode,
    the phone's own system text size, the native share sheet and install prompt, and how
-   long iPhone Safari keeps saved data. */
+   long iPhone Safari keeps saved data. On the iPhone run, "no network" means the server
+   stops answering, because WebKit under Playwright refuses every page load in its own offline mode. */
 var http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 var pw = require('playwright');
 var ROOT = path.join(__dirname, '..');
@@ -22,11 +23,12 @@ function check(name, ok, extra){ n++; name = TAG + name; if (!ok){ fails++; cons
 var TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 var override = {};   /* path -> body, to pretend a new version was published */
 var broken = {};     /* path -> true: the connection drops while sending it */
+var down = false;    /* true: every connection drops, as if the phone had no signal */
 var server = http.createServer(function(req, res){
   var p = decodeURIComponent(req.url.split('?')[0]);
   if (p.indexOf('/PBZ/') !== 0){ res.writeHead(404); return res.end(); }
   var rel = p.slice(5) || 'index.html';
-  if (broken[rel]){ req.socket.destroy(); return; }
+  if (down || broken[rel]){ req.socket.destroy(); return; }
   if (override[rel] !== undefined){ res.writeHead(200, { 'Content-Type': TYPES[path.extname(rel)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); return res.end(override[rel]); }
   var f = path.join(ROOT, rel);
   if (f.indexOf(ROOT) !== 0 || !fs.existsSync(f) || !fs.statSync(f).isFile()){ res.writeHead(404); return res.end('Not found'); }
@@ -45,7 +47,7 @@ var RUNS = [
 ];
 
 async function suite(run, BASE){
-  TAG = run.tag; override = {}; broken = {};
+  TAG = run.tag; override = {}; broken = {}; down = false;
   var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pbz-e2e-'));
   var engine = pw[run.engine];
   var ctx = await engine.launchPersistentContext(dir, run.opts);
@@ -58,9 +60,13 @@ async function suite(run, BASE){
     return page.evaluate(function(t){ return caches.open('pbzguide-shell').then(function(c){ return c.match('./index.html'); })
       .then(function(r){ return r ? r.text() : ''; }).then(function(s){ return s.indexOf(t) >= 0; }); }, tag);
   }
+  /* No network. Chromium: the browser's own offline switch. WebKit under Playwright
+     refuses every page load while that switch is on, even one the offline copy would
+     answer, so there the server stops answering instead (the same as no signal). */
+  async function noNetwork(on){ if (run.engine === 'webkit') down = on; else await ctx.setOffline(on); }
   /* open the app again with the network off; resolves true, or the browser's error */
   async function reopenOffline(){
-    await ctx.setOffline(true);
+    await noNetwork(true);
     return page.reload().then(function(){ return true; }, function(e){
       return page.goto(BASE).then(function(){ return true; }, function(e2){ return String(e2.message).split('\n')[0]; });
     });
@@ -170,7 +176,7 @@ async function suite(run, BASE){
   check('2 offline reopen: the app opens in English on the calculator', off2 === true && (await page.textContent('#langbtn')) === 'EN' && await page.isVisible('#tab-calc'), off2);
   if (off2 === true){ await typeIn('ppmIn', '1000');
     check('2 offline: the calculator still works', /mL/.test(await out()) && !/Infinity|NaN/.test(await out()), await out()); }
-  await ctx.setOffline(false);
+  await noNetwork(false);
   if (off2 !== true){ await page.goto(BASE); await tab('calc'); }
 
   /* 4 + 6. a new version arrives while the calculator is in use; inputs survive the reload */
@@ -194,7 +200,7 @@ async function suite(run, BASE){
   check('5 cut-off update: saved app is still the whole old version', await savedIndexHas('e2e version 2') && !(await savedIndexHas('e2e version 3')));
   var off5 = await reopenOffline();
   check('5 cut-off update: app still opens offline', off5 === true && await page.isVisible('#nav'), off5);
-  await ctx.setOffline(false);
+  await noNetwork(false);
   if (off5 !== true) await page.goto(BASE);
   delete broken['og.png'];
   var toast5 = await askForUpdate();
@@ -226,7 +232,7 @@ async function suite(run, BASE){
   await ctx.close();
   ctx = await engine.launchPersistentContext(dir, run.opts);
   page = ctx.pages()[0] || await ctx.newPage();
-  await ctx.setOffline(true);
+  await noNetwork(true);
   var opened = await page.goto(BASE).then(function(){ return true; }, function(e){ return String(e.message).split('\n')[0]; });
   check('3 browser closed and reopened offline: the app opens', opened === true && await page.isVisible('#nav'), opened);
   check('3 reopened: language and typed number remembered', opened === true && (await page.textContent('#langbtn')) === 'EN' && (await page.inputValue('#ppmIn').catch(function(){ return ''; })) === '1000');
