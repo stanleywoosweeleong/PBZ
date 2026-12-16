@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>榴莲PBZ催花 · PBZ Durian Flowering · Pembungaan Durian PBZ</title>
-<meta name="description" content="榴莲用 PBZ（多效唑 / Cultar）催花：泰国、越南、柬埔寨、老挝的做法，浓度计算、排日期、用多了怎么办。Durian flower induction with PBZ (paclobutrazol): Thai, Vietnamese, Cambodian and Lao practice, mixing calculator, season planner, overuse risks. By Woo Brothers.">
+<meta name="description" content="榴莲用 PBZ（多效唑 / Cultar）催花：泰国、越南、柬埔寨的做法（找不到老挝的资料），浓度计算、排日期、用多了怎么办。Durian flower induction with PBZ (paclobutrazol): Thai, Vietnamese and Cambodian practice (no Lao guide was found), mixing calculator, season planner, overuse risks. By Woo Brothers.">
 <meta name="theme-color" content="#3D6B1F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="榴莲PBZ催花 · PBZ Durian Flowering">
@@ -716,6 +716,14 @@ function byAmount(amt, u, tank, p){
   else r.why = p ? 'unit' : 'noprod';
   return r;
 }
+/* sensible upper limits for typed numbers, so a slip (an extra zero) is caught instead of giving a wild result; trees must be whole */
+var LIMITS = { tank:10000, trees:100000, lpt:200, flowL:100, flowS:600, treeSec:1800, canopy:30 };
+function rangeProblem(o, keys){
+  for (var i=0;i<keys.length;i++){ var k=keys[i], v=num(o[k]); if (!LIMITS[k] || !(v>0)) continue;
+    if (k==='trees' && v%1!==0) return { k:k, whole:true };
+    if (v>LIMITS[k]) return { k:k, max:LIMITS[k] }; }
+  return null;
+}
 /* spray gun output from a bucket test: litres caught in a number of seconds -> litres per second */
 function flowRate(l, s){ l=num(l); s=num(s); return (l>0&&s>0) ? l/s : 0; }
 function prodOf(c){
@@ -724,7 +732,7 @@ function prodOf(c){
   return null;
 }
 function pbzCalc(c){
-  if (!c) return null;
+  if (!c || rangeProblem(c, ['tank','trees','lpt','flowL','flowS','treeSec','canopy'])) return null;
   var p=prodOf(c), tank=num(c.tank), r;
   if (c.mode==='ml'){
     if (c.prod==='other' && !p && String(c.pct||'').trim()!=='') return null;   /* a strength was typed but can't be read: don't guess */
@@ -768,7 +776,7 @@ function strengthAlarm(kind, ppm, perTank){
 }
 /* GA3: product for a tank at a given strength. form defaults to powder (weighed), as before liquids were offered */
 function gaCalc(c){
-  if (!c) return null;
+  if (!c || rangeProblem(c, ['tank'])) return null;
   var f=c.form||'powder', st=strength(f, c.lu, c.pct, c.dens), tank=num(c.tank);
   if (c.mode==='ml'){
     if (!st && String(c.pct||'').trim()!=='') return null;   /* a strength was typed but can't be read */
@@ -780,6 +788,7 @@ function gaCalc(c){
   var ppm=num(c.ppm);
   if (!(ppm>0 && tank>0)) return null;
   var g={ perTank: ppm*tank/(st.pct*10), aiMg: ppm*tank, perL: ppm/(st.pct*10), ppm:ppm, form:st.form, dens:st.dens||0, mode:'ppm', unit:(st.form==='liquid'?'ml':'g') };
+  g.impossible = g.perTank >= tank*1000;
   g.alarm=strengthAlarm('ga', ppm, g.perTank);
   return g;
 }
@@ -827,6 +836,16 @@ if (FIRST_LAUNCH) LANG = 'zh';
    Numbers, units, ppm, mL/L and citations are kept as in English. */
 var XL = {
 vi: {
+"Indonesia": "Indonesia",
+"Philippines": "Philippines",
+"Sri Lanka": "Sri Lanka",
+"Tank litres": "Số lít của bình",
+"Seconds to spray one tree": "Số giây phun một cây",
+"Canopy width": "Đường kính tán",
+"“{0}” must be a whole number, for example 12.": "“{0}” phải là số nguyên, ví dụ 12.",
+"“{0}” can be at most {1}. Check for an extra zero.": "“{0}” tối đa là {1}. Hãy kiểm tra xem có gõ thừa số 0 không.",
+"No red warning only means the strength is within the Thai and Vietnamese range. It doesn’t check the total each tree gets, the total after a follow-up spray, or your product’s label. Spray each tree at most once a year (a follow-up only as in step 8).": "Không có cảnh báo đỏ chỉ có nghĩa là nồng độ nằm trong khoảng của Thái Lan và Việt Nam. Ứng dụng không kiểm tra tổng lượng mỗi cây nhận được, tổng lượng sau lần phun bổ sung, hay nhãn sản phẩm của bạn. Mỗi cây chỉ phun PBZ tối đa một lần mỗi năm (phun bổ sung chỉ như ở bước 8).",
+"The app counts the tank’s litres as the whole spray. At Thai and Vietnamese strengths the product is under 2% of it, so counting the water before or after adding it changes the amount very little.": "Ứng dụng tính số lít của bình là toàn bộ lượng thuốc phun. Ở nồng độ của Thái Lan và Việt Nam, sản phẩm chiếm chưa tới 2%, nên tính theo nước trước hay sau khi cho sản phẩm vào thì lượng thay đổi rất ít.",
 "Malaysian durian fruits twice a year, but no source supports spraying PBZ for both seasons. Thai and Vietnamese guides spray once per crop, and their trees bear one crop a year; Indonesia’s Ministry of Agriculture says at least 2 years apart; in an Australian mango trial, the same soil dose two years in a row tended to lower yields. So spray each tree at most once a year, and let the other season flower naturally. The details are on the Steps page.": "Sầu riêng ở Malaysia ra trái hai vụ một năm, nhưng không có nguồn nào ủng hộ phun PBZ cho cả hai vụ. Hướng dẫn của Thái Lan và Việt Nam phun một lần cho mỗi vụ, và cây ở đó chỉ cho một vụ mỗi năm; Bộ Nông nghiệp Indonesia nói phải cách nhau ít nhất 2 năm; trong một thử nghiệm xoài ở Úc, bón cùng liều vào đất hai năm liền có xu hướng làm giảm năng suất. Vì vậy mỗi cây chỉ phun nhiều nhất một lần mỗi năm, và để vụ còn lại ra hoa tự nhiên. Chi tiết có ở trang Các bước.",
 "One spray": "Phun một lần",
 "Step by step (each tree at most once a year)": "Từng bước (mỗi cây nhiều nhất một lần mỗi năm)",
@@ -1075,7 +1094,7 @@ vi: {
 "Other durian-growing places": "Các vùng trồng sầu riêng khác",
 "PBZ Durian": "Sầu riêng PBZ",
 "PBZ Durian Flowering": "Xử lý ra hoa sầu riêng bằng PBZ",
-"PBZ Durian Flowering: how Thailand, Vietnam, Cambodia and Laos do it, with a mixing calculator, season planner and what to do about overuse. Works offline.": "PBZ xử lý ra hoa sầu riêng: cách làm ở Thái Lan, Việt Nam, Campuchia và Lào, kèm công cụ tính pha thuốc, lịch mùa vụ và cách xử lý khi dùng quá liều. Dùng được khi không có mạng.",
+"PBZ Durian Flowering: how Thailand, Vietnam and Cambodia do it (no Lao guide was found), with a mixing calculator, season planner and what to do about overuse. Works offline.": "PBZ xử lý ra hoa sầu riêng: cách làm ở Thái Lan, Việt Nam và Campuchia (không tìm thấy hướng dẫn của Lào), kèm công cụ tính pha thuốc, lịch mùa vụ và cách xử lý khi dùng quá liều. Dùng được khi không có mạng.",
 "PBZ active ingredient in the tank": "Hoạt chất PBZ trong bình",
 "PBZ as a soil drench: it lingers and is hard to recover from.": "Tưới gốc PBZ: tồn lưu lâu và cây khó phục hồi.",
 "PBZ blocks one step in how the plant makes gibberellin (the enzyme ent-kaurene oxidase). With less gibberellin, shoots grow shorter.": "PBZ chặn một bước trong quá trình cây tạo ra gibberellin (enzyme ent-kaurene oxidase). Khi ít gibberellin, đọt mọc ngắn lại.",
@@ -1241,6 +1260,13 @@ vi: {
 "Đắk Lắk (Vietnam) reported products labelled “organic” or “biological” that listed no ingredients but contained Paclo. Farmers used them without knowing, on top of their normal PBZ spray, and overdosed. Buy only products whose label states the ingredients and amounts.": "Đắk Lắk (Việt Nam) ghi nhận có sản phẩm dán nhãn “hữu cơ” hoặc “sinh học” không ghi thành phần nhưng lại chứa Paclo. Bà con dùng mà không biết, cộng thêm lần phun PBZ bình thường, nên bị quá liều. Chỉ mua sản phẩm có nhãn ghi rõ thành phần và hàm lượng."
 },
 km: {
+"Tank litres": "ចំនួនលីត្រទឹកក្នុងធុង",
+"Seconds to spray one tree": "វិនាទីសម្រាប់បាញ់មួយដើម",
+"Canopy width": "ទទឹងគុម្ពស្លឹក",
+"“{0}” must be a whole number, for example 12.": "“{0}” ត្រូវតែជាចំនួនគត់ ឧទាហរណ៍ 12។",
+"“{0}” can be at most {1}. Check for an extra zero.": "“{0}” អាចមានច្រើនបំផុត {1}។ សូមពិនិត្យមើលថាតើមានលេខ 0 លើសឬទេ។",
+"No red warning only means the strength is within the Thai and Vietnamese range. It doesn’t check the total each tree gets, the total after a follow-up spray, or your product’s label. Spray each tree at most once a year (a follow-up only as in step 8).": "គ្មានការព្រមានពណ៌ក្រហម មានន័យត្រឹមតែកំហាប់ស្ថិតក្នុងកម្រិតដែលថៃ និងវៀតណាមប្រើប៉ុណ្ណោះ។ វាមិនពិនិត្យបរិមាណសរុបដែលដើមនីមួយៗទទួលបាន បរិមាណសរុបក្រោយការបាញ់បន្ថែម ឬស្លាកផលិតផលរបស់អ្នកទេ។ បាញ់ PBZ លើដើមនីមួយៗយ៉ាងច្រើនម្ដងក្នុងមួយឆ្នាំ (ការបាញ់បន្ថែមតែក្នុងករណីដូចជំហានទី 8 ប៉ុណ្ណោះ)។",
+"The app counts the tank’s litres as the whole spray. At Thai and Vietnamese strengths the product is under 2% of it, so counting the water before or after adding it changes the amount very little.": "កម្មវិធីគិតចំណុះលីត្រនៃធុងជាទឹកថ្នាំបាញ់ទាំងមូល។ នៅកំហាប់ដែលថៃ និងវៀតណាមប្រើ ផលិតផលមានតិចជាង 2% ដូច្នេះការគិតទឹកមុន ឬក្រោយដាក់ផលិតផល ធ្វើឱ្យបរិមាណប្រែប្រួលតិចតួចណាស់។",
 "Malaysian durian fruits twice a year, but no source supports spraying PBZ for both seasons. Thai and Vietnamese guides spray once per crop, and their trees bear one crop a year; Indonesia’s Ministry of Agriculture says at least 2 years apart; in an Australian mango trial, the same soil dose two years in a row tended to lower yields. So spray each tree at most once a year, and let the other season flower naturally. The details are on the Steps page.": "ធុរេននៅម៉ាឡេស៊ីបង្កើតផ្លែពីរដងក្នុងមួយឆ្នាំ ប៉ុន្តែគ្មានប្រភពណាគាំទ្រការបាញ់ PBZ សម្រាប់រដូវទាំងពីរទេ។ ការណែនាំរបស់ថៃ និងវៀតណាម បាញ់ម្តងក្នុងមួយរដូវផល ហើយដើមឈើនៅទីនោះបង្កើតផលតែម្តងក្នុងមួយឆ្នាំ។ ក្រសួងកសិកម្មឥណ្ឌូនេស៊ីថា ត្រូវឃ្លាតគ្នាយ៉ាងហោចណាស់ 2 ឆ្នាំ។ ក្នុងការពិសោធលើស្វាយនៅអូស្ត្រាលី ការដាក់កម្រិតដូចគ្នាចូលដីពីរឆ្នាំជាប់គ្នា មាននិន្នាការធ្វើឲ្យទិន្នផលធ្លាក់ចុះ។ ដូច្នេះ ដើមនីមួយៗបាញ់បានយ៉ាងច្រើនម្តងក្នុងមួយឆ្នាំ ហើយទុកឲ្យរដូវមួយទៀតចេញផ្កាដោយធម្មជាតិ។ ព័ត៌មានលម្អិតមាននៅទំព័រជំហាន។",
 "One spray": "បាញ់ម្តង",
 "Step by step (each tree at most once a year)": "មួយជំហានម្តងៗ (ដើមនីមួយៗយ៉ាងច្រើនម្តងក្នុងមួយឆ្នាំ)",
@@ -1490,7 +1516,7 @@ km: {
 "Other durian-growing places": "តំបន់ដាំធុរេនផ្សេងទៀត",
 "PBZ Durian": "ធុរេន PBZ",
 "PBZ Durian Flowering": "PBZ ជំរុញធុរេនឱ្យចេញផ្កា",
-"PBZ Durian Flowering: how Thailand, Vietnam, Cambodia and Laos do it, with a mixing calculator, season planner and what to do about overuse. Works offline.": "PBZ ជំរុញធុរេនឱ្យចេញផ្កា៖ របៀបដែលថៃ វៀតណាម កម្ពុជា និងឡាវធ្វើ ជាមួយការគណនាការលាយ ផែនការរដូវ និងអ្វីដែលត្រូវធ្វើពេលប្រើហួសកម្រិត។ ប្រើបានដោយគ្មានអ៊ីនធឺណិត។",
+"PBZ Durian Flowering: how Thailand, Vietnam and Cambodia do it (no Lao guide was found), with a mixing calculator, season planner and what to do about overuse. Works offline.": "PBZ ជំរុញធុរេនឱ្យចេញផ្កា៖ របៀបដែលថៃ វៀតណាម និងកម្ពុជាធ្វើ (រកមិនឃើញឯកសារណែនាំរបស់ឡាវទេ) ជាមួយការគណនាការលាយ ផែនការរដូវ និងអ្វីដែលត្រូវធ្វើពេលប្រើហួសកម្រិត។ ប្រើបានដោយគ្មានអ៊ីនធឺណិត។",
 "PBZ active ingredient in the tank": "សារធាតុសកម្ម PBZ ក្នុងធុង",
 "PBZ as a soil drench: it lingers and is hard to recover from.": "ការស្រោចគល់ PBZ៖ វានៅយូរក្នុងដី ហើយពិបាកឱ្យដើមងើបឡើងវិញ។",
 "PBZ blocks one step in how the plant makes gibberellin (the enzyme ent-kaurene oxidase). With less gibberellin, shoots grow shorter.": "PBZ រារាំងជំហានមួយក្នុងរបៀបដែលរុក្ខជាតិបង្កើត gibberellin (អង់ស៊ីម ent-kaurene oxidase)។ ពេល gibberellin តិច ត្រួយលូតខ្លីជាងមុន។",
@@ -1698,6 +1724,14 @@ function strengthMsg(code){
   if (code==='pct') return T('% 不能超过 100。如果标签写的是每升多少克，请选“克/升”。','A % can’t be over 100. If the label gives grams per litre, pick g/L.','Peratus tidak boleh melebihi 100. Jika label tulis gram seliter, pilih g/L.');
   if (code==='dens') return T('密度要在 0.5 到 2 g/mL 之间，请再看一下标签。','The density should be between 0.5 and 2 g/mL; please check the label again.','Ketumpatan mesti antara 0.5 dan 2 g/mL; sila semak label sekali lagi.');
   return '';
+}
+var FIELDN = { tank:X('药桶的升数','Tank litres','Liter tangki'), trees:X('几棵树','How many trees','Berapa pokok'), lpt:X('每棵树喷多少升药水','Litres of spray per tree','Liter semburan sepokok'),
+  flowL:X('桶里接到多少升水','Litres caught in the bucket','Liter air ditadah dalam baldi'), flowS:X('用了多少秒','In how many seconds','Dalam berapa saat'), treeSec:X('喷一棵树用了多少秒','Seconds to spray one tree','Saat untuk sembur sepokok'), canopy:X('树冠直径','Canopy width','Lebar kanopi') };
+function fieldUnit(k){ return k==='trees' ? T('棵','trees','pokok') : (k==='flowS'||k==='treeSec') ? T('秒','seconds','saat') : k==='canopy' ? T('米','m','m') : T('升','L','L'); }
+function rangeMsg(p){
+  var n=L(FIELDN[p.k]);
+  if (p.whole) return TF('“{0}”要填整数，例如 12。','“{0}” must be a whole number, for example 12.','“{0}” mesti nombor bulat, contohnya 12.',[n]);
+  return TF('“{0}”最多 {1}。请检查有没有多打了 0。','“{0}” can be at most {1}. Check for an extra zero.','“{0}” paling banyak {1}. Semak jika ada sifar berlebihan.',[n, qfmt(p.max)+sp()+fieldUnit(p.k)]);
 }
 function badNumMsg(){ return T('有个数字看不懂。小数请用点，例如 2.5，不要用逗号。','A number can’t be read. Use a dot for decimals, for example 2.5, not a comma.','Satu nombor tidak dapat dibaca. Guna titik untuk perpuluhan, contohnya 2.5, bukan koma.'); }
 function numIn(id, val, unit){ return '<div class="row"><input type="text" inputmode="decimal" id="'+id+'" name="'+id+'" autocomplete="off" value="'+raw(val)+'">'+(unit?'<span class="unit">'+unit+'</span>':'')+'</div>'; }
@@ -2027,6 +2061,8 @@ function calcOut(){
   var out=$('#calcOut'); if(!out) return;
   var bad=visibleKeys(C,'pbz').some(function(k){ return unreadable(C[k]); });
   if (bad){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
+  var rp=rangeProblem(C, visibleKeys(C,'pbz'));
+  if (rp){ out.innerHTML='<div class="card result stop"><p><b>'+rangeMsg(rp)+'</b></p></div>'; return; }
   var r=pbzCalc(C);
   var sp = C.prod==='other' ? strengthProblem(C.form, C.lu, C.pct, C.dens) : null;
   if (!r){ out.innerHTML='<div class="card result empty"><p>'+(sp ? '<b>'+strengthMsg(sp)+'</b>' : (C.mode==='ml' ? T('选你的药桶装多少升水，再选 毫升、升 或 克，填一桶放多少产品，这里就会算出来。','Pick how many litres of water your tank holds, then mL, L or g and how much product goes into one tank, and the result shows here.','Pilih berapa liter air dalam tangki anda, kemudian mL, L atau g dan berapa produk dalam satu tangki, dan hasilnya dipaparkan di sini.') : T('选好产品（液剂要选标签怎么写浓度）、药桶装多少水和浓度，这里会算出每桶加多少。','Pick the product (for a liquid, also how the label gives the strength), how much water your tank holds and the ppm, and the amount per tank shows here.','Pilih produk (bagi cecair, juga cara label menulis kepekatan), berapa air dalam tangki anda dan ppm, dan jumlah setangki dipaparkan di sini.')))+'</p></div>'; return; }
@@ -2036,9 +2072,11 @@ function calcOut(){
   var s=(r.why ? noCheckLine(top,'pbz') : '<p class="labelcheck"><b>'+top+'</b></p>')+'<div class="card '+(r.alarm?'result stop':'result')+'">';
   s+='<p>'+(r.mode==='ml' ? T('你的 ','In your ','Dalam tangki ')+qfmt(r.tank)+T(' 升药桶里放',' L tank',' L anda') : T('每 ','Per ','Bagi ')+qfmt(r.tank)+T(' 升水加',' L of water, add',' L air, tambah'))+'</p><p class="big">'+amtTxt(r.perTank,u)+'</p>';
   if (r.alarm) s+=alarmBox('pbz', r.alarm, r);
+  if (!r.alarm && r.ppm>0) s+='<p class="small">'+T('没有红色提醒，只表示浓度在泰国、越南的用量范围内。它不检查每棵树用的总量、补喷后加起来的量，也不检查你的产品标签。每棵树一年最多喷一次 PBZ（补喷只在第 8 步的情况下）。','No red warning only means the strength is within the Thai and Vietnamese range. It doesn’t check the total each tree gets, the total after a follow-up spray, or your product’s label. Spray each tree at most once a year (a follow-up only as in step 8).','Tiada amaran merah hanya bermakna kepekatan dalam julat Thailand dan Vietnam. Ia tidak menyemak jumlah yang setiap pokok dapat, jumlah selepas semburan susulan, atau label produk anda. Sembur setiap pokok paling banyak sekali setahun (susulan hanya seperti langkah 8).')+'</p>'+srcBox([4,60]);
   if (!r.alarm && r.low) s+='<p class="warnline">'+T('低于 500 ppm：比泰国的补喷（500–700 ppm）还淡，可能不够让树开花。','Under 500 ppm: weaker than even the Thai follow-up spray (500–700 ppm), so it may not be enough to bring on flowers.','Bawah 500 ppm: lebih cair daripada semburan susulan Thailand (500–700 ppm), jadi mungkin tidak cukup untuk berbunga.')+'</p>'+srcBox([4]);
   if (r.form==='liqw' && u==='g') s+='<p class="small">'+T('称液剂：把空杯放在秤上，按归零，再慢慢倒到这个克数。','To weigh a liquid: put an empty cup on the scale, press zero, then pour slowly up to this weight.','Untuk menimbang cecair: letak cawan kosong di atas penimbang, tekan sifar, kemudian tuang perlahan-lahan hingga berat ini.')+'</p>';
   s+='<p class="small">'+T('先用一点水把产品搅开，再倒进桶里补满水。加展着剂。混好当天喷完。','Stir the product into a little water first, then pour it into the tank and top up. Add a spreader-sticker. Spray the same day.','Kacau produk dalam sedikit air dahulu, kemudian tuang ke tangki dan penuhkan. Tambah bahan perata-pelekat. Sembur pada hari yang sama.')+'</p>';
+  s+='<p class="small">'+T('软件把药桶的升数当作整桶药水。按泰国、越南的浓度，产品不到桶里的 2%，所以按加药前的水还是加药后的总量算，差别很小。','The app counts the tank’s litres as the whole spray. At Thai and Vietnamese strengths the product is under 2% of it, so counting the water before or after adding it changes the amount very little.','Aplikasi mengira liter tangki sebagai seluruh semburan. Pada kepekatan Thailand dan Vietnam, produk kurang daripada 2% daripadanya, jadi mengira air sebelum atau selepas produk ditambah hanya beza sedikit.')+'</p>';
   s+='<div class="outgrid">';
   if (r.ppm>0) s+=line(T('浓度（参考）','Strength (for reference)','Kepekatan (rujukan)'),qfmt(r.ppm)+' ppm'+(r.mode==='ml'?'<br><span class="small">'+T('泰国和越南用 1,000–1,500 ppm；补喷 500–700。','Thailand and Vietnam use 1,000–1,500 ppm; a follow-up spray 500–700.','Thailand dan Vietnam guna 1,000–1,500 ppm; semburan susulan 500–700.')+'</span>':''));
   s+=line(T('每升水','Per litre of water','Seliter air'),amtTxt(r.perL,u))+line(T('每 10 升水','Per 10 litres of water','Setiap 10 liter air'),amtTxt(r.perL*10,u));
@@ -2072,10 +2110,12 @@ function calcOut(){
 function gaOut(){
   var out=$('#gaOut'); if(!out) return;
   if (visibleKeys(G,'ga').some(function(k){ return unreadable(G[k]); })){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
+  var grp=rangeProblem(G, ['tank']);
+  if (grp){ out.innerHTML='<div class="card result stop"><p><b>'+rangeMsg(grp)+'</b></p></div>'; return; }
   var r=gaCalc(G);
   var gsp = strengthProblem(G.form||'powder', G.lu, G.pct, G.dens);
   if (!r){ out.innerHTML='<div class="card result empty"><p>'+(gsp ? '<b>'+strengthMsg(gsp)+'</b>' : G.mode==='ml' ? T('选药桶装多少升水，再选 毫升、升 或 克，填一桶放多少产品，就会算出来。','Pick how many litres of water the tank holds, then mL, L or g and how much product goes into one tank, and the result shows here.','Pilih berapa liter air dalam tangki, kemudian mL, L atau g dan berapa produk dalam satu tangki, dan hasilnya dipaparkan di sini.') : T('填好产品、药桶装多少升水和浓度，就会算出来。','Fill in the product, how many litres of water the tank holds and the ppm, and the amount shows here.','Isi produk, berapa liter air dalam tangki dan ppm, dan jumlahnya dipaparkan di sini.'))+'</p></div>'; return; }
-  if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+T('产品比整个药桶的水还多。请检查单位（毫升、升）和药桶的水量。','That is more product than the water in the whole tank. Check the unit (mL or L) and the tank’s litres.','Itu lebih banyak produk daripada air dalam seluruh tangki. Semak unit (mL atau L) dan liter tangki.')+'</b></p></div>'; return; }
+  if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+(r.mode==='ml' ? T('产品比整个药桶的水还多。请检查单位（毫升、升）和药桶的水量。','That is more product than the water in the whole tank. Check the unit (mL or L) and the tank’s litres.','Itu lebih banyak produk daripada air dalam seluruh tangki. Semak unit (mL atau L) dan liter tangki.') : T('按这些数字，单是产品就比整个药桶还多。请检查 % 和浓度。','With these numbers the product alone would be more than the whole tank. Check the % and the strength.','Dengan nombor ini, produk sahaja melebihi isi tangki. Semak % dan kepekatan.'))+'</b></p></div>'; return; }
   var u=r.unit;
   var top = r.why ? whyNoPpm(r, T('填好上面标签上的浓度，就能算出 ppm，和上面的 5–15 ppm 比较。','Fill in the strength from the label above to see the ppm and compare it with the 5–15 ppm above.','Isi kepekatan dari label di atas untuk melihat ppm dan banding dengan 5–15 ppm di atas.')) : labelLine(r.form, r.dens, T('包装上的 % 要和你填的一样。','the % on the packet must match what you filled in.','% pada paket mesti sama dengan yang anda isi.'));
   var s=(r.why ? noCheckLine(top,'ga') : '<p class="labelcheck"><b>'+top+'</b></p>');
@@ -2161,7 +2201,7 @@ function renderSafe(){
   };
   fitShare();
 }
-function shareDefault(){ return T('榴莲PBZ催花：泰国、越南、柬埔寨、老挝的做法，浓度计算、排日期、用多了怎么办。离线也能用。','PBZ Durian Flowering: how Thailand, Vietnam, Cambodia and Laos do it, with a mixing calculator, season planner and what to do about overuse. Works offline.','Pembungaan Durian PBZ: cara Thailand, Vietnam, Kemboja dan Laos, dengan kalkulator campuran, perancang musim dan apa perlu dibuat jika berlebihan. Boleh guna luar talian.')+'\n'+APPURL; }
+function shareDefault(){ return T('榴莲PBZ催花：泰国、越南、柬埔寨的做法（找不到老挝的资料），浓度计算、排日期、用多了怎么办。离线也能用。','PBZ Durian Flowering: how Thailand, Vietnam and Cambodia do it (no Lao guide was found), with a mixing calculator, season planner and what to do about overuse. Works offline.','Pembungaan Durian PBZ: cara Thailand, Vietnam dan Kemboja (tiada panduan Laos ditemui), dengan kalkulator campuran, perancang musim dan apa perlu dibuat jika berlebihan. Boleh guna luar talian.')+'\n'+APPURL; }
 function placeWb(){ var w=document.getElementById('wbrow'), slot=document.getElementById('wbslot'); if(!w) return; var m=w.querySelector('.wb-more'); if(m){ m.textContent=T('更多软件：','More apps:','Lagi aplikasi:'); var sp=m.nextSibling; if(sp&&sp.nodeType===3) sp.nodeValue=T('',' ',' '); } if(slot) slot.appendChild(w); }
 function parkWb(){ var w=document.getElementById('wbrow'); if(w && w.parentNode && w.parentNode.id==='wbslot') document.querySelector('main').appendChild(w); }
 function sayShare(m, err){ var p=document.getElementById('shareStatus'); if(!p) return; p.className='small shst'+(err?' err':''); p.textContent=m; }

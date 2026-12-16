@@ -179,5 +179,19 @@ check('half a tank rounds up to 1', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'10
 check('more powder (g) than water is impossible', ctx.pbzCalc({prod:'p10', mode:'ml', amtU:'g', amt:'30000', tank:'20'}).impossible, true);
 check('normal powder amount not impossible', ctx.pbzCalc({prod:'p10', mode:'ml', amtU:'g', amt:'200', tank:'20'}).impossible, false);
 check('flow without L per tree still gives tank time', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'20', flowL:'5', flowS:'30'}).tankSec, 120, 1e-9);
+/* input limits: whole trees, sensible upper limits (an extra zero is caught) */
+check('trees 12.5 blocked', ctx.rangeProblem({trees:'12.5'}, ['trees']).whole, true);
+check('trees 12 fine', ctx.rangeProblem({trees:'12'}, ['trees']), null);
+check('pbzCalc refuses 12.5 trees', ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'20', lpt:'10', trees:'12.5'}), null);
+check('tank 100000 L blocked', ctx.rangeProblem({tank:'100000'}, ['tank']).max, 10000);
+check('tank 10000 L fine', ctx.rangeProblem({tank:'10000'}, ['tank']), null);
+check('canopy 80 m blocked', ctx.rangeProblem({canopy:'80'}, ['canopy']).k, 'canopy');
+check('litres per tree 500 blocked', ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'200', lpt:'500'}), null);
+check('fields without a limit pass', ctx.rangeProblem({ppm:'999999', pct:'50'}, ['ppm','pct']), null);
+check('gaCalc refuses a 50000 L tank', ctx.gaCalc({form:'powder', pct:'10', tank:'50000', ppm:'10'}), null);
+/* GA3 by ppm: product more than the tank is flagged, as in the PBZ mixer */
+check('GA3 ppm impossible', ctx.gaCalc({form:'powder', pct:'0.001', tank:'20', ppm:'15'}).impossible, true);
+check('GA3 ppm normal not impossible', ctx.gaCalc({form:'powder', pct:'10', tank:'20', ppm:'10'}).impossible, false);
+
 console.log((n - fails) + '/' + n + ' checks passed');
 process.exit(fails ? 1 : 0);

@@ -6,10 +6,11 @@ Live: https://stanleywoosweeleong.github.io/PBZ/
 
 ## Files
 - `index.html` – the whole app (text, drawings, logic)
-- `sw.js` – offline copy that updates itself; looks only in its own cache (`pbzguide-shell`) and its own folder, so it never touches the other apps on this address
+- `sw.js` – offline copy that updates itself (a new `index.html` is only saved if it names the app and ends with `</html>`, so a cut-off download or a Wi-Fi login page can't replace it); looks only in its own cache (`pbzguide-shell`) and its own folder, so it never touches the other apps on this address
 - `manifest.webmanifest` (own id `/PBZ/`), `icons/pbz-*`, `og.png` – install icons and WhatsApp preview picture
 - `2026-1215_pbz-guide.html` – dated copy of this version
 - `tests/calc.test.js` – calculator and planner checks, not part of the app; run `node tests/calc.test.js` before pushing a change to the calculator
+- `tests/i18n.test.js` – checks that every English sentence has a Vietnamese and a Khmer entry (an edited English sentence otherwise shows in English); run `node tests/i18n.test.js` after changing any text
 
 ## After every change
 Just push. There is no version number to bump. GitHub Pages takes a minute or two to publish; installed copies open instantly from the saved version and show a "new version is ready" bar with a Refresh button once the new `index.html` has been downloaded.

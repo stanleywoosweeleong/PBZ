@@ -34,6 +34,18 @@ function sameBytes(a, b){
   return true;
 }
 
+/* A good index.html names the app and ends with </html>. A cut-off download,
+   or a 200 page from a hotspot or Wi-Fi login screen, does neither, so it is
+   never stored in place of the app. (If the app title ever changes, change
+   APP_MARK too.) */
+var APP_MARK = "榴莲PBZ催花";
+function looksLikeApp(buf){
+  try {
+    var t = new TextDecoder("utf-8").decode(buf);
+    return t.indexOf(APP_MARK) >= 0 && /<\/html>\s*$/i.test(t);
+  } catch (err) { return false; }
+}
+
 /* Fetch one file past the HTTP cache and store it. Resolves "changed" when a
    copy was already cached and the new one differs, "same" when it was stored,
    "fail" on any error. Errors and non-200 responses leave the cache alone, so
@@ -47,6 +59,7 @@ function refresh(url){
           old ? old.arrayBuffer() : null,
           res.clone().arrayBuffer()
         ]).then(function(b){
+          if (url === INDEX && !looksLikeApp(b[1])) return "fail";
           var changed = !!b[0] && !sameBytes(b[0], b[1]);
           return c.put(url, res).then(function(){ return changed ? "changed" : "same"; });
         });
