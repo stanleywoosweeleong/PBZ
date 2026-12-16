@@ -9,7 +9,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,7 +18,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Calculator, translations, offline copy, page checks
         run: npm test
-      - name: Install headless Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Real-browser checks
+      - name: Install headless Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Phone checks (Android Chromium, iPhone WebKit)
         run: npm run test:browser

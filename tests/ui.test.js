@@ -91,9 +91,19 @@ function open(opt){
   check('result again with the test boxes cleared', !stop() && out().indexOf('12,345 trees need') >= 0, out());
 
   /* overflow: numbers too big or small to work out */
-  c.chip('prod', 'other'); c.chip('form', 'liquid'); c.chip('lu', 'wv');
-  c.type('pctIn', '0.' + new Array(301).join('0') + '1'); c.type('ppmIn', new Array(301).join('9'));
+  c.chip('prod', 'sc25'); c.chip('mode', 'ppm');
+  c.type('treesIn', '100000'); c.type('lptIn', '200'); c.type('ppmIn', '1' + new Array(308).join('0'));
   check('overflow: plain message, no Infinity or NaN shown', stop() && out().indexOf('too big or too small to work out') >= 0 && !/Infinity|NaN/.test(out()), out());
+  c.type('treesIn', '12345'); c.type('lptIn', '10');
+  /* practical minimums: a missing digit gets a plain message, never a result of 0 */
+  c.type('ppmIn', '0.05');
+  check('0.05 ppm: "at least" message', stop() && out().indexOf('“Strength” must be at least 0.1 ppm') >= 0, out());
+  c.type('ppmIn', '1200'); c.type('lptIn', '0.05');
+  check('0.05 L a tree: "at least" message', stop() && out().indexOf('must be at least 0.1 L') >= 0, out());
+  c.type('lptIn', '10');
+  c.chip('prod', 'other'); c.chip('form', 'liquid'); c.chip('lu', 'wv');
+  c.type('pctIn', '0.' + new Array(301).join('0') + '1');
+  check('tiny label strength: "at least" message', stop() && out().indexOf('“Strength on the label” must be at least 0.01') >= 0 && !/Infinity|NaN/.test(out()), out());
 
   /* too much product: grams vs mL wording */
   c.chip('prod', 'p10'); c.chip('mode', 'ml'); c.chip('tank', '16'); c.chip('amtU', 'g');
@@ -123,6 +133,13 @@ function open(opt){
   var rd = c.text('#readyOut');
   check('all ticked: "All checks done" and read the label', rd.indexOf('All checks done') >= 0 && rd.indexOf('Read your product’s label before you spray') >= 0, rd);
   check('never says "Ready to spray"', rd.indexOf('Ready to spray') < 0);
+
+  /* ---------- saved names that are built-in words ("constructor") ---------- */
+  var k = open({ store: { lang: 'constructor', tab: 'calc', calc: '{"prod":"constructor","ppm":"1000","tank":"20"}', plan: '{"v":"constructor","date":"2026-12-01"}' } });
+  check('saved language "constructor": picker shown, no errors', !k.$('#langpick').hidden && k.errs.length === 0, k.errs);
+  check('saved product "constructor": no result, no errors', k.text('#calcOut').indexOf('NaN') < 0 && k.errs.length === 0, k.text('#calcOut'));
+  k.tab('steps');
+  check('saved variety "constructor": planner opens without errors', k.errs.length === 0, k.errs);
 
   /* ---------- saved data that is broken still opens ---------- */
   ['zh', 'en', 'ms', 'vi', 'km'].forEach(function(l){

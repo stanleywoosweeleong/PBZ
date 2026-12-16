@@ -2,9 +2,13 @@
 
    No version number to bump. The app opens instantly from the cache, then the
    page sends "check": index.html is re-fetched, and if it came back different
-   every shell file is downloaded and checked first, and only then are they all
-   saved together, so the saved app is never half old and half new. Every open
-   window is then sent "updated" so it can show its "new version" toast. */
+   every shell file is downloaded and checked first. Only then are they saved,
+   index.html last. Cache Storage has no real transactions, so this is careful
+   rather than atomic: if a write fails, the files already written are put back
+   to their old copies where possible and the old index.html stays, so the app
+   still opens. Only one update runs at a time, also across an installing and an
+   active worker (Web Locks, where the browser has it). Every open window is then
+   sent "updated" so it can show its "new version" toast. */
 "use strict";
 
 var CACHE_PREFIX = "pbzguide-";        /* unique to THIS app — see activate */
@@ -50,8 +54,30 @@ function looksLikeApp(buf){
   } catch (err) { return false; }
 }
 
+/* Light checks that a downloaded shell file is what it says it is, so a login
+   page or error page answering with 200 is never saved as the manifest or an
+   icon: the manifest must be JSON with this app's id, a PNG must start with the
+   PNG signature, index.html must look like the app (above). */
+var MANIFEST_ID = "/PBZ/";
+var PNG_SIG = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+function validFile(url, buf){
+  var bare = url.split(/[?#]/)[0];
+  if (bare === INDEX_URL) return looksLikeApp(buf);
+  if (/\.webmanifest$/.test(bare)){
+    try { var m = JSON.parse(new TextDecoder("utf-8").decode(buf)); return !!m && m.id === MANIFEST_ID; }
+    catch (err) { return false; }
+  }
+  if (/\.png$/i.test(bare)){
+    var b = new Uint8Array(buf);
+    if (b.length <= PNG_SIG.length) return false;
+    for (var i = 0; i < PNG_SIG.length; i++) if (b[i] !== PNG_SIG[i]) return false;
+    return true;
+  }
+  return true;
+}
+
 /* Download one file past the HTTP cache. Resolves {url, buf, type}, or null on
-   any error, a non-200 answer, or (for index.html) a page that isn't the app.
+   any error, a non-200 answer, or a file that fails validFile().
    Nothing is saved here. On a weak orchard signal a download can hang: after
    TIMEOUT_MS it is given up (browsers without AbortController just wait). */
 var TIMEOUT_MS = 60000;
@@ -62,7 +88,7 @@ function download(url){
   return fetch(url, opts).then(function(res){
     if (!res || res.status !== 200) return null;
     return res.arrayBuffer().then(function(buf){
-      if (abs(url) === INDEX_URL && !looksLikeApp(buf)) return null;
+      if (!validFile(abs(url), buf)) return null;
       return { url: abs(url), buf: buf, type: res.headers.get("Content-Type") || "" };
     });
   }).catch(function(){ return null; }).then(function(x){ clearTimeout(timer); return x; });
@@ -73,16 +99,50 @@ function downloadAll(urls){
     return list.every(Boolean) ? list : null;
   });
 }
-/* The one way any app shell file is written to the cache. index.html is
-   checked again here, so no path (install, update, first visit) can save a bad one. */
+/* The one way any app shell file is written to the cache. Every file is
+   checked again here, so no path (install, update, first visit) can save a bad
+   one. The other files are written first, one by one, and index.html last, so
+   index.html is only replaced once everything it needs is in place. If a write
+   fails (storage full, say), the files already written get their old copies
+   back where possible (best effort, not a transaction) and index.html is not
+   touched. Resolves true or false. */
+function asResponse(it){
+  return new Response(it.buf, { status: 200, headers: it.type ? { "Content-Type": it.type } : {} });
+}
 function save(items){
   for (var i = 0; i < items.length; i++)
-    if (items[i].url === INDEX_URL && !looksLikeApp(items[i].buf)) return Promise.resolve(false);
+    if (!validFile(items[i].url, items[i].buf)) return Promise.resolve(false);
+  var ordered = items.filter(function(it){ return it.url !== INDEX_URL; })
+    .concat(items.filter(function(it){ return it.url === INDEX_URL; }));
   return caches.open(CACHE).then(function(c){
-    return Promise.all(items.map(function(it){
-      return c.put(it.url, new Response(it.buf, { status: 200, headers: it.type ? { "Content-Type": it.type } : {} }));
-    }));
-  }).then(function(){ return true; }, function(){ return false; });
+    var old = [], done = [];
+    /* keep the old copies first, for putting back */
+    return ordered.reduce(function(p, it){
+      return p.then(function(){ return c.match(it.url); }).then(function(r){
+          return r ? r.arrayBuffer().then(function(buf){ return { url: it.url, buf: buf, type: r.headers.get("Content-Type") || "" }; }) : null;
+        }).then(function(o){ old.push(o); });
+    }, Promise.resolve()).then(function(){
+      return ordered.reduce(function(p, it){
+        return p.then(function(){ return c.put(it.url, asResponse(it)); }).then(function(){ done.push(it); });
+      }, Promise.resolve());
+    }).then(function(){ return true; }, function(){
+      return Promise.all(done.map(function(it){
+        var o = old[ordered.indexOf(it)];
+        return (o ? c.put(o.url, asResponse(o)) : c.delete(it.url)).catch(function(){});
+      })).then(function(){ return false; });
+    });
+  }).catch(function(){ return false; });
+}
+
+/* Only one update at a time. A new worker installing and the active worker
+   answering "check" could otherwise write the same cache at once; Web Locks
+   (one lock for this app, shared by every worker of the origin) makes the second
+   wait for the first. Browsers without Web Locks run as before. Only taken at the
+   top (install, "check", first-visit save), never inside another locked call. */
+function locked(fn){
+  var L = self.navigator && self.navigator.locks;
+  if (L && typeof L.request === "function") return L.request("pbzguide-update", function(){ return fn(); });
+  return fn();
 }
 function cachedBuf(url){
   return fromCache(url).then(function(r){ return r ? r.arrayBuffer() : null; }).catch(function(){ return null; });
@@ -128,7 +188,8 @@ function tellWindows(){
    Resolves "changed" (a new version was saved), "same" (no new version) or
    "fail" (nothing new could be saved; the saved copy stays as it was).
    If index.html changed but any other shell file failed, nothing is saved and
-   the next check tries again, so the saved app is always one whole version.
+   the next check tries again, so a new index.html is only saved together with
+   its files (see save() for what happens if writing itself fails).
    With no saved app at all, a good index.html is saved on its own so the app
    still opens offline. */
 function update(){
@@ -201,7 +262,7 @@ function offlinePage(){
    at once because the cache name is stable. */
 self.addEventListener("install", function(e){
   e.waitUntil(
-    update().then(function(st){
+    locked(update).then(function(st){
       if (st === "changed") return setPending();
       return fromCache(INDEX_URL).then(function(hit){ if (!hit) throw new Error("index.html not cached"); });
     }).then(function(){ return self.skipWaiting(); })
@@ -256,7 +317,7 @@ self.addEventListener("fetch", function(e){
         return fetch(req).then(function(res){
           if (res && res.status === 200)
             e.waitUntil(res.clone().arrayBuffer().then(function(buf){
-              return save([{ url: INDEX_URL, buf: buf, type: res.headers.get("Content-Type") || "" }]);
+              return locked(function(){ return save([{ url: INDEX_URL, buf: buf, type: res.headers.get("Content-Type") || "" }]); });
             }).catch(function(){}));
           return res;
         }).catch(offlinePage);
@@ -279,7 +340,7 @@ self.addEventListener("fetch", function(e){
    they all share one run. */
 var running = null;
 function check(){
-  return update().then(function(st){ if (st === "changed") return tellWindows(); });
+  return locked(update).then(function(st){ if (st === "changed") return tellWindows(); });
 }
 self.addEventListener("message", function(e){
   if (e.data !== "check") return;

@@ -190,7 +190,7 @@ check('litres per tree 500 blocked', ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'
 check('fields without a limit pass', ctx.rangeProblem({ppm:'999999', pct:'50'}, ['ppm','pct']), null);
 check('gaCalc refuses a 50000 L tank', ctx.gaCalc({form:'powder', pct:'10', tank:'50000', ppm:'10'}), null);
 /* GA3 by ppm: product more than the tank is flagged, as in the PBZ mixer */
-check('GA3 ppm impossible', ctx.gaCalc({form:'powder', pct:'0.001', tank:'20', ppm:'15'}).impossible, true);
+check('GA3 ppm impossible', ctx.gaCalc({form:'powder', pct:'0.01', tank:'20', ppm:'1000'}).impossible, true);
 check('GA3 ppm normal not impossible', ctx.gaCalc({form:'powder', pct:'10', tank:'20', ppm:'10'}).impossible, false);
 
 /* second review: results worked out from the bucket test are checked too */
@@ -202,7 +202,7 @@ check('2 L a second still allowed', ctx.testProblem({flowL:'10', flowS:'5'}), nu
 var nt=ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'20', flowL:'10', flowS:'30', treeSec:'60'});
 check('normal timing 10 L / 30 s x 60 s = 20 L', nt.lpt, 20, 1e-9);
 check('huge typed number is not a number', isNaN(ctx.num(new Array(401).join('9'))), true);
-var zt=ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'10000', lpt:'0.000001', trees:'1'});
+var zt=ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'10000', lpt:'0.1', trees:'1'});
 check('tiny tank need is never 0 tanks', zt.tanks > 0, true); check('tiny tank need rounds up to 1', zt.tanksUp, 1);
 check('% w/w 80 x density 1.5 refused (over 1,000 g/L)', ctx.strength('liquid', 'ww', '80', '1.5'), null);
 check('% w/w 80 x density 1.5 says why', ctx.strengthProblem('liquid', 'ww', '80', '1.5'), 'over');
@@ -216,10 +216,14 @@ check('GA3 mixer has the no-red-warning note', /noAlarmNote\('ga'\)/.test(html),
 
 /* round I: results that overflow are refused, nested values too; slow flow; exact counts */
 var BIG=new Array(301).join('9'), TINY='0.'+new Array(301).join('0')+'1';
-var ovc={prod:'other', form:'liquid', lu:'wv', pct:TINY, ppm:BIG, tank:'20'};
-check('overflow: raw result really has Infinity', ctx.pbzRaw(ovc).perL === Infinity, true);
+/* round J: lower limits make the old overflow route (a tiny label strength) a plain "at least" message; a huge strength can still overflow the farm total */
+var HUGE='1'+new Array(308).join('0');
+var ovc={prod:'sc25', ppm:HUGE, tank:'200', lpt:'200', trees:'100000'};
+check('overflow: raw result really has Infinity', ctx.pbzRaw(ovc).totalProd === Infinity, true);
 check('overflow: PBZ result refused', ctx.pbzCalc(ovc), null);
-check('overflow: GA3 result refused', ctx.gaCalc({form:'powder', lu:'pct', pct:TINY, ppm:BIG, tank:'20'}), null);
+check('overflow: GA3 result refused', ctx.gaCalc({form:'powder', lu:'pct', pct:'0.01', ppm:HUGE, tank:'200'}), null);
+check('tiny label strength gets a minimum, not an overflow', ctx.rangeProblem({prod:'other', pct:TINY}, ['pct']).min, 0.01);
+check('pbzCalc refuses a tiny label strength', ctx.pbzCalc({prod:'other', form:'liquid', lu:'wv', pct:TINY, ppm:'1000', tank:'20'}), null);
 check('finiteResult sees a nested Infinity', ctx.finiteResult({a:1, alarm:{maxPerTank:Infinity}}), false);
 check('finiteResult sees a nested NaN', ctx.finiteResult({a:1, alarm:{x:NaN}}), false);
 check('finiteResult passes normal numbers', ctx.finiteResult({a:1, alarm:{x:2}}), true);
@@ -235,5 +239,26 @@ check('trees shown with intFmt', /intFmt\(r\.trees\)/.test(html), true);
 check('1,816 described as a survey average', html.indexOf('It is a survey average, not a second danger line.') > 0, true);
 check('app-id marker in index.html', html.indexOf('<meta name="app-id" content="woo-pbz-guide">') > 0, true);
 
+/* round J: practical minimums, own-key look-ups, tank rounding, one calculation */
+check('tank 0.4 L under the minimum', ctx.rangeProblem({tank:'0.4'}, ['tank']).min, 0.5);
+check('tank 0.5 L allowed', ctx.rangeProblem({tank:'0.5'}, ['tank']), null);
+check('ppm 0.05 under the minimum', ctx.rangeProblem({ppm:'0.05'}, ['ppm']).min, 0.1);
+check('mL amount 0.001 under the minimum', ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'ml', amt:'0.001', tank:'20'}), null);
+check('mL amount 0.01 still works', ctx.pbzCalc({prod:'sc25', mode:'ml', amtU:'ml', amt:'0.01', tank:'20'}) !== null, true);
+check('L per tree 0.05 under the minimum', ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'20', lpt:'0.05', trees:'5'}), null);
+check('GA3 tank 0.1 L under the minimum', ctx.gaCalc({form:'powder', pct:'10', tank:'0.1', ppm:'10'}), null);
+check('GA3 label 0.001% under the minimum', ctx.gaCalc({form:'powder', pct:'0.001', tank:'20', ppm:'10'}), null);
+check('rangeMsg has an "at least" text', /must be at least \{1\}/.test(html), true);
+check('own() ignores built-in names', ctx.own(ctx.PRODS, 'constructor'), false);
+check('own() finds a real product', ctx.own(ctx.PRODS, 'sc25'), true);
+check('product "constructor" gives no strength', ctx.prodOf({prod:'constructor'}), null);
+check('product "toString" gives no form', ctx.chipForm({prod:'toString'}), '');
+check('pbzCalc with product "constructor" is null', ctx.pbzCalc({prod:'constructor', ppm:'1000', tank:'20'}), null);
+check('no bare PRODS[...] look-up left', /PRODS\[(?!k\])/.test(html), false);
+var ru=ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'20', lpt:'20.0000000002', trees:'1'});
+check('20.0000000002 L in a 20 L tank is 2 tanks, not 1', ru.tanksUp, 2);
+var rn=ctx.pbzCalc({prod:'p10', ppm:'1000', tank:'0.6', lpt:'0.6', trees:'3'});
+check('float noise 3 x 0.6 / 0.6 is exactly 3 tanks', rn.tanksUp, 3);
+check('calcOut reuses the first sum', /var r=raw;/.test(html) && /var r=graw;/.test(html), true);
 console.log((n - fails) + '/' + n + ' checks passed');
 process.exit(fails ? 1 : 0);

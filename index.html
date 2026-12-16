@@ -673,6 +673,9 @@ function qfmt(n){ if(!isFinite(n)) return '–'; if (n===0) return '0'; if (Math
 /* PBZ products: % active ingredient and whether it is weighed (powder or liqw, g) or measured (liquid, mL; only for a label in g/L or % w/v).
    25% SC holds 250 g of PBZ per litre, so 1 mL carries 0.25 g. */
 var PRODS = { p10:[10,'powder'], p15:[15,'powder'], sc25:[25,'liquid'] };
+/* look-ups of saved or typed keys only see the table's own entries, never built-in names such as "constructor" */
+function own(o, k){ return o!=null && typeof k==='string' && Object.prototype.hasOwnProperty.call(o, k); }
+function prodSpec(k){ return own(PRODS, k) ? PRODS[k] : null; }
 /* how strong a product is, from its label.
    Returns pct = grams of active ingredient per 100 mL (a liquid measured in mL) or per 100 g (weighed), and form:
    'powder' and 'liqw' are weighed in grams, 'liquid' is measured in mL.
@@ -697,7 +700,7 @@ function strength(f, lu, p, d){
    amtUnit: the unit picked (ml, l or g); with none picked, g for a powder and mL otherwise (liquid PBZ is the norm in Malaysia). */
 function amtUnit(u, form){ return (u==='ml'||u==='l'||u==='g') ? u : (form==='powder' ? 'g' : 'ml'); }
 /* the product form from the chips alone: a preset product's form, or the powder/liquid chip under Other */
-function chipForm(c){ return PRODS[c.prod] ? PRODS[c.prod][1] : (c.prod==='other' ? (c.form||'') : ''); }
+function chipForm(c){ var ps=prodSpec(c.prod); return ps ? ps[1] : (c.prod==='other' ? (c.form||'') : ''); }
 /* why a typed label strength can't be read (null when it is blank or fine) */
 function strengthProblem(f, lu, p, d){
   if (String(p===undefined||p===null?'':p).trim()==='' || !(num(p)>0)) return null;
@@ -723,11 +726,22 @@ function byAmount(amt, u, tank, p){
 }
 /* sensible upper limits for typed numbers, so a slip (an extra zero) is caught instead of giving a wild result; trees must be whole */
 var LIMITS = { tank:10000, trees:100000, lpt:200, flowL:100, flowS:600, treeSec:1800, canopy:30 };
+/* and lower limits: smaller than any real tank, tree, bucket test or label. They catch a missing digit, and keep numbers in a range where
+   the sums can't shrink to 0 or blow up (finiteResult stays as a last check) */
+var MINS = { tank:0.5, lpt:0.1, flowL:0.1, flowS:1, treeSec:1, canopy:0.5, ppm:0.1, amt:0.01, pct:0.01 };
 function rangeProblem(o, keys){
-  for (var i=0;i<keys.length;i++){ var k=keys[i], v=num(o[k]); if (!LIMITS[k] || !(v>0)) continue;
+  for (var i=0;i<keys.length;i++){ var k=keys[i], v=num(o[k]); if (!(v>0)) continue;
     if (k==='trees' && v%1!==0) return { k:k, whole:true };
-    if (v>LIMITS[k]) return { k:k, max:LIMITS[k] }; }
+    if (own(MINS,k) && v<MINS[k]) return { k:k, min:MINS[k] };
+    if (own(LIMITS,k) && v>LIMITS[k]) return { k:k, max:LIMITS[k] }; }
   return null;
+}
+/* the boxes a mixer's sum uses */
+function sumKeys(c, kind){
+  var k = kind==='pbz' ? ['tank','trees','lpt','flowL','flowS','treeSec','canopy'] : ['tank'];
+  if (kind==='ga' || c.prod==='other') k.push('pct');
+  k.push(c.mode==='ml' ? 'amt' : 'ppm');
+  return k;
 }
 /* spray gun output from a bucket test: litres caught in a number of seconds -> litres per second */
 function flowRate(l, s){ l=num(l); s=num(s); return (l>0&&s>0) ? l/s : 0; }
@@ -742,7 +756,7 @@ function testProblem(c){
   return null;
 }
 function prodOf(c){
-  if (PRODS[c.prod]) return { pct:PRODS[c.prod][0], form:PRODS[c.prod][1], dens:0 };
+  var ps=prodSpec(c.prod); if (ps) return { pct:ps[0], form:ps[1], dens:0 };
   if (c.prod==='other'){ var st=strength(c.form, c.lu, c.pct, c.dens); return st ? { pct:st.pct, form:st.form, dens:st.dens||0 } : null; }
   return null;
 }
@@ -758,7 +772,7 @@ function finiteResult(r){
 function pbzCalc(c){ var r=pbzRaw(c); return (r && finiteResult(r)) ? r : null; }
 function gaCalc(c){ var r=gaRaw(c); return (r && finiteResult(r)) ? r : null; }
 function pbzRaw(c){
-  if (!c || rangeProblem(c, ['tank','trees','lpt','flowL','flowS','treeSec','canopy']) || testProblem(c)) return null;
+  if (!c || rangeProblem(c, sumKeys(c,'pbz')) || testProblem(c)) return null;
   var p=prodOf(c), tank=num(c.tank), r;
   if (c.mode==='ml'){
     if (c.prod==='other' && !p && String(c.pct||'').trim()!=='') return null;   /* a strength was typed but can't be read: don't guess */
@@ -783,7 +797,7 @@ function pbzRaw(c){
   if (lpt>0){
     r.lpt=lpt; r.prodPerTree=r.perL*lpt; if (r.aiPerL) r.aiPerTree=r.aiPerL*lpt; r.treesPerTank=tank/lpt;
     if (flow>0) r.secPerTree=lpt/flow;
-    if (trees>0){ r.trees=trees; r.totalL=lpt*trees; r.totalProd=r.prodPerTree*trees; r.tanks=r.totalL/tank; var near=Math.round(r.tanks); if (near>0 && Math.abs(r.tanks-near)<1e-9) r.tanks=near; r.tanksUp=Math.ceil(r.tanks); }
+    if (trees>0){ r.trees=trees; r.totalL=lpt*trees; r.totalProd=r.prodPerTree*trees; r.tanks=r.totalL/tank; var near=Math.round(r.tanks); if (near>0 && Math.abs(r.tanks-near)<=1e-12*near) r.tanks=near; r.tanksUp=Math.ceil(r.tanks); }
     if (can>0 && r.aiPerTree) r.aiPerM = r.aiPerTree/can;
   }
   if (can>0){ r.canopy=can; r.fertKg = can/2; if (trees>0) r.fertTotal = r.fertKg*trees; }
@@ -802,7 +816,7 @@ function strengthAlarm(kind, ppm, perTank){
 }
 /* GA3: product for a tank at a given strength. form defaults to powder (weighed), as before liquids were offered */
 function gaRaw(c){
-  if (!c || rangeProblem(c, ['tank'])) return null;
+  if (!c || rangeProblem(c, sumKeys(c,'ga'))) return null;
   var f=c.form||'powder', st=strength(f, c.lu, c.pct, c.dens), tank=num(c.tank);
   if (c.mode==='ml'){
     if (!st && String(c.pct||'').trim()!=='') return null;   /* a strength was typed but can't be read */
@@ -856,12 +870,15 @@ var LANGS = { zh:'zh-Hans', en:'en', ms:'ms', vi:'vi', km:'km' };
 var LORDER = ['zh','en','ms','vi','km'];
 var LSHORT = { zh:'中文', en:'EN', ms:'BM', vi:'VI', km:'KM' };
 var LANG = store.get('lang');
-var FIRST_LAUNCH = !LANGS[LANG];
+var FIRST_LAUNCH = !own(LANGS, LANG);
 if (FIRST_LAUNCH) LANG = 'zh';
 /* Vietnamese and Khmer: word lists keyed by the English text (same approach as the Tiger Stripe app); English is the fallback.
    Numbers, units, ppm, mL/L and citations are kept as in English. */
 var XL = {
 vi: {
+"“{0}” must be at least {1}. Check for a missing digit.": "“{0}” phải ít nhất là {1}. Hãy kiểm tra xem có thiếu chữ số nào không.",
+"Product per tank": "Lượng thuốc mỗi bình",
+"Strength on the label": "Nồng độ ghi trên nhãn",
 "These numbers are too big or too small to work out. Check each box for an extra zero or a missing one.": "Các số này quá lớn hoặc quá nhỏ để tính. Hãy kiểm tra từng ô xem có gõ thừa hay thiếu số 0 không.",
 "Your bucket test works out to less than {0} L a minute, far less than a sprayer puts out. Check the litres and the seconds.": "Theo phép thử hứng nước của bạn, súng phun ra chưa tới {0} L mỗi phút, ít hơn hẳn mức một bình phun có thể ra. Kiểm tra lại số lít và số giây.",
 "With these numbers the product alone would weigh more than all the water in the tank. Check the % and the strength.": "Với các số này, riêng sản phẩm đã nặng hơn cả lượng nước trong bình. Kiểm tra lại % và nồng độ.",
@@ -1293,6 +1310,9 @@ vi: {
 "Đắk Lắk (Vietnam) reported products labelled “organic” or “biological” that listed no ingredients but contained Paclo. Farmers used them without knowing, on top of their normal PBZ spray, and overdosed. Buy only products whose label states the ingredients and amounts.": "Đắk Lắk (Việt Nam) ghi nhận có sản phẩm dán nhãn “hữu cơ” hoặc “sinh học” không ghi thành phần nhưng lại chứa Paclo. Bà con dùng mà không biết, cộng thêm lần phun PBZ bình thường, nên bị quá liều. Chỉ mua sản phẩm có nhãn ghi rõ thành phần và hàm lượng."
 },
 km: {
+"“{0}” must be at least {1}. Check for a missing digit.": "“{0}” ត្រូវតែយ៉ាងហោចណាស់ {1}។ សូមពិនិត្យមើលថាមានខ្ទង់លេខខ្វះឬអត់។",
+"Product per tank": "បរិមាណផលិតផលក្នុងមួយធុង",
+"Strength on the label": "កំហាប់នៅលើស្លាក",
 "These numbers are too big or too small to work out. Check each box for an extra zero or a missing one.": "លេខទាំងនេះធំពេក ឬតូចពេក មិនអាចគណនាបាន។ សូមពិនិត្យប្រអប់នីមួយៗ ថាតើមានលេខ 0 លើស ឬខ្វះទេ។",
 "Your bucket test works out to less than {0} L a minute, far less than a sprayer puts out. Check the litres and the seconds.": "តាមការសាកល្បងដោយធុងទឹករបស់អ្នក កាំភ្លើងបាញ់ចេញតិចជាង {0} L ក្នុងមួយនាទី ដែលតិចជាងម៉ាស៊ីនបាញ់បញ្ចេញឆ្ងាយណាស់។ សូមពិនិត្យចំនួនលីត្រ និងវិនាទី។",
 "With these numbers the product alone would weigh more than all the water in the tank. Check the % and the strength.": "តាមលេខទាំងនេះ ផលិតផលតែមួយមុខធ្ងន់ជាងទឹកទាំងអស់ក្នុងធុង។ សូមពិនិត្យ % និងកំហាប់។",
@@ -1767,12 +1787,15 @@ function strengthMsg(code){
   return '';
 }
 var FIELDN = { tank:X('药桶的升数','Tank litres','Liter tangki'), trees:X('几棵树','How many trees','Berapa pokok'), lpt:X('每棵树喷多少升药水','Litres of spray per tree','Liter semburan sepokok'),
-  flowL:X('桶里接到多少升水','Litres caught in the bucket','Liter air ditadah dalam baldi'), flowS:X('用了多少秒','In how many seconds','Dalam berapa saat'), treeSec:X('喷一棵树用了多少秒','Seconds to spray one tree','Saat untuk sembur sepokok'), canopy:X('树冠直径','Canopy width','Lebar kanopi') };
-function fieldUnit(k){ return k==='trees' ? T('棵','trees','pokok') : (k==='flowS'||k==='treeSec') ? T('秒','seconds','saat') : k==='canopy' ? T('米','m','m') : T('升','L','L'); }
+  flowL:X('桶里接到多少升水','Litres caught in the bucket','Liter air ditadah dalam baldi'), flowS:X('用了多少秒','In how many seconds','Dalam berapa saat'), treeSec:X('喷一棵树用了多少秒','Seconds to spray one tree','Saat untuk sembur sepokok'), canopy:X('树冠直径','Canopy width','Lebar kanopi'),
+  ppm:X('浓度','Strength','Kepekatan'), amt:X('一桶放多少产品','Product per tank','Produk setangki'), pct:X('标签上的浓度','Strength on the label','Kepekatan pada label') };
+function fieldUnit(k){ return k==='trees' ? T('棵','trees','pokok') : (k==='flowS'||k==='treeSec') ? T('秒','seconds','saat') : k==='canopy' ? T('米','m','m') : k==='ppm' ? 'ppm' : (k==='amt'||k==='pct') ? '' : T('升','L','L'); }
+function withUnit(v, k){ var u=fieldUnit(k); return qfmt(v)+(u?sp()+u:''); }
 function rangeMsg(p){
   var n=L(FIELDN[p.k]);
   if (p.whole) return TF('“{0}”要填整数，例如 12。','“{0}” must be a whole number, for example 12.','“{0}” mesti nombor bulat, contohnya 12.',[n]);
-  return TF('“{0}”最多 {1}。请检查有没有多打了 0。','“{0}” can be at most {1}. Check for an extra zero.','“{0}” paling banyak {1}. Semak jika ada sifar berlebihan.',[n, qfmt(p.max)+sp()+fieldUnit(p.k)]);
+  if (p.min) return TF('“{0}”最少 {1}。请检查有没有少打了数字。','“{0}” must be at least {1}. Check for a missing digit.','“{0}” sekurang-kurangnya {1}. Semak jika ada digit yang tertinggal.',[n, withUnit(p.min,p.k)]);
+  return TF('“{0}”最多 {1}。请检查有没有多打了 0。','“{0}” can be at most {1}. Check for an extra zero.','“{0}” paling banyak {1}. Semak jika ada sifar berlebihan.',[n, withUnit(p.max,p.k)]);
 }
 function impossibleMsg(r){
   if (r.mode!=='ml' && r.unit==='g') return T('按这些数字，单是产品就比整桶水还重。请检查 % 和浓度。','With these numbers the product alone would weigh more than all the water in the tank. Check the % and the strength.','Dengan nombor ini, produk sahaja lebih berat daripada semua air dalam tangki. Semak % dan kepekatan.');
@@ -1907,7 +1930,7 @@ var EVT = [
 ];
 function planOut(){
   var o=$('#planOut'); if(!o) return;
-  var v=VARS[P.v], D=dayOf(P.date);
+  var v=own(VARS, P.v) ? VARS[P.v] : null, D=dayOf(P.date);
   if (!v || !isFinite(D)){ o.innerHTML='<div class="card result empty"><p>'+T('选好日期和品种，这里会排出每一步的日子。','Pick a date and a variety, and the date of each step shows here.','Pilih tarikh dan varieti, dan tarikh setiap langkah dipaparkan di sini.')+'</p></div>'; return; }
   var s='', spray=D;
   if (P.mode==='harvest'){
@@ -2007,7 +2030,7 @@ function renderCalc(){
   }
   s+='<label class="lbl" for="tankIn">'+T('你的药桶装多少升水','How many litres of water your tank holds','Berapa liter air dalam tangki anda')+'</label>';
   s+=tankBlock('tank',C,'tankIn');
-  var pst = PRODS[C.prod] ? {pct:PRODS[C.prod][0], form:PRODS[C.prod][1]} : (C.prod==='other' ? strength(C.form,C.lu,C.pct,C.dens) : null);
+  var pst = prodSpec(C.prod) ? {pct:prodSpec(C.prod)[0], form:prodSpec(C.prod)[1]} : (C.prod==='other' ? strength(C.form,C.lu,C.pct,C.dens) : null);
   s+=modeChips('',C);
   if (C.mode==='ml') s+=amtInputs('',C,amtUnit(C.amtU,chipForm(C)));
   else {
@@ -2123,7 +2146,7 @@ function calcOut(){
   if (tp){ out.innerHTML='<div class="card result stop"><p><b>'+testMsg(tp)+'</b></p></div>'; return; }
   var raw=pbzRaw(C);
   if (raw && !finiteResult(raw)){ out.innerHTML='<div class="card result stop"><p><b>'+overflowMsg()+'</b></p></div>'; return; }
-  var r=pbzCalc(C);
+  var r=raw;
   var sp = C.prod==='other' ? strengthProblem(C.form, C.lu, C.pct, C.dens) : null;
   if (!r){ out.innerHTML='<div class="card result empty"><p>'+(sp ? '<b>'+strengthMsg(sp)+'</b>' : (C.mode==='ml' ? T('选你的药桶装多少升水，再选 毫升、升 或 克，填一桶放多少产品，这里就会算出来。','Pick how many litres of water your tank holds, then mL, L or g and how much product goes into one tank, and the result shows here.','Pilih berapa liter air dalam tangki anda, kemudian mL, L atau g dan berapa produk dalam satu tangki, dan hasilnya dipaparkan di sini.') : T('选好产品（液剂要选标签怎么写浓度）、药桶装多少水和浓度，这里会算出每桶加多少。','Pick the product (for a liquid, also how the label gives the strength), how much water your tank holds and the ppm, and the amount per tank shows here.','Pilih produk (bagi cecair, juga cara label menulis kepekatan), berapa air dalam tangki anda dan ppm, dan jumlah setangki dipaparkan di sini.')))+'</p></div>'; return; }
   if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+impossibleMsg(r)+'</b></p></div>'; return; }
@@ -2169,11 +2192,11 @@ function calcOut(){
 function gaOut(){
   var out=$('#gaOut'); if(!out) return;
   if (visibleKeys(G,'ga').some(function(k){ return unreadable(G[k]); })){ out.innerHTML='<div class="card result empty"><p><b>'+badNumMsg()+'</b></p></div>'; return; }
-  var grp=rangeProblem(G, ['tank']);
+  var grp=rangeProblem(G, visibleKeys(G,'ga'));
   if (grp){ out.innerHTML='<div class="card result stop"><p><b>'+rangeMsg(grp)+'</b></p></div>'; return; }
   var graw=gaRaw(G);
   if (graw && !finiteResult(graw)){ out.innerHTML='<div class="card result stop"><p><b>'+overflowMsg()+'</b></p></div>'; return; }
-  var r=gaCalc(G);
+  var r=graw;
   var gsp = strengthProblem(G.form||'powder', G.lu, G.pct, G.dens);
   if (!r){ out.innerHTML='<div class="card result empty"><p>'+(gsp ? '<b>'+strengthMsg(gsp)+'</b>' : G.mode==='ml' ? T('选药桶装多少升水，再选 毫升、升 或 克，填一桶放多少产品，就会算出来。','Pick how many litres of water the tank holds, then mL, L or g and how much product goes into one tank, and the result shows here.','Pilih berapa liter air dalam tangki, kemudian mL, L atau g dan berapa produk dalam satu tangki, dan hasilnya dipaparkan di sini.') : T('填好产品、药桶装多少升水和浓度，就会算出来。','Fill in the product, how many litres of water the tank holds and the ppm, and the amount shows here.','Isi produk, berapa liter air dalam tangki dan ppm, dan jumlahnya dipaparkan di sini.'))+'</p></div>'; return; }
   if (r.impossible){ out.innerHTML='<div class="card result stop"><p><b>'+impossibleMsg(r)+'</b></p></div>'; return; }
@@ -2294,7 +2317,7 @@ function applyLang(){
   showTab(S.tab);
 }
 function setLang(l){
-  if (!LANGS[l]) return false;
+  if (!own(LANGS, l)) return false;
   var changed=(l!==LANG); LANG=l; store.set('lang',LANG);
   if (changed) applyLang();
   return true;

@@ -9,12 +9,14 @@ function u(rel){ return new URL(rel, SCOPE).href; }
 
 /* ---- pretend Cache Storage ---- */
 function makeCaches(){
-  var stores = new Map();
+  var stores = new Map(), putLog = [], failPut = {};
   function Store(){ this.e = []; }
   function key(r){ return typeof r === 'string' ? new URL(r, SCOPE).href : r.url; }
   Store.prototype.match = function(r){ var k = key(r), hit = this.e.find(function(x){ return x.url === k; });
     return Promise.resolve(hit ? new Response(hit.buf.slice(0), { status: hit.status, headers: hit.headers }) : undefined); };
   Store.prototype.put = function(r, res){ var self = this, k = key(r);
+    putLog.push(k);
+    if (failPut[k]) return Promise.reject(new Error('QuotaExceededError'));
     return res.arrayBuffer().then(function(buf){
       self.e = self.e.filter(function(x){ return x.url !== k; });
       self.e.push({ url: k, buf: buf, status: res.status, headers: Object.fromEntries(res.headers) }); }); };
@@ -22,7 +24,7 @@ function makeCaches(){
     this.e = this.e.filter(function(x){ return x.url !== k; }); return Promise.resolve(this.e.length < before); };
   Store.prototype.keys = function(){ return Promise.resolve(this.e.map(function(x){ return { url: x.url }; })); };
   return {
-    stores: stores,
+    stores: stores, putLog: putLog, failPut: failPut,
     open: function(name){ if (!stores.has(name)) stores.set(name, new Store()); return Promise.resolve(stores.get(name)); },
     keys: function(){ return Promise.resolve(Array.from(stores.keys())); },
     delete: function(name){ return Promise.resolve(stores.delete(name)); }
@@ -60,6 +62,7 @@ function boot(opt){
   var handlers = {}, msgs = [];
   var caches = opt.caches || makeCaches(), net = opt.net || makeNet();
   var self = {
+    navigator: opt.locks ? { locks: opt.locks } : {},
     registration: { scope: SCOPE },
     location: { origin: new URL(SCOPE).origin },
     addEventListener: function(t, f){ handlers[t] = f; },
@@ -90,4 +93,17 @@ function boot(opt){
     get: function(rel){ return fire('fetch', { request: { url: u(rel), method: 'GET', mode: 'no-cors' } }).done(); } };
 }
 
-module.exports = { boot: boot, makeCaches: makeCaches, makeNet: makeNet, SCOPE: SCOPE, ROOT: ROOT, SRC: SRC, u: u };
+/* ---- pretend Web Locks: requests for the same name run one after another ---- */
+function makeLocks(){
+  var tails = {}, log = { held: 0, maxHeld: 0, requests: 0 };
+  return { log: log, request: function(name, fn){
+    log.requests++;
+    var prev = tails[name] || Promise.resolve();
+    var run = prev.then(function(){ log.held++; log.maxHeld = Math.max(log.maxHeld, log.held);
+      return Promise.resolve().then(fn).finally(function(){ log.held--; }); });
+    tails[name] = run.catch(function(){});
+    return run;
+  } };
+}
+
+module.exports = { makeLocks: makeLocks, boot: boot, makeCaches: makeCaches, makeNet: makeNet, SCOPE: SCOPE, ROOT: ROOT, SRC: SRC, u: u };
