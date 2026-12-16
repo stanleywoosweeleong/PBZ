@@ -58,6 +58,13 @@ async function suite(run, BASE){
     return page.evaluate(function(t){ return caches.open('pbzguide-shell').then(function(c){ return c.match('./index.html'); })
       .then(function(r){ return r ? r.text() : ''; }).then(function(s){ return s.indexOf(t) >= 0; }); }, tag);
   }
+  /* open the app again with the network off; resolves true, or the browser's error */
+  async function reopenOffline(){
+    await ctx.setOffline(true);
+    return page.reload().then(function(){ return true; }, function(e){
+      return page.goto(BASE).then(function(){ return true; }, function(e2){ return String(e2.message).split('\n')[0]; });
+    });
+  }
   async function askForUpdate(){
     var toast = false;
     for (var t = 0; t < 5 && !toast; t++){
@@ -144,20 +151,27 @@ async function suite(run, BASE){
   var wide = [];
   for (var t of ['home', 'steps', 'calc', 'world', 'safe']){
     await tab(t);
-    var w = await page.evaluate(function(){ return [document.documentElement.scrollWidth, window.innerWidth]; });
-    if (w[0] > w[1] + 1) wide.push(t + ' ' + w[0] + '>' + w[1]);
+    var w = await page.evaluate(function(){
+      var W = window.innerWidth, worst = [];
+      document.querySelectorAll('main *, header *, #nav *').forEach(function(el){
+        var r = el.getBoundingClientRect(); if (r.width && r.right > W + 1) worst.push([r.right, el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').join('.') : '') + ' "' + (el.textContent || '').trim().slice(0, 30) + '"']); });
+      worst.sort(function(a, b){ return a[0] - b[0]; });
+      return [document.documentElement.scrollWidth, W, worst.slice(0, 3).map(function(x){ return Math.round(x[0]) + ' ' + x[1]; }).join(' ; ')]; });
+    if (w[0] > w[1] + 1) wide.push(t + ' ' + w[0] + '>' + w[1] + ' [' + w[2] + ']');
   }
   check('12 largest text: no page wider than the screen', wide.length === 0, wide.join(', '));
   await page.click('#fsbtn');
 
   /* 2. reopen with no network (airplane mode in the browser) */
   await tab('calc');
-  await ctx.setOffline(true);
-  await page.reload();
-  check('2 offline reopen: the app opens in English on the calculator', (await page.textContent('#langbtn')) === 'EN' && await page.isVisible('#tab-calc'));
-  await typeIn('ppmIn', '1000');
-  check('2 offline: the calculator still works', /mL/.test(await out()) && !/Infinity|NaN/.test(await out()), await out());
+  var ctl = await page.evaluate(function(){ return !!navigator.serviceWorker.controller; });
+  check('2 the offline copy is in charge of this page', ctl);
+  var off2 = await reopenOffline();
+  check('2 offline reopen: the app opens in English on the calculator', off2 === true && (await page.textContent('#langbtn')) === 'EN' && await page.isVisible('#tab-calc'), off2);
+  if (off2 === true){ await typeIn('ppmIn', '1000');
+    check('2 offline: the calculator still works', /mL/.test(await out()) && !/Infinity|NaN/.test(await out()), await out()); }
   await ctx.setOffline(false);
+  if (off2 !== true){ await page.goto(BASE); await tab('calc'); }
 
   /* 4 + 6. a new version arrives while the calculator is in use; inputs survive the reload */
   await typeIn('ppmIn', '1200'); await typeIn('treesIn', '50');
@@ -178,9 +192,10 @@ async function suite(run, BASE){
   await page.waitForTimeout(4000);
   check('5 cut-off update: no toast', !(await page.isVisible('#toast')));
   check('5 cut-off update: saved app is still the whole old version', await savedIndexHas('e2e version 2') && !(await savedIndexHas('e2e version 3')));
-  await ctx.setOffline(true); await page.reload();
-  check('5 cut-off update: app still opens offline', await page.isVisible('#nav'));
+  var off5 = await reopenOffline();
+  check('5 cut-off update: app still opens offline', off5 === true && await page.isVisible('#nav'), off5);
   await ctx.setOffline(false);
+  if (off5 !== true) await page.goto(BASE);
   delete broken['og.png'];
   var toast5 = await askForUpdate();
   check('5 next check with a good connection: new version offered', toast5 && await savedIndexHas('e2e version 3'));
@@ -201,7 +216,9 @@ async function suite(run, BASE){
   await page.reload();
   check('8 saved language "constructor": picker shown', await page.isVisible('#langpick'));
   await page.click('#langpick [data-lang="en"]');
-  await tab('calc'); await typeIn('ppmIn', '1000');
+  await tab('calc');
+  await page.click('.chip[data-g="prod"][data-v="sc25"]'); await page.click('.chip[data-g="mode"][data-v="ppm"]');
+  await typeIn('ppmIn', '1000');
 
   check('no page errors', errs.length === 0, errs.join(' | '));
 
