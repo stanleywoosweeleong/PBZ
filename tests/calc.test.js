@@ -116,6 +116,9 @@ check('buds 13..33 after spray', e.buds[0] - d, 13); check('buds end', e.buds[1]
 check('MK bloom', e.bloom[0] - d, 62); check('MK harvest', e.harvest[0] - d, 159); check('MK harvest late', e.harvest[1] - d, 179);
 check('NPK 14 days after bloom', e.feed2[0] - e.bloom[0], 14);
 check('GA flush with buds', e.gaFlush[0], e.buds[0]); check('GA3 fruit drop 21 days after bloom start', e.gaFruit[0] - e.bloom[0], 21); check('GA3 fruit drop end', e.gaFruit[1] - e.bloom[1], 35);
+check('flower thinning 20 days after buds', e.thinFlower[0] - e.buds[0], 20); check('flower thinning end', e.thinFlower[1] - e.buds[1], 20);
+check('no-buds check on last bud day', e.noBuds[0], e.buds[1]);
+check('fruit thinning 4 weeks after fruit set', e.thinFruit[0] - e.bloom[0], 35); check('fruit thinning end 6 weeks after fruit set', e.thinFruit[1] - e.bloom[1], 49);
 var m = ctx.planCalc(d, mt);
 check('Monthong harvest early', m.harvest[0] - d, 13 + 55 + 115); check('Monthong harvest late', m.harvest[1] - d, 33 + 60 + 120);
 /* reverse: the spray window must give back the target harvest at its two ends */
