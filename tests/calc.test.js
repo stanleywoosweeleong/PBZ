@@ -193,5 +193,26 @@ check('gaCalc refuses a 50000 L tank', ctx.gaCalc({form:'powder', pct:'10', tank
 check('GA3 ppm impossible', ctx.gaCalc({form:'powder', pct:'0.001', tank:'20', ppm:'15'}).impossible, true);
 check('GA3 ppm normal not impossible', ctx.gaCalc({form:'powder', pct:'10', tank:'20', ppm:'10'}).impossible, false);
 
+/* second review: results worked out from the bucket test are checked too */
+check('bucket test 10 L in 5 s x 180 s = 360 L per tree blocked', ctx.testProblem({flowL:'10', flowS:'5', treeSec:'180'}).k, 'lptTest');
+check('pbzCalc refuses 360 L per tree from timing', ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'200', flowL:'10', flowS:'5', treeSec:'180'}), null);
+check('typed L per tree wins over timing', ctx.testProblem({flowL:'10', flowS:'5', treeSec:'180', lpt:'20'}), null);
+check('tiny seconds: 1 L in 0.001 s blocked', ctx.testProblem({flowL:'1', flowS:'0.001'}).k, 'flow');
+check('2 L a second still allowed', ctx.testProblem({flowL:'10', flowS:'5'}), null);
+var nt=ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'20', flowL:'10', flowS:'30', treeSec:'60'});
+check('normal timing 10 L / 30 s x 60 s = 20 L', nt.lpt, 20, 1e-9);
+check('huge typed number is not a number', isNaN(ctx.num(new Array(401).join('9'))), true);
+var zt=ctx.pbzCalc({prod:'sc25', mode:'ml', amt:'100', tank:'10000', lpt:'0.000001', trees:'1'});
+check('tiny tank need is never 0 tanks', zt.tanks > 0, true); check('tiny tank need rounds up to 1', zt.tanksUp, 1);
+check('% w/w 80 x density 1.5 refused (over 1,000 g/L)', ctx.strength('liquid', 'ww', '80', '1.5'), null);
+check('% w/w 80 x density 1.5 says why', ctx.strengthProblem('liquid', 'ww', '80', '1.5'), 'over');
+check('% w/w 50 x density 1.2 fine', ctx.strength('liquid', 'ww', '50', '1.2').pct, 60, 1e-9);
+check('g/L 1001 refused like % w/v 100.1', ctx.strength('liquid', 'gl', '1001', '') === null && ctx.strength('liquid', 'wv', '100.1', '') === null, true);
+/* wording that a review found misleading stays out */
+check('no "within the range" claim', html.indexOf('strength is within the Thai and Vietnamese range'), -1);
+check('no fixed "under 2%" claim', html.indexOf('under 2%'), -1);
+check('no bare "Ready to spray"', html.indexOf("'Ready to spray'"), -1);
+check('GA3 mixer has the no-red-warning note', /noAlarmNote\('ga'\)/.test(html), true);
+
 console.log((n - fails) + '/' + n + ' checks passed');
 process.exit(fails ? 1 : 0);

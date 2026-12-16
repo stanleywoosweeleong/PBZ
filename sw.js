@@ -50,8 +50,18 @@ function looksLikeApp(buf){
    copy was already cached and the new one differs, "same" when it was stored,
    "fail" on any error. Errors and non-200 responses leave the cache alone, so
    a 404/503 can never replace the app. */
+/* On a weak orchard signal a download can hang. After 60 seconds it is
+   given up as "fail" (the cached app stays as it is), so a stuck request
+   doesn't hold up the next update check. Browsers without AbortController
+   just wait, as before. */
+var TIMEOUT_MS = 60000;
 function refresh(url){
-  return fetch(url, { cache: "no-cache" }).then(function(res){
+  var ctl = (typeof AbortController === "function") ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function(){ ctl.abort(); }, TIMEOUT_MS) : 0;
+  return fetchFresh(url, ctl).then(function(st){ clearTimeout(timer); return st; });
+}
+function fetchFresh(url, ctl){
+  return fetch(url, ctl ? { cache: "no-cache", signal: ctl.signal } : { cache: "no-cache" }).then(function(res){
     if (!res || !res.ok) return "fail";
     return caches.open(CACHE).then(function(c){
       return c.match(url).then(function(old){
