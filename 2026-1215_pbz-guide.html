@@ -107,8 +107,9 @@ ol.steps>li::before{content:counter(s);width:1.6rem;height:1.6rem;font-size:.9re
 .refs li{margin:.45rem 0;word-break:break-word}
 .refs a{color:var(--sea2);font-weight:700}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:3px solid var(--sea);display:flex;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-nav button{flex:1 1 0;min-width:0;border:0;background:none;padding:.4rem .1rem .45rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;font-family:inherit;font-weight:600;font-size:.95rem;line-height:1.15;color:var(--ink2);cursor:pointer;min-height:58px}
+nav button{flex:1 1 0;min-width:0;border:0;background:none;padding:.4rem 0 .45rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;font-family:inherit;font-weight:600;font-size:.95rem;line-height:1.15;color:var(--ink2);cursor:pointer;min-height:58px}
 nav button svg{width:28px;height:28px}
+nav button span{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 nav button[aria-current="page"]{color:var(--sea2);background:#E6F0DC}
 .toast{position:fixed;left:max(.6rem,env(safe-area-inset-left));right:max(.6rem,env(safe-area-inset-right));bottom:calc(68px + env(safe-area-inset-bottom));z-index:40;background:var(--ink);color:#fff;border-radius:10px;padding:.7rem .8rem;display:flex;gap:.5rem;align-items:center;font-weight:700}
 .toast[hidden]{display:none}
@@ -958,7 +959,7 @@ vi: {
 "Harvest. After harvest, the Vietnamese practice sprays gibberellin (usually GA3) at 5–10 ppm with a 20-20-20 or 18-18-18 foliar feed to push strong new shoots for the next season.": "Thu hoạch. Sau thu hoạch, theo cách làm ở Việt Nam, phun gibberellin (thường là GA3) nồng độ 5–10 ppm cùng phân bón lá 20-20-20 hoặc 18-18-18 để đẩy đọt non mạnh cho vụ sau.",
 "Harvest: Monthong 115–120 days after bloom, Ri6 85–100 days, Musang King about 97 days": "Thu hoạch: Monthong 115–120 ngày sau khi hoa nở, Ri6 85–100 ngày, Musang King khoảng 97 ngày",
 "Help the soil break the residue down": "Giúp đất phân hủy dư lượng",
-"Home": "Trang chủ",
+"Home": "Chính",
 "How do you want to work it out?": "Bạn muốn tính theo cách nào?",
 "How does the label give the strength?": "Nhãn ghi nồng độ theo cách nào?",
 "How each country does it": "Cách làm ở từng nước",
@@ -979,7 +980,7 @@ vi: {
 "In the soil": "Trong đất",
 "In your ": "Trong bình ",
 "Indian mango-orchard soil, measured in the field: 58–77 days; some was still in the soil after 300 days; none was found in ripe fruit.": "Đất vườn xoài ở Ấn Độ, đo ngoài đồng: 58–77 ngày; một phần vẫn còn trong đất sau 300 ngày; không tìm thấy trong trái chín.",
-"Install": "Cài đặt",
+"Install": "Cài",
 "Install on Android": "Cài đặt trên Android",
 "Install on a Mac": "Cài đặt trên máy Mac",
 "Install on iPhone or iPad": "Cài đặt trên iPhone hoặc iPad",
@@ -1019,7 +1020,7 @@ vi: {
 "More apps:": "Ứng dụng khác:",
 "More fruit drop": "Rụng trái nhiều hơn",
 "More is not better. Too much gives short fruit stalks, misshapen fruit and a tree that can’t push new shoots.": "Nhiều hơn không phải là tốt hơn. Quá liều làm cuống trái ngắn, trái méo mó và cây không thể ra đọt non mới.",
-"Nations": "Các nước",
+"Nations": "Nước",
 "No new flush after harvest; the tree weakens": "Không ra đọt mới sau thu hoạch; cây suy yếu",
 "No official Philippine durian growing guide that mentions PBZ was found, and nothing on how Philippine farmers generally use it.": "Không tìm thấy hướng dẫn trồng sầu riêng chính thức nào của Philippines có nhắc đến PBZ, cũng không có thông tin về cách nhà vườn Philippines thường dùng PBZ.",
 "No product sold for breaking down PBZ with orchard trial results was found. The Vietnamese method above is a home-made process that received a useful-solution patent in 2023; a Vietnamese provincial government page says farmers use it on mango, plum and durian. Some bacteria in the papers (Klebsiella pneumoniae, Burkholderia cepacia) can make people ill, so don’t culture bacteria yourself from a paper. Charcoal and biochar have only been tried in the lab, and one study found wood biochar did not lessen PBZ’s effect.": "Chưa tìm thấy sản phẩm nào được bán để phân hủy PBZ mà có kết quả thử nghiệm ngoài vườn. Cách làm của Việt Nam ở trên là quy trình tự làm, đã được cấp bằng độc quyền giải pháp hữu ích năm 2023; một trang của chính quyền tỉnh ở Việt Nam cho biết nhà vườn dùng nó cho xoài, mận và sầu riêng. Một số vi khuẩn trong các bài báo (Klebsiella pneumoniae, Burkholderia cepacia) có thể gây bệnh cho người, nên đừng tự nuôi cấy vi khuẩn theo bài báo. Than củi và than sinh học (biochar) mới chỉ được thử trong phòng thí nghiệm, và một nghiên cứu thấy biochar từ gỗ không làm giảm tác dụng của PBZ.",
@@ -1100,7 +1101,7 @@ vi: {
 "Spraying PBZ by drone?": "Phun PBZ bằng máy bay không người lái (drone)?",
 "Spread 8-24-24 or 9-24-24 under the tree: kg per tree = half the canopy diameter in metres (the Calculator works it out)": "Rải phân 8-24-24 hoặc 9-24-24 dưới tán cây: số kg mỗi cây = một nửa đường kính tán tính bằng mét (trang Tính sẽ tính giúp)",
 "Step by step (once per season)": "Từng bước (mỗi vụ một lần)",
-"Steps": "Các bước",
+"Steps": "Bước",
 "Stir the product into a little water first, then pour it into the tank and top up. Add a spreader-sticker. Spray the same day.": "Khuấy thuốc vào một ít nước trước, rồi đổ vào bình và thêm nước cho đủ. Thêm chất bám dính. Phun ngay trong ngày.",
 "Stop watering, drain ditches, clear the mulch": "Ngưng tưới, xả cạn mương, dọn lớp phủ gốc",
 "Strength": "Nồng độ",
