@@ -55,6 +55,7 @@ p{margin:.35rem 0}
 .icard{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:.6rem;margin:.5rem 0}
 .icard .ich{display:flex;align-items:center;gap:.5rem;margin:0 0 .3rem}
 .icard .ich>svg,.icard .ich .ico,.icard .ich .ico svg{width:42px;height:42px;flex:none}
+.cmp{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:.4rem 0}.cmp figure{margin:0;text-align:center;font-weight:700;max-width:7.5rem}.cmp svg{width:72px;height:72px;display:block;margin:0 auto}
 .icard .ich>b,.icard .ich>div{flex:1 1 auto;font-size:1.05rem;font-weight:700;line-height:1.35;text-wrap:balance}
 .icard .icb>p{margin:.4rem 0}.icard .icb>p:first-child{margin-top:0}.icard .icb>p:last-child{margin-bottom:0}
 .icard details.srcd{margin-top:.5rem}
@@ -318,6 +319,8 @@ var IC = {
   cal: svgw('0 0 64 64','<rect x="6" y="10" width="52" height="48" rx="5" fill="#fff" stroke="#3B3B3B" stroke-width="3"/><path d="M6 22h52" stroke="#3B3B3B" stroke-width="3"/><path d="M18 4v12M46 4v12" stroke="#3B3B3B" stroke-width="4" stroke-linecap="round"/><g fill="#3D6B1F"><rect x="14" y="28" width="8" height="7"/><rect x="28" y="28" width="8" height="7"/><rect x="42" y="28" width="8" height="7"/><rect x="14" y="40" width="8" height="7"/></g><rect x="28" y="40" width="8" height="7" fill="#D6A014"/>'),
   /* verdict marks */
   go: svgw('0 0 54 54','<circle cx="27" cy="27" r="25" fill="#1B6E2A"/><path d="M15 28l8 8 16-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  weak: svgw('0 0 64 64','<rect x="29" y="28" width="6" height="32" fill="#6B4A22"/><path d="M32 30L19 17M32 27l11-13M33 36l13-7" stroke="#6B4A22" stroke-width="3" stroke-linecap="round"/><g fill="#C9A24A"><ellipse cx="17" cy="15" rx="6" ry="4"/><ellipse cx="44" cy="12" rx="6" ry="4"/><ellipse cx="48" cy="28" rx="5" ry="3.5"/></g><g fill="#D8B44F"><ellipse cx="13" cy="38" rx="4" ry="2" transform="rotate(30 13 38)"/><ellipse cx="50" cy="45" rx="4" ry="2" transform="rotate(-25 50 45)"/><ellipse cx="19" cy="52" rx="4" ry="2"/></g><path d="M32 40q2 5 0 10" stroke="#2A1606" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 60h52" stroke="#8C6A3A" stroke-width="3"/>'),
+  bark: svgw('0 0 64 64','<rect x="18" y="2" width="28" height="58" fill="#7A5A34"/><path d="M22 6v50M30 4v20M38 8v46M42 30v26" stroke="#5E4426" stroke-width="2"/><path d="M24 22h16v22H24z" fill="#5A3412" stroke="#C9A56A" stroke-width="2"/><path d="M27 28q3 4 1 8M35 26q2 6-1 12" stroke="#2A1606" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M46 40l12-8" stroke="#3B3B3B" stroke-width="3" stroke-linecap="round"/><path d="M56 30l6-4" stroke="#9E9E9E" stroke-width="4" stroke-linecap="round"/><path d="M6 60h52" stroke="#8C6A3A" stroke-width="3"/>'),
   wait: svgw('0 0 54 54','<circle cx="27" cy="27" r="25" fill="#8A5A00"/><path d="M27 13v15l9 6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'),
   stop: svgw('0 0 54 54','<circle cx="27" cy="27" r="25" fill="#A3201B"/><path d="M17 17l20 20M37 17L17 37" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'),
   /* flags (simplified, no text) */
@@ -422,6 +425,8 @@ var REFS = [null,
   ['US Code of Federal Regulations, 40 CFR 180.1098: gibberellins (gibberellic acids GA3 and GA4 + GA7, sodium or potassium gibberellate), exemption from the requirement of a tolerance (64 FR 31505, 11 June 1999).','https://www.law.cornell.edu/cfr/text/40/180.1098'],
   ['Commission Regulation (EU) 2019/89 (paclobutrazol added to Annex II of Regulation (EC) No 396/2005) and Commission Regulation (EU) 2023/1719 (paclobutrazol column replaced): miscellaneous fruits, including mango and durian, 0.01* mg/kg, the limit of analytical determination.','https://eur-lex.europa.eu/eli/reg/2023/1719/oj'],
   ['International Tropical Fruits Network (TFNet). Tropical Fruit – Global Information System: durian, pre-harvest practices (flower and fruit thinning).','http://www.itfnet.org/gfruit/Templates%20English/durian.harv.pre.htm'],
+  ['Nhân Dân (21 Oct 2026). Khó khăn trong xử lý sầu riêng nghịch vụ (difficulties with off-season durian flowering); Dr Trần Thị Mỹ Hạnh, Southern Horticultural Research Institute (SOFRI), Vietnam.','https://nhandan.vn/kho-khan-trong-xu-ly-sau-rieng-nghich-vu-post997066.html'],
+  ['Thai Department of Agriculture, Ministry of Agriculture and Cooperatives (1 Nov 2017). How to deal with root and stem rot (Phytophthora palmivora) in durian.','https://www.moac.go.th/news-preview-392891791804']
 ];
 
 var U = {
@@ -517,11 +522,29 @@ var STEPS = [
 ];
 
 /* readiness check before spraying */
+var WEAK = {
+  t: X('弱树喷了 PBZ 可能会死：先把它们找出来','Weak trees can die after PBZ: find them first','Pokok lemah boleh mati selepas PBZ: cari dahulu'),
+  p1: X('马来西亚农友反映：整块地一起喷，没人留意哪几棵是弱树时，大约 3% 的树会死。我们找不到研究给出数字。越南南部园艺研究所说：树衰弱、根受伤或土还积水时，不要催花。泰国农业厅说：被根腐、茎腐（疫霉菌）弄弱的树会衰退，最后死掉。越南有果农不知道产品里藏着 PBZ，用多了，100 多棵 8–10 年的树叶子掉光，恢复得很慢。','Malaysian farmers report that about 3% of trees die when the whole block is sprayed and nobody noticed which trees were weak. We found no study that gives a number. Vietnam’s Southern Horticultural Research Institute says not to induce flowering when the tree is weak, its roots are damaged or the soil is still waterlogged. Thailand’s Department of Agriculture says trees weakened by root and trunk rot (Phytophthora) decline and finally die. In Vietnam, a grower who unknowingly overdosed with PBZ hidden in a product saw more than 100 trees aged 8–10 years lose their leaves, and they recovered very slowly.','Petani Malaysia melaporkan kira-kira 3% pokok mati bila seluruh blok disembur dan tiada siapa perasan pokok mana yang lemah. Kami tidak jumpa kajian yang memberi angka. Institut Penyelidikan Hortikultur Selatan Vietnam berkata jangan aruh bunga bila pokok lemah, akarnya rosak atau tanah masih bertakung air. Jabatan Pertanian Thailand berkata pokok yang lemah kerana reput akar dan batang (Phytophthora) merosot dan akhirnya mati. Di Vietnam, seorang penanam yang terlebih dos PBZ tersembunyi dalam satu produk tanpa sedar melihat lebih 100 pokok berumur 8–10 tahun gugur daun, dan pokok itu pulih sangat perlahan.'),
+  h: X('喷之前走一遍整块地，逐棵看。有下面任何一项，这棵树就不要喷：','Before spraying, walk the block and look at every tree. Don’t spray a tree if any of these is true:','Sebelum sembur, jalan seluruh blok dan lihat setiap pokok. Jangan sembur pokok jika ada salah satu ini:'),
+  li: [
+    X('树干流胶，或在树头刮开一点皮，看到褐色、湿烂的木（根腐、茎腐）','The trunk oozes, or bark scraped near the base shows brown, wet, rotten wood (root and trunk rot)','Batang mengeluarkan getah, atau kulit yang dikikis dekat pangkal menunjukkan kayu perang, basah dan reput (reput akar dan batang)'),
+    X('叶子发黄、一直掉，树冠变稀','Leaves are yellowing or keep falling, and the canopy is thin','Daun menguning atau terus gugur, dan kanopi jarang'),
+    X('健康的新梢少于 2 批','Fewer than 2 healthy flushes','Kurang daripada 2 pucuk sihat'),
+    X('淹过水、根受伤，或土还积水','Flooded, roots damaged, or the soil is still waterlogged','Pernah dinaiki air, akar rosak, atau tanah masih bertakung air')
+  ],
+  p2: X('给这些树做记号（绑一条布或在树干上涂漆），这一季不喷 PBZ。治好根腐茎腐、做好排水、施肥，让它长出 2 批健康的梢；它也可以在干旱后自然开花。下一季再检查。','Mark those trees (tie a ribbon or paint the trunk) and leave them out of this season’s PBZ spray. Treat the rot, drain the soil, feed it and let it grow 2 healthy flushes; it can still flower naturally after a dry spell. Check it again next season.','Tanda pokok itu (ikat reben atau cat batang) dan jangan sembur PBZ padanya musim ini. Rawat reput, keringkan tanah, beri baja dan biarkan ia keluarkan 2 pucuk sihat; ia masih boleh berbunga secara semula jadi selepas musim kering. Semak semula musim depan.'),
+  pics: [
+    ['tree', X('健康：可以喷','Healthy: spray','Sihat: sembur')],
+    ['weak', X('弱树：不要喷','Weak: leave out','Lemah: jangan sembur')],
+    ['bark', X('刮皮见褐色湿木：根腐茎腐','Brown, wet wood under the bark: rot','Kayu perang basah bawah kulit: reput')]
+  ],
+  src: [70,71,12]
+};
 var READY = [
   { k:'flush', t:X('已经养好至少 2 批梢，全园七成以上的叶到了半老/老叶','At least 2 flushes are done and over 70% of the orchard’s leaves are half-mature or mature','Sekurang-kurangnya 2 pucuk sudah siap dan lebih 70% daun kebun separuh matang atau matang'),
     no:X('再等一批梢。泰国做法：少于七成叶到半老阶段就等下一批。','Wait for another flush. Thai practice: if under 70% of leaves are half-mature, wait for the next one.','Tunggu satu pucuk lagi. Amalan Thailand: jika kurang 70% daun separuh matang, tunggu pucuk seterusnya.'), src:[4] },
-  { k:'health', t:X('树健康：没有树干流胶、根腐，叶上没有明显病虫害','The tree is healthy: no trunk gummosis or root rot, no obvious pests or disease on the leaves','Pokok sihat: tiada gumosis batang atau reput akar, tiada perosak atau penyakit ketara pada daun'),
-    no:X('先治树，不要催花。越南资料只对没有病虫害的健康梢处理。','Treat the tree first; don’t induce. Vietnamese guidance treats only healthy flushes free of pests and disease.','Rawat pokok dahulu; jangan aruh. Panduan Vietnam hanya merawat pucuk sihat tanpa perosak dan penyakit.'), src:[7] },
+  { k:'health', t:X('每棵要喷的树都看过了：弱树已做记号、不喷（看上面的红框）','I looked at every tree to be sprayed; weak trees are marked and left out (see the red box above)','Saya sudah lihat setiap pokok yang akan disembur; pokok lemah ditanda dan tidak disembur (lihat kotak merah di atas)'),
+    no:X('先走一遍整块地，逐棵看，弱树做记号、不喷。弱树喷了 PBZ 可能会死。越南资料只处理没有病虫害的健康梢。','Walk the block first, look at each tree, and mark the weak ones to leave out. A weak tree can die after PBZ. Vietnamese guidance treats only healthy flushes free of pests and disease.','Jalan seluruh blok dahulu, lihat setiap pokok, dan tanda pokok lemah supaya tidak disembur. Pokok lemah boleh mati selepas PBZ. Panduan Vietnam hanya merawat pucuk sihat tanpa perosak dan penyakit.'), src:[7,70,71] },
   { k:'age', t:X('是成年结果树（泰国做法写的是 8–15 年的树）','The tree is a mature bearing tree (the Thai protocol is written for 8–15-year-old trees)','Pokok matang yang sudah berbuah (protokol Thailand untuk pokok 8–15 tahun)'),
     no:X('幼树先不要用。泰国试验：5 年树喷了 PBZ，果重从 2.65 公斤降到 2.05 公斤。','Leave young trees out. A Thai trial: on 5-year-old trees PBZ cut fruit weight from 2.65 kg to 2.05 kg.','Jangan guna pada pokok muda. Ujian Thailand: pada pokok 5 tahun, PBZ menurunkan berat buah dari 2.65 kg ke 2.05 kg.'), src:[2,4] },
   { k:'fruit', t:X('树上没有挂果','The tree is not carrying fruit','Pokok tidak sedang berbuah'),
@@ -876,6 +899,21 @@ if (FIRST_LAUNCH) LANG = 'zh';
    Numbers, units, ppm, mL/L and citations are kept as in English. */
 var XL = {
 vi: {
+"Weak trees can die after PBZ: find them first": "Cây yếu có thể chết sau khi xử lý PBZ: hãy tìm ra chúng trước",
+"Malaysian farmers report that about 3% of trees die when the whole block is sprayed and nobody noticed which trees were weak. We found no study that gives a number. Vietnam’s Southern Horticultural Research Institute says not to induce flowering when the tree is weak, its roots are damaged or the soil is still waterlogged. Thailand’s Department of Agriculture says trees weakened by root and trunk rot (Phytophthora) decline and finally die. In Vietnam, a grower who unknowingly overdosed with PBZ hidden in a product saw more than 100 trees aged 8–10 years lose their leaves, and they recovered very slowly.": "Nông dân Malaysia cho biết khoảng 3% số cây chết khi phun cả lô mà không ai để ý cây nào đang yếu. Chúng tôi không tìm thấy nghiên cứu nào đưa ra con số. Viện Cây ăn quả miền Nam (Việt Nam) khuyên không xử lý ra hoa khi cây đang suy yếu, bộ rễ bị tổn thương hoặc đất còn ngập úng. Cục Nông nghiệp Thái Lan cho biết cây bị thối rễ, xì mủ thân (Phytophthora) làm suy yếu sẽ tàn lụi và cuối cùng chết. Ở Việt Nam, một nhà vườn vô tình dùng quá liều PBZ giấu trong một sản phẩm đã thấy hơn 100 cây 8–10 năm tuổi rụng lá hàng loạt, và cây phục hồi rất chậm.",
+"Before spraying, walk the block and look at every tree. Don’t spray a tree if any of these is true:": "Trước khi phun, đi hết lô và xem từng cây. Không phun cây nào có bất kỳ điều nào sau đây:",
+"The trunk oozes, or bark scraped near the base shows brown, wet, rotten wood (root and trunk rot)": "Thân xì mủ, hoặc cạo vỏ gần gốc thấy gỗ nâu, ướt, thối (thối rễ, xì mủ thân)",
+"Leaves are yellowing or keep falling, and the canopy is thin": "Lá vàng hoặc rụng liên tục, tán thưa",
+"Healthy: spray": "Khỏe: phun",
+"Weak: leave out": "Yếu: không phun",
+"Brown, wet wood under the bark: rot": "Gỗ nâu, ướt dưới vỏ: thối",
+"Fewer than 2 healthy flushes": "Ít hơn 2 cơi đọt khỏe",
+"Flooded, roots damaged, or the soil is still waterlogged": "Bị ngập, rễ bị tổn thương, hoặc đất còn ngập úng",
+"Mark those trees (tie a ribbon or paint the trunk) and leave them out of this season’s PBZ spray. Treat the rot, drain the soil, feed it and let it grow 2 healthy flushes; it can still flower naturally after a dry spell. Check it again next season.": "Đánh dấu những cây đó (buộc dây vải hoặc sơn thân) và không phun PBZ cho chúng mùa này. Trị thối, thoát nước, bón phân và để cây ra 2 cơi đọt khỏe; cây vẫn có thể ra hoa tự nhiên sau một đợt khô hạn. Kiểm tra lại vào mùa sau.",
+"I looked at every tree to be sprayed; weak trees are marked and left out (see the red box above)": "Tôi đã xem từng cây sẽ phun; cây yếu đã được đánh dấu và để ra ngoài (xem khung đỏ ở trên)",
+"Walk the block first, look at each tree, and mark the weak ones to leave out. A weak tree can die after PBZ. Vietnamese guidance treats only healthy flushes free of pests and disease.": "Đi hết lô trước, xem từng cây, và đánh dấu cây yếu để không phun. Cây yếu có thể chết sau khi xử lý PBZ. Hướng dẫn của Việt Nam chỉ xử lý những cơi đọt khỏe, không sâu bệnh.",
+"PBZ is not a fertiliser and won’t rescue a weak tree; a weak tree can even die after it. Get the tree healthy first.": "PBZ không phải phân bón và không cứu được cây yếu; cây yếu thậm chí có thể chết sau khi dùng. Hãy làm cây khỏe trước.",
+"Count and spray healthy trees only. A weak tree can die after PBZ: find and mark the weak trees first (see the Steps page).": "Chỉ tính và phun cây khỏe. Cây yếu có thể chết sau khi xử lý PBZ: hãy tìm và đánh dấu cây yếu trước (xem trang Bước).",
 "“{0}” must be at least {1}. Check for a missing digit.": "“{0}” phải ít nhất là {1}. Hãy kiểm tra xem có thiếu chữ số nào không.",
 "Product per tank": "Lượng thuốc mỗi bình",
 "Strength on the label": "Nồng độ ghi trên nhãn",
@@ -1155,7 +1193,6 @@ vi: {
 "PBZ as a soil drench: it lingers and is hard to recover from.": "Tưới gốc PBZ: tồn lưu lâu và cây khó phục hồi.",
 "PBZ blocks one step in how the plant makes gibberellin (the enzyme ent-kaurene oxidase). With less gibberellin, shoots grow shorter.": "PBZ chặn một bước trong quá trình cây tạo ra gibberellin (enzyme ent-kaurene oxidase). Khi ít gibberellin, đọt mọc ngắn lại.",
 "PBZ is moderately toxic to fish and water fleas: at 23.6 mg per litre, half the fish die within 4 days. It is very toxic to water plants such as duckweed: 0.0082 mg per litre halves their growth. It is also moderately toxic to bees and earthworms. A 1,000 ppm spray mix is about 40 times stronger than the level that kills half the fish.<\/p><p>It stays long in the soil; on slopes, rain that washes treated soil into drains and ponds carries the PBZ with it. So mix and rinse the sprayer well away from fish ponds, drains and streams, and never pour leftover spray into water.": "PBZ có độc tính trung bình với cá và rận nước: ở mức 23.6 mg mỗi lít, một nửa số cá chết trong vòng 4 ngày. Thuốc rất độc với cây thủy sinh như bèo tấm: 0.0082 mg mỗi lít làm chúng giảm một nửa tốc độ sinh trưởng. Thuốc cũng có độc tính trung bình với ong và giun đất. Dung dịch phun 1,000 ppm đậm đặc hơn khoảng 40 lần so với mức làm chết một nửa số cá.<\/p><p>Thuốc tồn lưu lâu trong đất; ở đất dốc, nước mưa cuốn đất đã xử lý xuống mương và ao sẽ mang theo PBZ. Vì vậy hãy pha thuốc và rửa bình phun thật xa ao cá, mương rãnh và sông suối, và không bao giờ đổ thuốc thừa xuống nước.",
-"PBZ is not a fertiliser and won’t rescue a weak tree. Get the tree healthy first.": "PBZ không phải là phân bón và không cứu được cây yếu. Hãy làm cho cây khỏe trước.",
 "PBZ is paclobutrazol, also sold under trade names such as Cultar. It lowers gibberellin inside the tree, so new shoots grow less and the tree turns to flowering more easily when the weather is dry.": "PBZ là paclobutrazol, cũng được bán dưới các tên thương mại như Cultar. Thuốc làm giảm gibberellin trong cây, nên đọt non mới mọc ít lại và cây dễ chuyển sang ra hoa hơn khi trời khô.",
 "PBZ may still be in the tree or soil. Skip it this season and see the Risks page on recovery.": "PBZ có thể vẫn còn trong cây hoặc trong đất. Vụ này bỏ qua, và xem trang Rủi ro về việc phục hồi.",
 "PBZ: less leaf growth, more flowers on durian": "PBZ: sầu riêng ra ít lá hơn, ra nhiều hoa hơn",
@@ -1248,7 +1285,6 @@ vi: {
 "The same paper warns that long-term PBZ use leaves residues and can harm the tree, and cites an export residue limit of 0.05 mg/kg.": "Cùng bài báo đó cảnh báo rằng dùng PBZ lâu dài sẽ để lại dư lượng và có thể làm hại cây, và nêu mức dư lượng cho hàng xuất khẩu là 0.05 mg/kg.",
 "The same trial: fruit on 5-year-old trees fell from 2.65 kg to 2.05 kg.": "Cùng thử nghiệm đó: trái trên cây 5 năm tuổi giảm từ 2.65 kg xuống 2.05 kg.",
 "The tree is a mature bearing tree (the Thai protocol is written for 8–15-year-old trees)": "Cây đã trưởng thành, đang cho trái (quy trình của Thái Lan viết cho cây 8–15 năm tuổi)",
-"The tree is healthy: no trunk gummosis or root rot, no obvious pests or disease on the leaves": "Cây khỏe: không chảy mủ thân, không thối rễ, lá không có sâu bệnh rõ ràng",
 "The tree is not carrying fruit": "Cây không đang mang trái",
 "These dates are this app’s estimate, adding up the day counts in the sources: watering stops 7 days before spraying, buds come 20–40 days after the dry spell starts (Vietnam’s official handbook), and bud-to-bloom and bloom-to-harvest use the published figures for the variety. Weather can move the real dates a lot; heavy rain delays them.": "Các ngày này là ước tính của ứng dụng, cộng dồn số ngày trong các nguồn: ngưng tưới 7 ngày trước khi phun, mầm hoa ra 20–40 ngày sau khi bắt đầu khô hạn (sổ tay chính thức của Việt Nam), còn từ mầm đến nở hoa và từ nở hoa đến thu hoạch dùng số liệu đã công bố cho giống đó. Thời tiết có thể làm ngày thực tế lệch nhiều; mưa lớn sẽ làm chậm lại.",
 "Thiourea (used in Thailand to wake buds): banned in Vietnam.": "Thiourea (ở Thái Lan dùng để đánh thức mầm): bị cấm ở Việt Nam.",
@@ -1265,7 +1301,6 @@ vi: {
 "Too much PBZ makes it hard for the tree to push new shoots; relying on it season after season exhausts the tree quickly. An Australian mango trial: the same soil dose two years in a row tended to lower yields, and more than 4 mL active ingredient per tree made flower panicles bunch up.": "Dùng quá nhiều PBZ làm cây khó ra chồi mới; dựa vào thuốc này vụ này qua vụ khác làm cây kiệt sức nhanh. Một thử nghiệm trên xoài ở Úc: cùng một liều tưới đất hai năm liên tiếp có xu hướng làm giảm năng suất, và hơn 4 mL hoạt chất mỗi cây làm chùm hoa bị chụm lại.",
 "Too strong: this tank is ": "Quá đậm đặc: bình này là ",
 "Total ": "Tổng ",
-"Treat the tree first; don’t induce. Vietnamese guidance treats only healthy flushes free of pests and disease.": "Chữa cho cây trước; chưa xử lý ra hoa. Hướng dẫn của Việt Nam chỉ xử lý trên các cơi đọt khỏe, không sâu bệnh.",
 "Trees per tank": "Số cây mỗi bình",
 "US crop-field soils, measured in the field: 175–252 days.": "Đất ruộng hoa màu ở Mỹ, đo ngoài đồng: 175–252 ngày.",
 "US orchard soils, measured in the field: 450–950 days (about 1¼ to 2½ years).": "Đất vườn cây ăn trái ở Mỹ, đo ngoài đồng: 450–950 ngày (khoảng 1¼ đến 2½ năm).",
@@ -1310,6 +1345,21 @@ vi: {
 "Đắk Lắk (Vietnam) reported products labelled “organic” or “biological” that listed no ingredients but contained Paclo. Farmers used them without knowing, on top of their normal PBZ spray, and overdosed. Buy only products whose label states the ingredients and amounts.": "Đắk Lắk (Việt Nam) ghi nhận có sản phẩm dán nhãn “hữu cơ” hoặc “sinh học” không ghi thành phần nhưng lại chứa Paclo. Bà con dùng mà không biết, cộng thêm lần phun PBZ bình thường, nên bị quá liều. Chỉ mua sản phẩm có nhãn ghi rõ thành phần và hàm lượng."
 },
 km: {
+"Weak trees can die after PBZ: find them first": "ដើមឈើខ្សោយអាចងាប់ក្រោយពេលប្រើ PBZ៖ រកពួកវាឱ្យឃើញជាមុនសិន",
+"Malaysian farmers report that about 3% of trees die when the whole block is sprayed and nobody noticed which trees were weak. We found no study that gives a number. Vietnam’s Southern Horticultural Research Institute says not to induce flowering when the tree is weak, its roots are damaged or the soil is still waterlogged. Thailand’s Department of Agriculture says trees weakened by root and trunk rot (Phytophthora) decline and finally die. In Vietnam, a grower who unknowingly overdosed with PBZ hidden in a product saw more than 100 trees aged 8–10 years lose their leaves, and they recovered very slowly.": "កសិករម៉ាឡេស៊ីរាយការណ៍ថា ប្រហែល 3% នៃដើមឈើងាប់ ពេលបាញ់ទាំងចម្ការ ហើយគ្មាននរណាកត់សម្គាល់ថាដើមណាខ្សោយ។ យើងមិនបានរកឃើញការសិក្សាណាដែលផ្តល់តួលេខនោះទេ។ វិទ្យាស្ថានស្រាវជ្រាវសាកវប្បកម្មភាគខាងត្បូងវៀតណាម ណែនាំកុំជំរុញឱ្យចេញផ្កា ពេលដើមឈើខ្សោយ ឫសរងការខូចខាត ឬដីនៅលិចទឹក។ នាយកដ្ឋានកសិកម្មថៃនិយាយថា ដើមឈើដែលខ្សោយដោយសាររលួយឫស និងរលួយគល់ (Phytophthora) នឹងទ្រុឌទ្រោម ហើយចុងក្រោយងាប់។ នៅវៀតណាម អ្នកដាំម្នាក់ដែលប្រើ PBZ លាក់ក្នុងផលិតផលមួយលើសកម្រិតដោយមិនដឹងខ្លួន បានឃើញដើមឈើអាយុ 8–10 ឆ្នាំជាង 100 ដើមជ្រុះស្លឹក ហើយវាជាសះស្បើយយឺតណាស់។",
+"Before spraying, walk the block and look at every tree. Don’t spray a tree if any of these is true:": "មុនពេលបាញ់ ដើរពេញចម្ការ ហើយមើលគ្រប់ដើម។ កុំបាញ់ដើមណាដែលមានចំណុចណាមួយខាងក្រោម៖",
+"The trunk oozes, or bark scraped near the base shows brown, wet, rotten wood (root and trunk rot)": "គល់ហូរជ័រ ឬពេលកោសសំបកជិតគល់ ឃើញឈើពណ៌ត្នោត សើម និងរលួយ (រលួយឫស និងរលួយគល់)",
+"Leaves are yellowing or keep falling, and the canopy is thin": "ស្លឹកលឿង ឬជ្រុះជាប់ៗ ហើយគុម្ពស្លឹកស្តើង",
+"Healthy: spray": "ល្អ៖ បាញ់",
+"Weak: leave out": "ខ្សោយ៖ កុំបាញ់",
+"Brown, wet wood under the bark: rot": "ឈើពណ៌ត្នោតសើមក្រោមសំបក៖ រលួយ",
+"Fewer than 2 healthy flushes": "មានពន្លកដែលមានសុខភាពល្អតិចជាង 2 ជំនាន់",
+"Flooded, roots damaged, or the soil is still waterlogged": "ធ្លាប់លិចទឹក ឫសខូច ឬដីនៅតែលិចទឹក",
+"Mark those trees (tie a ribbon or paint the trunk) and leave them out of this season’s PBZ spray. Treat the rot, drain the soil, feed it and let it grow 2 healthy flushes; it can still flower naturally after a dry spell. Check it again next season.": "ចំណាំដើមទាំងនោះ (ចងខ្សែក្រណាត់ ឬលាបថ្នាំលើគល់) ហើយកុំបាញ់ PBZ លើវារដូវនេះ។ ព្យាបាលការរលួយ បង្ហូរទឹកចេញពីដី ដាក់ជី ហើយទុកឱ្យវាចេញពន្លកល្អ 2 ជំនាន់ វានៅតែអាចចេញផ្កាដោយធម្មជាតិក្រោយរដូវប្រាំង។ ពិនិត្យម្តងទៀតនៅរដូវក្រោយ។",
+"I looked at every tree to be sprayed; weak trees are marked and left out (see the red box above)": "ខ្ញុំបានមើលគ្រប់ដើមដែលនឹងបាញ់ ដើមខ្សោយត្រូវបានចំណាំ ហើយមិនបាញ់ (មើលប្រអប់ក្រហមខាងលើ)",
+"Walk the block first, look at each tree, and mark the weak ones to leave out. A weak tree can die after PBZ. Vietnamese guidance treats only healthy flushes free of pests and disease.": "ដើរពេញចម្ការជាមុន មើលគ្រប់ដើម ហើយចំណាំដើមខ្សោយកុំឱ្យបាញ់។ ដើមឈើខ្សោយអាចងាប់ក្រោយពេលប្រើ PBZ។ ការណែនាំរបស់វៀតណាមធ្វើតែលើពន្លកដែលមានសុខភាពល្អ គ្មានសត្វល្អិត និងជំងឺ។",
+"PBZ is not a fertiliser and won’t rescue a weak tree; a weak tree can even die after it. Get the tree healthy first.": "PBZ មិនមែនជាជីទេ ហើយមិនអាចសង្គ្រោះដើមឈើខ្សោយបានទេ ដើមខ្សោយថែមទាំងអាចងាប់ក្រោយប្រើវា។ ធ្វើឱ្យដើមឈើមានសុខភាពល្អជាមុនសិន។",
+"Count and spray healthy trees only. A weak tree can die after PBZ: find and mark the weak trees first (see the Steps page).": "រាប់ និងបាញ់តែដើមឈើមានសុខភាពល្អ។ ដើមខ្សោយអាចងាប់ក្រោយពេលប្រើ PBZ៖ រក ហើយចំណាំដើមខ្សោយជាមុនសិន (មើលទំព័រ ជំហាន)។",
 "“{0}” must be at least {1}. Check for a missing digit.": "“{0}” ត្រូវតែយ៉ាងហោចណាស់ {1}។ សូមពិនិត្យមើលថាមានខ្ទង់លេខខ្វះឬអត់។",
 "Product per tank": "បរិមាណផលិតផលក្នុងមួយធុង",
 "Strength on the label": "កំហាប់នៅលើស្លាក",
@@ -1587,7 +1637,6 @@ km: {
 "PBZ as a soil drench: it lingers and is hard to recover from.": "ការស្រោចគល់ PBZ៖ វានៅយូរក្នុងដី ហើយពិបាកឱ្យដើមងើបឡើងវិញ។",
 "PBZ blocks one step in how the plant makes gibberellin (the enzyme ent-kaurene oxidase). With less gibberellin, shoots grow shorter.": "PBZ រារាំងជំហានមួយក្នុងរបៀបដែលរុក្ខជាតិបង្កើត gibberellin (អង់ស៊ីម ent-kaurene oxidase)។ ពេល gibberellin តិច ត្រួយលូតខ្លីជាងមុន។",
 "PBZ is moderately toxic to fish and water fleas: at 23.6 mg per litre, half the fish die within 4 days. It is very toxic to water plants such as duckweed: 0.0082 mg per litre halves their growth. It is also moderately toxic to bees and earthworms. A 1,000 ppm spray mix is about 40 times stronger than the level that kills half the fish.<\/p><p>It stays long in the soil; on slopes, rain that washes treated soil into drains and ponds carries the PBZ with it. So mix and rinse the sprayer well away from fish ponds, drains and streams, and never pour leftover spray into water.": "PBZ មានជាតិពុលកម្រិតមធ្យមចំពោះត្រី និងចៃទឹក (water flea)៖ នៅ 23.6 mg ក្នុងមួយលីត្រ ត្រីពាក់កណ្តាលងាប់ក្នុងរយៈពេល 4 ថ្ងៃ។ វាពុលខ្លាំងចំពោះរុក្ខជាតិទឹកដូចជា duckweed (រុក្ខជាតិអណ្តែតទឹកតូចៗ)៖ 0.0082 mg ក្នុងមួយលីត្រ ធ្វើឱ្យវាលូតលាស់ថយពាក់កណ្តាល។ វាក៏មានជាតិពុលកម្រិតមធ្យមចំពោះឃ្មុំ និងជន្លេនដែរ។ ទឹកថ្នាំបាញ់ 1,000 ppm ខ្លាំងជាងកម្រិតដែលសម្លាប់ត្រីពាក់កណ្តាលប្រហែល 40 ដង។<\/p><p>វានៅយូរក្នុងដី។ នៅលើដីជម្រាល ទឹកភ្លៀងដែលនាំដីដែលមានថ្នាំហូរចូលប្រឡាយ និងស្រះ ក៏នាំ PBZ ទៅជាមួយដែរ។ ដូច្នេះ ត្រូវលាយថ្នាំ និងលាងម៉ាស៊ីនបាញ់ឱ្យឆ្ងាយពីស្រះត្រី ប្រឡាយ និងអូរ ហើយកុំចាក់ទឹកថ្នាំដែលនៅសល់ចូលក្នុងទឹកដាច់ខាត។",
-"PBZ is not a fertiliser and won’t rescue a weak tree. Get the tree healthy first.": "PBZ មិនមែនជាជីទេ ហើយមិនអាចសង្គ្រោះដើមឈើខ្សោយបានទេ។ ធ្វើឱ្យដើមឈើមានសុខភាពល្អជាមុនសិន។",
 "PBZ is paclobutrazol, also sold under trade names such as Cultar. It lowers gibberellin inside the tree, so new shoots grow less and the tree turns to flowering more easily when the weather is dry.": "PBZ គឺ paclobutrazol ដែលលក់ក្រោមឈ្មោះពាណិជ្ជកម្មដូចជា Cultar។ វាបន្ថយ gibberellin (អរម៉ូនជីប៊ែរេលីន) នៅក្នុងដើមឈើ ដូច្នេះត្រួយថ្មីលូតលាស់តិច ហើយដើមឈើងាយចេញផ្កាជាងមុន នៅពេលអាកាសធាតុរាំងស្ងួត។",
 "PBZ may still be in the tree or soil. Skip it this season and see the Risks page on recovery.": "PBZ អាចនៅសល់ក្នុងដើម ឬក្នុងដី។ សូមរំលងរដូវនេះ ហើយមើលទំព័រហានិភ័យ ស្តីពីការស្តារឡើងវិញ។",
 "PBZ: less leaf growth, more flowers on durian": "PBZ៖ ស្លឹកលូតតិច ផ្កាច្រើនលើធុរេន",
@@ -1682,7 +1731,6 @@ km: {
 "The same paper warns that long-term PBZ use leaves residues and can harm the tree, and cites an export residue limit of 0.05 mg/kg.": "ឯកសារដដែលនេះព្រមានថា ការប្រើ PBZ យូរអង្វែងបន្សល់សំណល់ ហើយអាចធ្វើឱ្យខូចដើម ព្រមទាំងលើកឡើងពីកម្រិតសំណល់សម្រាប់ការនាំចេញ 0.05 mg/kg។",
 "The same trial: fruit on 5-year-old trees fell from 2.65 kg to 2.05 kg.": "ការសាកល្បងដដែល៖ ផ្លែលើដើមអាយុ 5 ឆ្នាំ ធ្លាក់ពី 2.65 kg មក 2.05 kg។",
 "The tree is a mature bearing tree (the Thai protocol is written for 8–15-year-old trees)": "ដើមជាដើមធំដែលកំពុងបង្កើតផល (ពិធីសារថៃសរសេរសម្រាប់ដើមអាយុ 8–15 ឆ្នាំ)",
-"The tree is healthy: no trunk gummosis or root rot, no obvious pests or disease on the leaves": "ដើមមានសុខភាពល្អ៖ គ្មានជំងឺហូរជ័រលើដើម ឬរលួយឫស គ្មានសត្វល្អិត ឬជំងឺច្បាស់ៗលើស្លឹក",
 "The tree is not carrying fruit": "ដើមមិនកំពុងមានផ្លែ",
 "These dates are this app’s estimate, adding up the day counts in the sources: watering stops 7 days before spraying, buds come 20–40 days after the dry spell starts (Vietnam’s official handbook), and bud-to-bloom and bloom-to-harvest use the published figures for the variety. Weather can move the real dates a lot; heavy rain delays them.": "កាលបរិច្ឆេទទាំងនេះជាការប៉ាន់ស្មានរបស់កម្មវិធីនេះ ដោយបូកចំនួនថ្ងៃពីប្រភពនានា៖ ឈប់ស្រោចទឹក 7 ថ្ងៃមុនបាញ់ ពន្លកចេញ 20–40 ថ្ងៃក្រោយចាប់ផ្តើមរាំងស្ងួត (សៀវភៅណែនាំផ្លូវការរបស់វៀតណាម) ហើយពីពន្លកដល់ផ្ការីក និងពីផ្ការីកដល់ប្រមូលផល ប្រើតួលេខដែលបានចុះផ្សាយសម្រាប់ពូជនោះ។ អាកាសធាតុអាចធ្វើឱ្យកាលបរិច្ឆេទពិតប្រាកដប្រែប្រួលច្រើន; ភ្លៀងធ្លាក់ខ្លាំងធ្វើឱ្យយឺត។",
 "Thiourea (used in Thailand to wake buds): banned in Vietnam.": "Thiourea (ប្រើនៅថៃដើម្បីដាស់ពន្លក)៖ ត្រូវបានហាមឃាត់នៅវៀតណាម។",
@@ -1699,7 +1747,6 @@ km: {
 "Too much PBZ makes it hard for the tree to push new shoots; relying on it season after season exhausts the tree quickly. An Australian mango trial: the same soil dose two years in a row tended to lower yields, and more than 4 mL active ingredient per tree made flower panicles bunch up.": "PBZ ច្រើនពេកធ្វើឱ្យដើមពិបាកចេញត្រួយថ្មី ការពឹងលើវារដូវនេះទៅរដូវនោះធ្វើឱ្យដើមអស់កម្លាំងយ៉ាងឆាប់។ ការសាកល្បងលើស្វាយនៅអូស្ត្រាលី៖ ការដាក់កម្រិតដូចគ្នាលើដីពីរឆ្នាំជាប់គ្នា មាននិន្នាការធ្វើឱ្យទិន្នផលធ្លាក់ចុះ ហើយសារធាតុសកម្មលើស 4 mL ក្នុងមួយដើមធ្វើឱ្យចង្កោមផ្កាដុះកកកុញ។",
 "Too strong: this tank is ": "ខ្លាំងពេក៖ ធុងនេះមានកំហាប់ ",
 "Total ": "សរុប ",
-"Treat the tree first; don’t induce. Vietnamese guidance treats only healthy flushes free of pests and disease.": "ព្យាបាលដើមជាមុនសិន កុំជំរុញឱ្យចេញផ្កា។ ការណែនាំរបស់វៀតណាមអនុវត្តតែលើត្រួយដែលល្អ គ្មានសត្វល្អិត និងជំងឺប៉ុណ្ណោះ។",
 "Trees per tank": "ចំនួនដើមក្នុងមួយធុង",
 "US crop-field soils, measured in the field: 175–252 days.": "ដីចម្ការដំណាំនៅអាមេរិក វាស់នៅទីវាល៖ 175–252 ថ្ងៃ។",
 "US orchard soils, measured in the field: 450–950 days (about 1¼ to 2½ years).": "ដីចម្ការនៅអាមេរិក វាស់នៅទីវាល៖ 450–950 ថ្ងៃ (ប្រហែល 1¼ ទៅ 2½ ឆ្នាំ)។",
@@ -1764,6 +1811,9 @@ function srcBox(arr){
 }
 function icard(cls, ic, title, body, src){
   return '<div class="icard '+(cls||'')+'"><div class="ich">'+ic+(title?'<b>'+title+'</b>':'')+'</div>'+(body?'<div class="icb">'+body+'</div>':'')+srcBox(src)+'</div>';
+}
+function weakCard(){
+  return icard('m-red', IC.weak, L(WEAK.t), '<p>'+L(WEAK.p1)+'</p><div class="cmp">'+WEAK.pics.map(function(x){ return '<figure>'+IC[x[0]]+'<figcaption>'+L(x[1])+'</figcaption></figure>'; }).join('')+'</div><p><b>'+L(WEAK.h)+'</b></p><ul class="clean">'+WEAK.li.map(function(x){ return '<li>'+L(x)+'</li>'; }).join('')+'</ul><p>'+L(WEAK.p2)+'</p>', WEAK.src);
 }
 function chip(group, val, label, on, extra){
   return '<button type="button" class="chip'+(extra||'')+'" data-g="'+group+'" data-v="'+esc(val)+'" aria-pressed="'+(on?'true':'false')+'">'+label+'</button>';
@@ -1856,7 +1906,7 @@ function renderHome(){
   s+='<div class="note"><p><b>'+T('先记住三件事','Three things to keep in mind','Tiga perkara untuk diingat')+'</b></p><ul class="clean">'+
     '<li>'+T('PBZ 只喷在叶上。越南资料明确说不要施进土里，因为会在土里留两年以上。','Spray PBZ on the leaves only. Vietnamese sources say plainly not to put it in the soil, because it stays there for over two years.','Sembur PBZ pada daun sahaja. Sumber Vietnam jelas berkata jangan letak dalam tanah, kerana ia kekal lebih dua tahun.')+'</li>'+
     '<li>'+T('不是越多越好。用多了果梗变短、果畸形、树抽不出新梢。','More is not better. Too much gives short fruit stalks, misshapen fruit and a tree that can’t push new shoots.','Lebih banyak bukan lebih baik. Berlebihan memberi tangkai buah pendek, buah cacat dan pokok yang tidak dapat keluar pucuk.')+'</li>'+
-    '<li>'+T('PBZ 不是肥料，也救不了弱树。先把树养好。','PBZ is not a fertiliser and won’t rescue a weak tree. Get the tree healthy first.','PBZ bukan baja dan tidak dapat menyelamatkan pokok lemah. Sihatkan pokok dahulu.')+'</li></ul></div>'+srcBox([7,11,2,8]);
+    '<li>'+T('PBZ 不是肥料，救不了弱树；弱树喷了还可能会死。先把树养好。','PBZ is not a fertiliser and won’t rescue a weak tree; a weak tree can even die after it. Get the tree healthy first.','PBZ bukan baja dan tidak dapat menyelamatkan pokok lemah; pokok lemah malah boleh mati selepasnya. Sihatkan pokok dahulu.')+'</li></ul></div>'+srcBox([7,11,2,8,70,71]);
   s+='<details><summary>'+IC.science+'<span>'+T('它在树里怎么起作用（点开）','How it works inside the tree (tap to open)','Bagaimana ia bekerja dalam pokok (tekan untuk buka)')+'</span></summary><div class="in">'+
     '<p>'+T('PBZ 挡住植物制造赤霉素的一步（贝壳杉烯氧化酶）。赤霉素少了，枝条就长得短。','PBZ blocks one step in how the plant makes gibberellin (the enzyme ent-kaurene oxidase). With less gibberellin, shoots grow shorter.','PBZ menyekat satu langkah dalam cara pokok membuat giberelin (enzim ent-kaurene oksidase). Dengan kurang giberelin, pucuk tumbuh lebih pendek.')+'</p>'+
     '<p>'+T('它随水分在木质部往上走，主要从根吸收，从枝叶吸收得少。所以施进土里的效果更强、更持久，也更难收回。','It moves upward with the water in the wood (xylem). It is taken up mainly by the roots and much less by shoots and leaves. That is why PBZ in the soil acts more strongly and for longer, and is harder to undo.','Ia bergerak ke atas bersama air dalam kayu (xilem). Ia diserap terutamanya oleh akar dan kurang melalui pucuk dan daun. Itulah sebabnya PBZ dalam tanah bertindak lebih kuat dan lebih lama, dan lebih sukar dipulihkan.')+'</p>'+
@@ -1878,6 +1928,7 @@ function renderHome(){
 var VORDER=['mk','mt','ri6'];
 function renderSteps(){
   var s='<h2 style="margin-top:.3rem">'+T('喷之前：这棵树可以了吗？','Before you spray: is this tree ready?','Sebelum sembur: adakah pokok ini sedia?')+'</h2>';
+  s+=weakCard();
   s+='<p>'+T('全部打勾才喷。点一下打勾，再点一下取消。','Spray only when every line is ticked. Tap to tick, tap again to untick.','Sembur hanya bila semua baris ditanda. Tekan untuk tanda, tekan lagi untuk buang.')+'</p>';
   READY.forEach(function(r){ var on=RD[r.k]===1; s+='<button type="button" class="chk" data-rd="'+r.k+'" aria-pressed="'+(on?'true':'false')+'"><span class="box">'+(on?'✓':'')+'</span><span>'+L(r.t)+'</span></button>'; });
   s+='<div id="readyOut"></div>';
@@ -2154,6 +2205,7 @@ function calcOut(){
   var top = r.why ? whyNoPpm(r, T('选好上面的 PBZ 产品，就能算出 ppm，和泰国、越南的用量比较。','Pick your PBZ product above to see the ppm and compare it with Thai and Vietnamese rates.','Pilih produk PBZ anda di atas untuk melihat ppm dan banding dengan kadar Thailand dan Vietnam.')) : labelCheck(r);
   var s=(r.why ? noCheckLine(top,'pbz') : '<p class="labelcheck"><b>'+top+'</b></p>')+'<div class="card '+(r.alarm?'result stop':'result')+'">';
   s+='<p>'+T('你的 ','In your ','Dalam tangki ')+qfmt(r.tank)+T(' 升药桶里放',' L tank',' L anda')+'</p><p class="big">'+amtTxt(r.perTank,u)+'</p>';
+  s+='<p class="warnline">'+T('只算、只喷健康的树。弱树喷了 PBZ 可能会死：先找出弱树、做记号、不喷（看“步骤”页）。','Count and spray healthy trees only. A weak tree can die after PBZ: find and mark the weak trees first (see the Steps page).','Kira dan sembur pokok sihat sahaja. Pokok lemah boleh mati selepas PBZ: cari dan tanda pokok lemah dahulu (lihat halaman Langkah).')+'</p>';
   if (r.alarm) s+=alarmBox('pbz', r.alarm, r);
   if (!r.alarm && r.ppm>0) s+=noAlarmNote('pbz');
   if (!r.alarm && r.low) s+='<p class="warnline">'+T('低于 500 ppm：比泰国的补喷（500–700 ppm）还淡，可能不够让树开花。','Under 500 ppm: weaker than even the Thai follow-up spray (500–700 ppm), so it may not be enough to bring on flowers.','Bawah 500 ppm: lebih cair daripada semburan susulan Thailand (500–700 ppm), jadi mungkin tidak cukup untuk berbunga.')+'</p>'+srcBox([4]);
@@ -2242,7 +2294,7 @@ function renderCountries(){
 
 /* ---------- RISKS ---------- */
 function renderSafe(){
-  var s='<h2 style="margin-top:.3rem">'+T('用多了会怎样','Signs of too much PBZ','Tanda PBZ berlebihan')+'</h2>';
+  var s=weakCard()+'<h2>'+T('用多了会怎样','Signs of too much PBZ','Tanda PBZ berlebihan')+'</h2>';
   SIGNS.forEach(function(x){ s+=icard('m-red',IC[x.ic],L(x.t),'<p>'+L(x.d)+'</p>',x.src); });
   s+='<h2>'+T('怎样补救','How to recover','Cara memulihkan')+'</h2>';
   FIX.forEach(function(x){ s+=icard('m-green',IC[x.ic],L(x.t),'<p>'+L(x.d)+'</p>',x.src); });
